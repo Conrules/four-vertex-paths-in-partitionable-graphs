@@ -1,0 +1,214 @@
+\section{A variance bound for the retained diagonal}\label{sec:pooled}
+
+For ten to nineteen colors the calculation in \sref{sec:finite}
+still allows a small positive excess \(\xi\). To exclude it, we
+return to \sref{sec:color}. The common values of the forms in
+\textbf{Lemma~\ref{lem:codim}} sum to zero. Using this relation before completing
+the squares replaces a sum of squares by a weighted variance and
+improves the lower bound on the retained diagonal. In the next
+section we will also use part of the shortfall of a block at each
+of its centers.
+
+\subsection{The common squares}
+Take \(q\ge9,\ t_*=z/2,\ z\le h_*\le2\), using the choices in
+\sref{sec:color}. A nonanchor center block is high if
+\(h_B+2s_B\ge h_*\) and ordinary otherwise. Set
+\(H_*=\sum_{B\ {\rm high}}(h_B+2s_B-h_*)d_B\).
+In each \(i\in\mathcal G\) write \(K_i\) for the number of
+selected blocks, including its anchor block if present, minus
+one if its reference is pure. Thus \(K_i\ge1\). If a color
+contains an ordinary center block it has \(K_i\ge2\), since
+a single such block and a residual block have total mass less
+than \(2+h_*+t_*\).
+
+Fix \(0\le\sigma\le1\). As before let \(k',l\) count selected
+nonanchor \(Q\) roles and residual positions of \(x\in R\).
+Among the \(k'\) positions let \(b',e'\) be the numbers of
+ordinary and high center blocks, respectively. Define
+\begin{align}
+ Z_i(x)&=\frac14\one_{\{x\ {\rm is\ a}\ Q\ {\rm in\ an\ ordinary\ center\
+ block\ of}\ i\}}
+          -(1-\sigma)\one_{\{x\ {\rm residual\ in}\ i\}},\notag\\
+ E_x&=\min_{a\in\R}\sum_{i\in\mathcal G}
+                      (Z_i(x)-a)^2/K_i,\label{eq:variance}\\
+ b_x&=m_x-1+k'-9e'/16-E_x,\qquad
+ C_x=(1-z)m_x-2-2l_0-(zk'-h_*e')/2 .\notag
+\end{align}
+The minimum of an empty sum is taken to be zero.
+
+\begin{prop}\label{prop:pooled}
+Inequality \eqref{eq:partition} holds with either of the following
+values of \(G_x\) at each atom, using the second only if \(b_x>0\),
+\begin{equation}\label{eq:pooledchoice}
+ C_x+(2-t_*)l,\qquad C_x+2\tau\sqrt{b_x}+(2-t_*-2\sigma)l .
+\end{equation}
+One may replace \(E_x\) by any upper bound. In particular,
+\begin{equation}\label{eq:variancescalar}
+ E_x\le b'/32+(1-\sigma)^2l
+            -\frac{(b'/8-(1-\sigma)l)^2}{q+1-b'/2}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Let \(Y\) be the set choosing the second expression. Use the
+extension \(T\), reference columns \(C_i\) and block increments of
+\sref{sec:color}. After pulling back to \(Y\), use the residual
+increment \(\sigma\br{C_i}{\mathbf e_x}\) for each residual position
+in \(i\in\mathcal G\), and no increment in the omitted colors.
+This gives an entrywise nonnegative matrix \(U\).
+To obtain \(A_0\preceq U\), subtract the pullbacks of
+\(Q_BQ_B^\T\) on anchor and residual blocks, and of
+\(9Q_BQ_B^\T/16\) on high blocks. Finally subtract the positive
+semidefinite matrix \(E\) whose form is
+\[
+ v^\T E v=\min_{a\in\R}\sum_{i\in\mathcal G}(Z_i^\T v-a)^2/K_i
+ \qquad(v\in\R^Y).
+\]
+When \(\mathcal G\ne\varnothing\), the minimum is attained at
+\(a=(\sum_i Z_i^\T v/K_i)/(\sum_i1/K_i)\). Since this is linear
+in \(v\), substitution gives a quadratic form. For
+\(\mathcal G=\varnothing\) the form is zero. In either case its
+diagonal entry at \(x\) is \(E_x\).
+
+Use the subspace of \textbf{Lemma~\ref{lem:codim}}, with common values \(r_i\)
+and \(\sum r_i=0\). In an ordinary center block write
+\(w=Q_B^\T Tv\). We kept the term \(w^2/16\) that was subtracted
+in \sref{sec:color}, so after the linear product the contribution
+is
+\[
+             -(r_i-w/4)^2+w^2/16=-r_i^2+r_iw/2 .
+\]
+A pure reference contributes no square, and every other selected
+block contributes \(-r_i^2\) after its linear product.
+Putting \(s_0=\one^\T Tv\), we get
+\[
+ v^\T A_0v=-s_0^2+\sum_{i\in\mathcal G}
+            (-K_i r_i^2+2r_i Z_i^\T v)-v^\T E v\le0 .
+\]
+Indeed, \(\sum_i r_i=0\), so replacing \(Z_i^\T v\) by
+\(Z_i^\T v-a\) leaves the sum unchanged. For any \(a\) we have
+\(-K_i r_i^2+2r_i(Z_i^\T v-a)\le (Z_i^\T v-a)^2/K_i\).
+Summing over \(i\) and minimizing over \(a\) gives the inequality.
+The positive inertia bound is unchanged, and the diagonal is
+at least \(b_x\) since the added anchor coordinates have no \(Q\)
+roles. The proof of \textbf{Proposition~\ref{prop:partition}} now applies with residual
+cost at most \(2\sigma\) per unit in \(Y\).
+
+To see \eqref{eq:variancescalar}, increase the weights in
+\eqref{eq:variance} to \(1/2\) at ordinary \(Q\) positions and
+one elsewhere. Include the omitted colors at weight one, with
+value zero or \(-(1-\sigma)\) according to their residual status.
+For each \(a\) this can only increase the sum. The new weights
+sum to \(q+1-b'/2\), and the weighted sums of the values and their
+squares are \(b'/8-(1-\sigma)l\) and \(b'/32+(1-\sigma)^2l\),
+respectively. Subtracting the square of the first sum divided by
+the total weight from the second gives \eqref{eq:variancescalar}.
+\end{proof}
+
+\subsection{Excluding models with at most one anchor in ten to nineteen colors}
+For the next results take the support-first order in
+\sref{sec:identities}. We continue to use \(T,F,A,d,Z,X,D_0\)
+for the masses and counts introduced in \sref{sec:prices}.
+Here \(T\) denotes the centerless mass using no anchor label
+when it is a scalar.
+
+\begin{lemma}\label{lem:moreanchors}
+If \(9\le q\le18\), a strict model chosen in this order has
+at least two anchors.
+\end{lemma}
+\begin{proof}
+Suppose \(r\le1\). Use \(h_*=1.19,\ \sigma=.3\).
+We give upper bounds \(p_1,v,\alpha_0\) for \(-G_x\) at
+representatives, other ordinary atoms and the centerless atoms
+counted in \(T\), respectively. Multi-center atoms satisfy
+\(G_x\ge0\), and all remaining atoms satisfy \(G_x\ge-2\).
+\[
+\begin{array}{c|rrrr}
+ q&\tau&p_1&v&\alpha_0\\ \hline
+ 9\text{--}12&.80&.705&.370&.970\\
+ 13\text{--}15&.75&.742&.410&1.10\\
+ 16\text{--}18&.70&.777&.450&1.17
+\end{array}
+\]
+We describe how to check these bounds and the analogous bounds
+below. For a proposed lower bound \(g\) on \(G_x\), consider all
+nonnegative integers \(m,k',l,b',e'\) satisfying
+\begin{equation}\label{eq:poollist}
+ m+k'+l\le q+1,\qquad b'+e'\le k',\qquad
+                k'+l\ge q-1\quad\text{if }m=0 .
+\end{equation}
+For \(m=0,\ k'+l=q-1\) use \(g=-2\). With
+\eqref{eq:variancescalar}, the tests are
+\[
+ C_x+(2-z/2)l\ge g \quad\text{or}\quad
+ b_x>0,\qquad \big(g-C_x-(1.4-z/2)l\big)_+^2\le4zb_x ,
+\]
+where the last two conditions are required together. Indeed, after
+the substitution \eqref{eq:variancescalar}, the second expression in
+\eqref{eq:pooledchoice} is at least \(g\) precisely when
+\(2\tau\sqrt{b_x}\ge g-C_x-(1.4-z/2)l\). Taking the positive part of
+the right side before squaring makes each comparison rational.
+The calculation in \texttt{verify/variance.py} covers \(152\,208\)
+local choices, including all possible \(b'\).
+
+Summing as in \eqref{eq:ordinarybudget} and absorbing the
+\(\delta,\xi\) terms gives
+\[
+ B(q,f)<v(2q-r)+(p_1-v)A+(\alpha_0-v)T .
+\]
+Using \(A\le f\) gives \(T>.9\), and \(T\le3\) would give \(A>6\).
+On the other hand, \textbf{Lemma~\ref{lem:label}} at zero gives
+\((T-.344)A\le T^2+2T\). If \(.9<T\le3\), then \(A>6\) implies
+\(6(T-.344)-T^2-2T<0\). This quadratic is concave and positive
+at both endpoints of \([.9,3]\), a contradiction. Hence \(T>3\).
+
+\pp{Bounding the all-\(Q\) mass}
+We claim there is an atom with \(j\le4\). Otherwise perform
+strong compression at mass \(2q\) as in \textbf{Lemma~\ref{lem:few}}. In
+\eqref{eq:sectionrank} the centerless terms are nonpositive,
+and those with \(m\ge2\) are strictly negative since \(4j>q\).
+For a single center in \(B\),
+\[
+ c_B^*\ge c=\max\{0,\lfloor(q-2-j)/2\rfloor\},\qquad
+                  3-4\sqrt{j/q}<4c/q .
+\]
+The first inequality follows from \(h_B>q-2-j\) and the second
+is checked for \(5\le j\le q\). The left side of the latter
+bounds the contribution per unit mass. Since \(s_B\le1\), the
+positive contributions in a block are strictly below \(4c_B^*/q\)
+whenever present. By \eqref{eq:rankdrop} we must have \(p=q^2\).
+Now \textbf{Lemma~\ref{lem:q2}} and \textbf{Lemma~\ref{lem:extension}} contradict strictness. This proves
+the claim. The atom has a center by \eqref{eq:weakcap}. Each
+all-\(Q\) atom meets it at one of at most five positive positions
+of capacity two, giving \(F\le10\).
+
+\pp{One anchor}
+In \eqref{eq:secondrank} set \(\lambda=0,\ b=1/4\), with the
+notation of \textbf{Proposition~\ref{prop:couple}}. As in \sref{sec:sparse}, the
+score \(L_{mj}u-ju^2-2b\) per unit mass at a centerless atom is
+at most \(b\) for all \(Q\) and \(1-(q-2)b\) for one leaf.
+Indeed \(b\ge2/q\). For \(m\ge1,\ j\ge1\) except \(m=j=1\),
+\((L_{mj})_+^2\le8bj\). At a representative of mass \(x\),
+\(3<T\le4-3x\) as before, so \(x<1/3\) and
+\(1+3b-x-2b/x<0\). The users of the anchor label have total
+mass at most \(2\delta\) and score per unit at most \(2+3b\),
+covered by \(d_{P_i}h_{P_i}\ge(q-2)\delta\). The anchor itself
+has score at most one. As \(F=0\), the result would be
+\(0<1+(1-(q-2)b)T<0\).
+
+\pp{No anchor}
+Use \textbf{Proposition~\ref{prop:couple}} with \(\tau=.7,\ b=.25\). In
+\eqref{eq:zeroanchors} we may use
+\[
+ B=1.33q,\quad P_0=.923,\quad V_0=.421,\quad W_0=.291,\quad
+                         F_0=.052q+.330\le1.266 .
+\]
+These follow by the same two scalar bounds preceding
+\eqref{eq:zeroanchors}. With \(d=0\) the right side after
+absorbing \(\xi\) is at most \(2qV_0+10(F_0-V_0)<B\).
+Otherwise use \(F_0=1.266\) and \(c'=1.266-W_0\le(q-3)/4\)
+in the active-color argument of \sref{sec:sparse}.
+The resulting expression is affine in each variable when the other
+is fixed. Hence its maximum on \([3,2q]\times[1,q+1]\) occurs at
+a corner. Substitution gives a value less than \(B\) at all four
+corners, again a contradiction.
+\end{proof}

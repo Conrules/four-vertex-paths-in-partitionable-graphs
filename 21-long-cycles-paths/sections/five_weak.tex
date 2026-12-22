@@ -1,0 +1,180 @@
+\section{Centerless atoms in five colors}\label{sec:five-weak}
+All representatives of each active color now belong to one
+main group. Write \(a_i\) for their mass and \(x_i\) for their
+maximum mass. Let \(d\) be the number of active colors, so
+\(A\le d\le f\). In this section we show that \(r=0\) is
+impossible and that \(T<.71\) when \(r=1\).
+
+\subsection{A gap in the possible values of \texorpdfstring{\(T\)}{T}}
+For \(r=0,1\), we extend \textbf{Lemma~\ref{lem:label}} to ordinary atoms
+of all indices. Let \(U_j\) denote the total mass of ordinary
+atoms of index \(j\). With \(t,c\) as in the lemma, we have
+\begin{equation}\label{eq:labelgeneral}
+       \sum_{j=1}^4 (T-cj)_+U_j
+       \le T^2+(2-r-8t)T+4ft^2
+                 \quad\text{when }T\ge ft^2/2 .
+\end{equation}
+Indeed, apply the same argument to the ordinary atoms with
+\(T>cj\). Each has one center and \(j\) labels, so these
+atoms contribute \(T\sum_{T>cj}U_j\) to the contact count
+and at most \(c\sum_{T>cj}jU_j\) to the label term. The
+bound on the leaf term is unchanged, since the center mass
+of a block is at most one. We may drop \(-2tF\) and
+\(\xi(ft^2/2-T)\), both of which are nonpositive. The same
+argument applies at a vertex of the section of mass eight.
+
+For each of the following intervals take \(c^*\ge c\) as
+shown and put \(\lambda=(p_1-\beta)/(T-c^*)\).
+\[
+\begin{array}{c|c|ccc}
+ r&T&t&c^*&\beta\\ \hline
+ 0&[.9,1.65]&0&.344&.146\\
+ 0&[1.65,2.5]&.4&.675&.146\\
+ 1&[.71,1.04]&.1&.426&.262\\
+ 1&[1.04,1.5]&.1&.426&.146\\
+ 1&[1.5,2]&.3&.592&.146\\
+ 1&[2,2.45]&.55&.799&.146
+\end{array}
+\]
+The bounds \(\psi_j\le\beta+\lambda(T-c^*j)_+\) hold throughout.
+For \(j=1\) we have equality, and for \(j\ge3\) we have
+\(\psi_j\le\beta\). For \(j=2\) we only need to consider
+\(\beta=.146\). The ratio \((T-2c^*)_+/(T-c^*)\) is
+nondecreasing, so it suffices to check the lower endpoint. From
+\eqref{eq:fivebudget} and \eqref{eq:labelgeneral}, absorbing \(\delta,\xi\),
+we need
+\[
+ 4-r\le\beta(8-r-T)+.684T+
+              \lambda\big(T^2+(2-r-8t)T+4ft^2\big).
+\]
+After multiplication by \(T-c^*>0\), the right side minus
+the left is a convex quadratic in \(T\). It is negative at
+both endpoints of each interval and hence throughout that
+interval. For \(r=0,\ T\le.9\) use
+\(8v+5(p_1-v)+.422(.9)<4\) directly. Consequently
+\begin{equation}\label{eq:smallT}
+          r=0\ \Longrightarrow\ T>2.5,\qquad
+          r=1\ \Longrightarrow\ T<.71\ \text{or}\ T>2.45 .
+\end{equation}
+
+\subsection{How the support bound improves the one-leaf cost}
+Write \(\mathcal W\) for the one-leaf atoms in \(\mathcal T\)
+and put \(L_W=-\sum_{\mathcal W}\phi_x\).
+We will use the implication
+\begin{equation}\label{eq:oneleafcost}
+ s_B\ge1/4\text{ in every center block}
+ \quad\Longrightarrow\quad
+ \text{cost of }\mathcal W\le .536(T-F)+.074L_W .
+\end{equation}
+A one-leaf atom cannot be in a residual block, since its
+shortfall there would exceed one. Each of its four \(Q\)
+positions in a selected pure block retains diagonal one.
+With \(n\) of the four positions in center blocks, its cost
+per unit mass is at most
+\[
+             4-2\sqrt{3-n/16}\le.536+.037n
+\]
+if none is high. This follows by the two endpoints \(n=0,4\)
+and convexity. With a high position the cost is already at
+most \(.260\). At each \(Q\) position in a center block the shortfall is
+at least \(s_B\ge1/4\), so \(n\le4e_x\). Since
+\(u_x\le1/3\), we have
+\[
+   u_x e_x\le u_x(1-3u_x)
+    \le \frac{(1-u_x)(1-3u_x)}{2}=-\frac{\phi_x}{2}.
+\]
+Multiplying the cost bound by \(u_x\) and summing over
+\(\mathcal W\) gives \eqref{eq:oneleafcost}, since
+\(4(.037)/2=.074\).
+
+\pp{One anchor and \(T>2.45\)}
+Since all members of \(\mathcal T\) are leaves in the anchor
+block, \(\mathcal T=\mathcal W\). Each has mass at most
+\(1/3\), so \(|\mathcal W|\ge3T>7\). All other atoms have
+mass at most one. By \eqref{eq:fiverank},
+\(14\ge p\ge3T+(8+\xi-T)=8+\xi+2T\), and hence \(T\le3\).
+If there are at least nine members of \(\mathcal W\), the
+remaining at most five atoms have mass at least five. Thus
+\(T=3\), \(\xi=0\), and all five remaining atoms have mass one. If there are eight, then
+\(T\le8/3\) and at most five other nonanchors have combined
+mass at least \(7-T\ge13/3\). As in \sref{sec:sparse}, each representative has
+\(u\le(4-T)/3<.517\). Two representatives would leave total
+mass at most \(3+2(.517)<13/3\) for the five nonanchors.
+Hence there is at most one representative and \(A\le.517\).
+
+For a representative or any other nonanchor except possibly
+a single center using an anchor label, \(\phi_x\le1-u_x\).
+For the representative this follows from \(u_x<.517\).
+To cover the exception allow an extra \(2\delta\) in total
+since \(\phi_x\le u_x\) for a nonanchor. In the eight-atom
+case the sum of \(1-u_x\) outside \(\mathcal W\) is at most
+\(T-2\le2/3\). In the nine-atom case it is zero. Using the
+anchor's \(2-3\delta\) in \eqref{eq:fivephi} gives
+\[
+                  \sum_B J_B+ L_W\le2/3 .
+\]
+Since our bounds also hold for the positive parts of the
+nonanchor terms outside \(\mathcal W\), we may add the sum
+of their negative parts to the left side. If \(s_B<1/4\)
+at a nonanchor center block, one of its centers has
+\(-\phi_x\ge1-3s_B\). Together with \(J_B\ge3s_B(1-s_B)\)
+this costs at least \(1-3s_B^2>2/3\). The anchor block also
+has \(s_B\ge1/4\) since \(J_{P_i}\ge4\delta\).
+By \eqref{eq:fivebudget} and \eqref{eq:oneleafcost} we would now have
+\(3\le7v+(p_1-v)(.517)+(.536-v)3+.074(2/3)<3\).
+
+\pp{No anchor}
+For a main group the sum of the positive \(\phi_x\) among
+its representatives is at most \(x_i\). A positive term
+requires \(u>(3-\sqrt5)/2\), so at most two are positive.
+One contributes at most its mass. For two, increase the
+smaller mass to \(1-x_i\) if necessary, obtaining at most
+\(2x_i(1-x_i)\le x_i\) when \(x_i\ge1/2\). When \(x_i\le1/2\),
+use \(2(3x_i-1-x_i^2)\le x_i\).
+
+Put \(V=8-T-A\), \(D_i=1-s_{M_i}\), and let \(L_-\) be the
+sum of all negative parts of the \(\phi_x\). Let \(J'\)
+be \(\sum_B J_B-2\sum_iD_i\). It is nonnegative and retains
+\(3s_B(1-s_B)\) at every center block since \(h_{M_i}\ge1\).
+If \(P_2\) denotes the sum of the positive terms of single
+centers of index two, then \eqref{eq:fivephi} gives
+\[
+ 1+2\sum_i D_i+J'+L_-\le \sum_i x_i+P_2,\qquad
+                          P_2\le.172 V .
+\]
+In particular \(d\ge1\) since \(.172(8-2.5)<1\).
+A representative of mass \(x_i\) can meet at most \(2-x_i\)
+of \(\mathcal T\) at its label. The remaining mass, at
+least \(T-2+x_i\), must occur in \(M_i\), either as leaves
+or in \(Q\) positions. Each one-leaf atom contributes to
+the leaf mass at most once, and \(t_{M_i}\le2D_i\).
+Hence \(\sum_i(T-2+x_i)\le T-F+2\sum_iD_i\).
+Eliminating \(\sum_i x_i\) gives
+\begin{equation}\label{eq:q4res}
+       (d-1)(T-2)+F+J'+L_-\le1+P_2 .
+\end{equation}
+The one-leaf and all-\(Q\) atoms have masses at most
+\(1/3\) and \(1/2\), respectively. Hence there are at least
+\(3(T-F)+2F=3T-F\) centerless atoms. Also
+\(\phi_x\le1-u_x\) for a single center of index two,
+so \(P_2\le15-(3T-F)-(8-T)=7-2T+F\).
+It follows that \((d+1)(T-2)\le4\).
+
+By \eqref{eq:fivebudget},
+\[
+ A\ge(1.904-.422T)/.3016,\qquad V\le1.69+.4T .
+\]
+With \(T>2.5\), \eqref{eq:q4res} now excludes \(d\ge4\).
+For \(d=3\) we have \(T\le3\), and for \(d=2\) we have
+\(3.08<T\le10/3\) by \(A\le2\). In both cases
+\(F+J'+L_-<.60\). For \(d=1\) we have \(3.79<T\le4\)
+and \(F<1.57\). If \(T<4\), at least five atoms have centers,
+so \(F\ge3T-10>1\). If \(T=4\), at least four have centers,
+so \(F\ge1\). Again \(J'+L_-<.60\). The small-center
+argument above therefore applies, since \(J'\) retains
+\(3s_B(1-s_B)\). Use \eqref{eq:oneleafcost} to get
+\[
+ 4\le8v+(p_1-v)d+.274T+.124F+.074(.60).
+\]
+Substituting \((d,T,F)=(1,4,1.57),(2,10/3,.60),(3,3,.60)\)
+as upper bounds gives a contradiction in every case.

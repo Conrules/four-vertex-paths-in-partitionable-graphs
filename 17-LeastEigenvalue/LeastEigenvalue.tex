@@ -1,0 +1,367 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\least}{\lambda_{\min}}
+\newcommand{\pn}{P}
+\newcommand{\nuc}[1]{\lVert #1\rVert_*}
+\newcommand{\defi}{E}
+
+\begin{document}
+
+\paperheading{How Negative Can a Vertex-Connectivity Eigenvalue Be?}{How Negative Can a Vertex-Connectivity Eigenvalue Be?}
+
+\paperabstract{Let $P(G)$ be the matrix of pairwise vertex connectivities of a graph $G$ of order $n$. Answering a question of Hofmann, we prove that $\lambda_{\min}(P(G))\ge-\frac12\max_v d_v(n+1-d_v)-\frac18$. A four-cycle of cliques shows that the quadratic order of the bound is best possible. For each integer $t\ge2$ and each $n\ge4t$, we determine the exact minimum among graphs of order $n$ in which every component of the complement has at most $2t$ vertices. We also prove the path energy conjecture of Shikare et al.\ for a class of graphs containing all cographs.}{vertex connectivity, path matrix, least eigenvalue}
+
+\section{Introduction}
+Let $G$ be a finite simple graph of order $n\ge 2$. The \emph{connectivity matrix} or \emph{path matrix} $P=P(G)$ has zero diagonal. For $i\ne j$, its entry $p_{ij}$ is the largest number of internally vertex-disjoint paths between $i$ and $j$. A direct edge counts once. Disconnected pairs contribute zero. Write $d_i$ for the degree of $i$ and $D=\operatorname{diag}(d_i)$.
+
+Hofmann \cite[pp.~99--100 and 118]{Hof} asks for an improvement on the general interval estimate of Zhan \cite{Zhan}. With entries in $[0,n-1]$, that estimate reads
+\[
+ \least(P)\ \ge\ -(n-1)\sqrt{\lfloor \frac{n^2}4\rfloor}.
+\]
+The small examples in \cite{Hof} also raise the question of whether the magnitude of a negative eigenvalue can grow faster than linearly.
+
+\begin{theorem}\label{th:main}
+For every $G$,
+\[
+ \least(P)\ \ge\
+ -\frac12\max_i d_i(n+1-d_i)-\frac18
+ \ \ge\ -\frac12\left\lfloor \frac{(n+1)^2}4\right\rfloor-\frac18 .
+\]
+The second bound strictly improves the interval estimate for every $n\ge3$. For $n=2$, the sharp bound is $-1$.
+\end{theorem}
+
+The construction in \textbf{Corollary~\ref{cor:order}} shows that the least eigenvalue can have quadratic order in absolute value. In \textbf{Theorem~\ref{th:join}} we determine the exact minimum under a restriction on the orders of the components of the complement. Both results use the following comparison.
+
+\section{Bounds in Terms of the Degrees}
+Let $A$ be the adjacency matrix and define
+\[
+ C=A^2+A,\qquad M_{ij}=\min(d_i,d_j),\qquad
+ E=M-(P+D).
+\]
+Then, entry by entry,
+\begin{equation}\label{sand}
+             C\ \le\ P+D\ \le\ M.
+\end{equation}
+Indeed, each common neighbor gives one two-edge path, and a direct edge gives one more path. Conversely, internally disjoint paths must leave $i$ on distinct edges and enter $j$ on distinct edges. All three matrices have the same diagonal. The nonnegative matrix $E$ records how far each pair falls short of the degree bound.
+
+The inequalities in~\eqref{sand} are entrywise. To use them in the Rayleigh quotient, we estimate the difference between $P+D$ and the midpoint of the two bounding matrices.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{th:main}}]
+The upper matrix $M$ is positive semidefinite. Indeed, writing $u_s(i)={\bf1}_{\{d_i\ge s\}}$ gives $M=\sum_{s=1}^{n-1}u_su_s^\top$. The lower matrix satisfies
+\[
+ C+\frac14 I=(A+\frac12 I)^2\succeq0.
+\]
+Thus the average $\frac12(M+C)$ has least eigenvalue at least $-\frac18$. Put $R=2(P+D)-M-C$. Equation \eqref{sand} gives $|R_{ij}|\le M_{ij}-C_{ij}$.
+
+For any unit vector $x$, let $y_i=|x_i|$. Since $x^\top R x\ge-y^\top(M-C)y$ and $x^\top D x=y^\top D y$, we have
+\begin{align*}
+ x^\top P x
+ &=\frac12 x^\top(M+C)x+\frac12 x^\top R x-x^\top D x\\
+ &\ge -\frac18-\frac12 y^\top(2D+M-C)y.
+\end{align*}
+Since $2D+M-C$ is symmetric and entrywise nonnegative, its largest row sum bounds its largest eigenvalue. For each vertex $i$,
+\begin{align}
+ \sum_j M_{ij}
+ &\le (n-d_i)d_i+\sum_{j\sim i}d_j, \label{rowsM}\\
+ \sum_j C_{ij}
+ &=d_i+\sum_{j\sim i}d_j. \label{rowsC}
+\end{align}
+To see \eqref{rowsM}, use $d_j$ for each neighbor and $d_i$ for every other vertex, including $i$. Subtraction leaves at most $d_i(n+1-d_i)$ in row $i$ of $2D+M-C$. Optimizing this quadratic over integers proves both bounds.
+
+For $n=3$ the uniform estimate has magnitude $\frac{17}8<2\sqrt 2$. For $n\ge4$ its magnitude is at most $\frac{(n+1)^2+1}8<\frac{(n-1)^2}2$, while $\sqrt{\lfloor \frac{n^2}4\rfloor}\ge\frac{n-1}2$. On two vertices the only possibilities are an edge and the empty graph.
+\end{proof}
+
+We will use the nonnegative matrix $D+E$ to obtain a sharp result for complete joins. From \eqref{sand}--\eqref{rowsC} we have
+\begin{equation}\label{rough}
+ \sum_j(D+E)_{ij}
+ \le \sum_j(D+M-C)_{ij}\le d_i(n-d_i).
+\end{equation}
+In particular $P=M-(D+E)$ also gives $\least(P)\ge-\max_i d_i(n-d_i)$. This version can be better for very high degrees. For the complete graph it gives the exact value $-(n-1)$.
+
+The row in \eqref{rough} can be tight only if $p_{ij}=C_{ij}$ at every $j\ne i$, and every neighbor of $i$ has degree at most $d_i$ while every non-neighbor distinct from $i$ has degree at least $d_i$. We will use the incompatibility of these conditions near half the order.
+
+\section{A Four-Cycle of Cliques}
+For a positive integer $t$, form $Q_t=C_4[K_t]$ by replacing each vertex of a four-cycle by a clique of size $t$, and each edge by all edges between the corresponding cliques. Every vertex has degree $d=3t-1$. The three types of distinct pairs have connectivity
+\[
+ p_{ij}=
+ \begin{cases}
+ d&\text{in the same clique or in consecutive cliques},\\
+ 2t&\text{in opposite cliques}.
+ \end{cases}
+\]
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1]
+ \coordinate (A) at (0,2.6); \coordinate (B) at (3,2.6);
+ \coordinate (C) at (3,0); \coordinate (D) at (0,0);
+ \draw[draw=linecolor,line width=7pt] (A)--(B)--(C)--(D)--cycle;
+ \foreach \k/\s/\f/\w in {A/+1/water/teal,B/-1/peach/ember,C/+1/water/teal,D/-1/peach/ember}{
+ \draw[draw=\w,fill=\f,thick] (\k) circle[radius=.76];
+ \node[text=\w,font=\sffamily\bfseries] at (\k) {$K_t$};
+ \node[font=\small\bfseries,text=\w] at ($(\k)+(0,-.4)$) {$\s$};}
+ \draw[draw=linecolor] (4.73,-.6)--(4.73,3.23);
+ \node[lab,anchor=west] at (5.35,2.94){\bfseries From one vertex in the upper left};
+ \foreach \h/\txt/\qty in {2.25/{Same clique}/{(t-1)d},1.58/{Opposite clique}/{2t^2},.91/{Two adjacent cliques}/{-2td}}{
+ \node[lab,anchor=west] at (5.35,\h){\txt};
+ \node[lab,anchor=east] at (12.15,\h){$\qty$};}
+ \draw[draw=linecolor] (5.45,.56)--(12,.56);
+ \node[txt,anchor=west] at (5.35,.1){Signed row sum};
+ \node[txt,anchor=east] at (12.15,.1){$1-2t-t^2$};
+\end{tikzpicture}
+\caption{Each wide segment denotes a complete join. Signs give the entries of a vector constant on each clique. The terms on the right are its contributions to one row of $P$.}
+\end{figure}
+
+Consider first two vertices in the same clique. 
+Their edge and all common neighbors supply $d$ paths. For consecutive cliques the direct edge and the other vertices in the two cliques give $2t-1$ paths. Use a matching between the remaining two cliques for another $t$ three-edge paths. For opposite cliques the other $2t$ vertices form a separating set and each is a common neighbor.
+
+On the subspace of vectors constant on each of the four cliques in cyclic order, $P$ acts as the circulant matrix with first row $((t-1)d,td,2t^2,td)$. The vectors $(1,-1,1,-1)$ and $(1,1,1,1)$ give the eigenvalues $1-2t-t^2$ and $d(3t-1)+2t^2$, respectively. The vectors $(1,0,-1,0)$ and $(0,1,0,-1)$ both give the eigenvalue $(t-1)d-2t^2=t(t-1)-d$. The remaining $4(t-1)$ dimensions consist of vectors summing to zero on each clique and have eigenvalue $-d$. Thus
+\[
+ \least(P(Q_t))=1-2t-t^2.
+\]
+Indeed the differences from this value to $-d$ and to $t(t-1)-d$ are $t(t-1)$ and $2t(t-1)$, respectively.
+
+\begin{corollary}\label{cor:order}
+Let $m_n$ be the minimum of $\least(P(G))$ over graphs of order $n$. For $n=4t+r$, $t\ge1$ and $0\le r<4$,
+\[
+ -\frac12\lfloor\frac{(n+1)^2}4\rfloor-\frac18
+ \ \le\ m_n\ \le\ 1-2t-t^2-r.
+\]
+In particular $-m_n=\Theta(n^2)$, also if the minimum is restricted to connected graphs.
+\end{corollary}
+\begin{proof}
+Add $r$ universal vertices to $Q_t$. Each new vertex supplies a two-edge path between any two old vertices. Conversely, at most $r$ internally disjoint paths can meet the new vertices, so the connectivity of each old pair increases by exactly $r$. Extend the alternating vector by zeros. The entries from a new vertex to all old vertices are equal by symmetry, and the old vector sums to zero, so the new coordinates of the product are zero. On the old coordinates the added matrix has off-diagonal entries $r$ and zero diagonal, so the eigenvalue decreases by $r$. This also holds for every $r\ge0$.
+\end{proof}
+
+\section{The Minimum for Joins}
+Write $H\vee K$ for the graph formed from two disjoint graphs by adding all edges across them. All matrices carrying a graph as argument use degrees in that graph.
+
+\begin{lemma}\label{lem:join}
+One has $E(H\vee K)=E(H)\oplus E(K)$.
+\end{lemma}
+\begin{proof}
+If both endpoints are in $H$, every vertex of $K$ gives an extra path. At most $|K|$ of any set of internally disjoint paths can use $K$, where $|K|$ denotes its order. Thus the connectivity and both degrees increase by $|K|$. The same argument applies inside $K$.
+
+For endpoints in different factors, take their direct edge and every two-edge path. The unused neighbors of either endpoint, other than the endpoints, are in the opposite factor to that endpoint. A matching between the two sets saturating the smaller gives three-edge paths up to the smaller degree. Hence every cross entry of $E$ is zero.
+\end{proof}
+
+\begin{lemma}\label{lem:save}
+For any graph $H$ on $2t$ vertices, $t\ge2$, every row sum of $D(H)+E(H)$ is at most $t^2-1$.
+\end{lemma}
+\begin{proof}
+By integrality and \eqref{rough} the only issue is equality $t^2$ at a vertex $i$ of degree $t$. Write $X=N(i)$ and $Y=V(H)\setminus(X\cup\{i\})$. Then $|Y|=t-1$. Equality would imply
+\[
+ d_u\le t\le d_j \quad (u\in X,\ j\in Y),
+ \qquad p_{iv}=C_{iv}\quad (v\ne i).
+\]
+Choose $j\in Y$. Since it has at most $t-2$ neighbors in $Y$, it has a neighbor $u\in X$. We claim that $u$ is adjacent to every $v\in N(j)\setminus\{u\}$.
+If $v\in X$ and $uv$ is absent, the path $i,v,j,u$ augments the edge and common-neighbor paths from $i$ to $u$. Neither internal vertex is a common neighbor. If $v\in Y$ and $uv$ is absent, the path $i,u,j,v$ augments the common-neighbor paths from $i$ to $v$. Both are impossible.
+
+Thus $u$ sees $i$, $j$ and all $d_j-1$ other neighbors of $j$. This gives $d_u\ge d_j+1$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{th:join}
+Let $n=4t+r$ with integers $t\ge2$ and $r\ge0$. If every connected component of $\overline G$ has order at most $2t$, then
+\[
+                  \least(P(G))\ \ge\ 1-2t-t^2-r.
+\]
+Equality is attained by $Q_t$ with $r$ additional universal vertices.
+\end{theorem}
+\begin{proof}
+Use the components of $\overline G$ as the vertex sets of join factors. For a factor of order $a$, \textbf{Lemma~\ref{lem:join}} adds $n-a$ to its diagonal in $D+E$ and leaves its other entries unchanged. At $a=2t$ the row bound is $n-2t+t^2-1$ by \textbf{Lemma~\ref{lem:save}}. For $1\le a\le2t-1$, \eqref{rough} gives a bound of $n-a+\frac{a^2}{4}$. This expression is convex in $a$, so its maximum occurs at an endpoint. Since row sums are integers, we may round down the two endpoint values, obtaining $n-1$ and $n-2t+1+t(t-1)$. Both are at most $n-2t+t^2-1$, since $t\ge2$. Thus every row sum of $D+E$ is at most $n-2t+t^2-1$. As $P=M-(D+E)$ and $M\succeq0$, this gives
+\[
+ \least(P)\ge -(n-2t+t^2-1)=1-2t-t^2-r.
+\]
+The complement of $Q_t$ with $r$ additional universal vertices consists of two copies of $K_{t,t}$ and $r$ isolated vertices. The alternating vector extended by zeros in the proof of \textbf{Corollary~\ref{cor:order}} gives equality.
+\end{proof}
+
+\section{An Application to Path Energy}
+The \emph{path energy} is the sum of the absolute eigenvalues of $P$, i.e.\ its nuclear norm $\nuc{P}$. Shikare et al.\ \cite{Sh} conjectured an upper bound of $2(n-1)^2$. An argument for this bound appears in \cite[Theorem 2.3]{IB}. As discussed by Hofmann \cite[p.~96]{Hof}, the estimate obtained after correcting the optimization is weaker. Specifically, the function $x+\sqrt{(n-1)(T-x^2)}$ is decreasing beyond $\sqrt{\frac Tn}$. For $T=n(n-1)^3$ the point $(n-1)^2$ is already beyond that maximum when $n>2$. The question is restated in \cite[Conjecture 3.1]{Hof2}.
+
+Here is a sufficient condition stable under both operations used to build cographs. Write
+\[
+       h(G)=\sum_i(n-1-d_i)=2\big(\tbinom n2-|\cE(G)|\big)
+\]
+where $\cE(G)$ denotes the edge set. Thus $h(G)$ counts ordered pairs of distinct nonadjacent vertices.
+
+\begin{proposition}\label{pr:energy}
+If $\nuc{E}\le h(G)$, then $\nuc{P}\le2(n-1)^2$, with equality only for complete graphs. The hypothesis holds for every graph in which each pair attains the smaller endpoint degree, and is preserved by disjoint union and complete join. In particular the conclusion holds for all cographs.
+\end{proposition}
+\begin{proof}
+For $1\le s\le\Delta$, let $U_s=\{i:d_i\ge s\}$, where $\Delta$ is the largest degree. Then $M-D$ is the sum of the adjacency matrices of cliques on $U_s$, padded by zeros. Each has nuclear norm $2(|U_s|-1)$, even when $|U_s|=1$. The triangle inequality gives
+\begin{align*}
+ \nuc{P}
+ &\le 2\Big(\sum_i d_i-\Delta\Big)+\nuc{E}\\
+ &\le 2(n-1)^2+2(n-1-\Delta)-h(G).
+\end{align*}
+Now $h(G)\ge n(n-1-\Delta)$. For $n>2$ the bound is strict when $\Delta<n-1$ or when $\Delta=n-1$ and $h(G)>0$. For $n=2$ check both graphs. Complete graphs give equality by direct diagonalization.
+
+The hypothesis holds when $E=0$, and both sides are additive on joins by \textbf{Lemma~\ref{lem:join}}. For a disjoint union of graphs $H,K$ of orders $a,b$, the diagonal blocks of $E$ are the old ones. Its cross block $B$ has entries $\min(d_i,d_j)$, so $B=UV^\top$ with $U,V$ the two restrictions of the matrix of threshold columns $u_s$ used earlier. Thus
+\[
+ \nuc{B}\le\|U\|_F\|V\|_F
+ =\sqrt{\sum_{i\in H}d_i\sum_{j\in K}d_j}
+ \le\sqrt{a(a-1)b(b-1)}\le ab.
+\]
+The first inequality follows by summing the norms of the rank-one column products and using Cauchy--Schwarz. By the triangle inequality the two off-diagonal blocks increase the nuclear norm by at most $2ab$, which is precisely the increase in $h$ over $h(H)+h(K)$. Starting with single vertices gives all cographs.
+\end{proof}
+
+We leave open the conjectured energy bound in general and the optimal constant for the unrestricted least eigenvalue. The bounds in \textbf{Corollary~\ref{cor:order}} put the latter, in absolute value after division by $n^2$, between $\frac{1}{16}$ and $\frac18$ up to lower-order terms.
+
+\section{Graphs of Order at Most Ten}
+To compare the large examples with small graphs, we enumerated all 12,293,433 nonisomorphic simple graphs on two through ten vertices with \texttt{geng} \cite{nauty}. We tested $P+(n-1)I$ by fraction-free symmetric elimination. A negative pivot rules out positive semidefiniteness. A zero pivot with a nonzero off-diagonal entry in its row precludes positive semidefiniteness by a principal minor of order two. An entirely zero row and column can be skipped. Positive pivots give the usual Schur complement test.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Graphs & $\least=1-n$ & $\least<1-n$ & Minimum to six decimals\\
+\midrule
+2 & 2 & 1 & 0 & $-1$\\
+3 & 4 & 1 & 0 & $-2$\\
+4 & 11 & 2 & 0 & $-3$\\
+5 & 34 & 4 & 0 & $-4$\\
+6 & 156 & 11 & 0 & $-5$\\
+7 & 1,044 & 34 & 0 & $-6$\\
+8 & 12,346 & 158 & 0 & $-7$\\
+9 & 274,668 & 1,051 & 2 & $-8.174240$\\
+10 & 12,005,168 & 12,403 & 36 & $-9.427984$\\
+\bottomrule
+\end{tabular}
+\caption{Threshold comparison for the least eigenvalue of $P$. The two counts compare the least eigenvalue itself with $1-n$.}
+\end{table}
+
+\smallskip
+
+For distinct $i,j$ delete the edge $ij$ if present and denote the resulting graph by $F$. For each set $U$ containing $i$, avoiding $j$ and disjoint from $N_F(j)$, take its external vertex boundary in $F$. The smallest boundary size is $p_{ij}-A_{ij}$ by Menger's theorem. Every such boundary separates the endpoints in $F$ and an optimal separator leaves a component of $i$ that is eligible as $U$.
+
+The files \texttt{bad9.bin} and \texttt{bad10.bin} contain the $38$ graphs in Table~1 with $\least(P)<1-n$. For each of these graphs we also checked all entries independently by unit-capacity maximum flow after splitting the vertices. Integer elimination at rational shifts isolates each exceptional least eigenvalue in an interval of width $10^{-10}$. In graph6 notation the unique minimizers of orders nine and ten are \verb+HU~vvz|+ and \verb+IFzvu}~^w+, respectively. None of the proofs above depends on enumeration.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{Hof} T. Hofmann, \href{https://d-nb.info/1298916216/34\#page=99}{\emph{On Pairwise Graph Connectivity}}, Ph.D. thesis, Chemnitz University of Technology, 2023. See especially \href{https://d-nb.info/1298916216/34\#page=118}{p.~118}, items 5 and 6.
+\bibitem{Hof2} T. Hofmann, \Doi{10.47443/dml.2024.085}{Bounds on the largest eigenvalue and energy of the connectivity matrix}, \emph{Discrete Math. Lett.} \textbf{15} (2025), 9--14.
+\bibitem{IB} A. Ili\'c and M. Ba\v si\'c, \Doi{10.1016/j.amc.2019.03.002}{Path matrix and path energy of graphs}, \emph{Appl. Math. Comput.} \textbf{355} (2019), 537--541. See also \href{https://arxiv.org/pdf/1810.04870\#page=3}{the preprint, p.~3}.
+\bibitem{nauty} B.~D. McKay and A. Piperno, \href{https://pallini.di.uniroma1.it/}{nauty and Traces}, program \texttt{geng}, version 2.9.3.
+\bibitem{Sh} M.~M. Shikare, P.~P. Malavadkar, S.~C. Patekar and I. Gutman, On path eigenvalues and path energy of graphs, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{79} (2018), 387--398.
+\bibitem{Zhan} X. Zhan, \Doi{10.1137/050627812}{Extremal eigenvalues of real symmetric matrices with entries in an interval}, \emph{SIAM J. Matrix Anal. Appl.} \textbf{27} (2006), 851--860.
+\end{thebibliography}
+\end{document}

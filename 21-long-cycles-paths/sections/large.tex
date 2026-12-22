@@ -1,0 +1,374 @@
+\section{A uniform bound for all large color counts}\label{sec:large}
+
+We prove the bound in \textbf{Theorem~\ref{thm:general}} for \(q\ge64\). The
+only matrix estimate needed here is \textbf{Corollary~\ref{cor:basictrace}}. We
+use \textbf{Lemma~\ref{lem:crossing}} to count single and double centers of a
+free color together. Indeed, the presence of even one member of
+\(X_i\) determines the center block of every single center of
+color \(i\).
+
+In this section and the next two we divide all masses by two.
+Thus \(w_x=u_x/2\) and \(n=N/2\). If \(s,l,i\) are the masses
+of the centers, middle vertices and leaves of a block, respectively,
+then \(2s+l\le1\). We retain \(D_{xy}\) for the entries of the
+repetition matrix and write \(D\) for the number of crossing colors.
+Choose the maximum-first model. Suppose to the contrary that
+\[
+ n\ge k-b,\qquad \gamma=1/4,\quad b=7/8+\gamma/q,\quad
+ \tau=b-1/2,\quad \rho=1.6/q,\quad z=\sqrt\rho .
+\]
+Let \(X\) be the set of atoms with at least one center and put
+\(Z=w(X)\). By \eqref{eq:weakcap}, a centerless atom either has
+only \(Q\) roles or has exactly one leaf role. Denote the total
+masses of these two types by \(Q\) and \(T\), respectively, so
+\(n=Z+Q+T\).
+
+\subsection{The rank inequality}
+Let \(D_X=\sum_{x,y\in X} D_{xy}w_xw_y\). Define
+\begin{align*}
+ F &=D_X+\sum_{x\in X}
+       \big[\rho+((m_x-1)/2-\rho(j_x+1+m_x))w_x\big],\\
+ c_Q&=\rho(q/b-k),\qquad c_T=\rho((q-1)/\tau-q)-1 .
+\end{align*}
+Then
+\begin{equation}\label{eq:largerank}
+ \tau Z\ge F+\sum_B s_B(1/2-s_B)+c_Q Q+c_T T .
+\end{equation}
+To prove \eqref{eq:largerank}, consider a block of mass \(s+l+i\).
+Its ordered contacts have mass \(2s(s+l+i)-s^2+l^2\).
+Subtracting this expression from the block mass gives
+\[
+ s(1-s)+(1-2s)i+(1-2s-l)l
+   \ge s/2+s(1/2-s)+l(1-s-l)
+\]
+since the difference between the two sides is
+\((1-2s)i-sl\ge0\) by \(i\ge s\) and \(l\le1-2s\).
+Summing over blocks counts each atom \(k\) times and each
+ordered pair \(x,y\) exactly \(1+D_{xy}\) times. Thus the
+sum of the differences plus \(\sum_{x,y}D_{xy}w_xw_y\)
+equals \((k-n)n\). In particular \(n\le k\).
+
+Assign \(w_x(1-s-l)\) to each middle vertex \(x\) of the
+block. For an all-\(Q\) atom, the mass met in its \(k\) roles
+sums to \(n+\sum_y D_{xy}w_y\). Hence the assigned terms and
+the repetitions starting at \(x\) sum to \((k-n)w_x\). For an
+atom with one leaf, omitting that role reduces this lower bound
+by at most \(w_x\). Retain only the repetitions inside \(X\)
+among those starting in \(X\). Since \(k-n\le b\) and
+\(\sum_B s_B=\sum_x m_xw_x\), we obtain
+\[
+  \tau Z\ge D_X+\sum_{x\in X}(m_x-1)w_x/2
+                      +\sum_Bs_B(1/2-s_B)-T .
+\]
+The charge columns are independent on the tight rows, each
+of which has charge one. Thus the number of atoms is at most
+the total charge. Each atom in \(X\) contributes
+\((2m_x+\ell_x)w_x=(j_x+1+m_x)w_x\). By \eqref{eq:weakcap},
+the all-\(Q\) atoms have \(qw_x\le b\) and charge \(kw_x\),
+whereas the one-leaf atoms have \((q-1)w_x\le\tau\) and
+charge \(qw_x\). Subtracting their numbers gives
+\[
+ |X|\le\sum_{x\in X}(j_x+1+m_x)w_x
+                 -(q/b-k)Q-((q-1)/\tau-q)T .
+\]
+The difference of the left and right sides is nonpositive.
+Adding \(\rho\) times this difference to the preceding lower
+bound proves \eqref{eq:largerank}.
+
+\subsection{Atoms with at least two centers}
+Put
+\begin{align*}
+ a&=1/2-2\rho,& \theta&=a^2/2,& g&=2z-4\rho,\\
+ \beta&=a-g-\theta,&\lambda&=3/4-4\rho^2,&
+ d_0&=\frac{a^2}{4(a-g)}=\frac{(1+2z)^2}8 .
+\end{align*}
+For each block let \(p_B\) be its mass of centers having at
+least two center roles. Set
+\[
+ F_0(p)=\min((a-g)p,a^2/4)-\theta p,\qquad
+ \phi(u)=\min(\theta u,\beta(1/2-u)).
+\]
+Let \(M\) be the mass of atoms with \(m=1,\ j>q/3\) or
+\(m\ge2,\ j\ge2\). For the crossing colors set
+\[
+                       E=\sum_{i\ {\rm crossing}}\sum_{x\in X_i}
+                                      (w_x-.30)_+ .
+\]
+Here \((x)_+=\max\{x,0\}\). Each atom counted in \(E\) has
+\(m=2,\ j=1\) and occurs only once, since only one of its
+two center colors is free.
+
+Consider the atoms with \(m\ge2\). Retain in \(Y\) those with
+\(p_B\ge d_0\) at every center position. Write \(h_x\) for
+their internal row sums \(\sum_{y\in Y}D_{xy}w_y\).
+By \textbf{Corollary~\ref{cor:basictrace}}, we may temporarily add
+\(a^2(m_x-1)/(4h_x)\) per unit mass in \(Y\) at a total cost
+at most \(a^2/4\) per block with \(p_B\ge d_0\). On the
+discarded atoms add \(a-g\) per unit mass, at a cost at most
+\(\sum_{p_B<d_0}(a-g)p_B\). Including these additions, lower
+bounds on the per-unit contributions to \(F\) are
+\begin{align*}
+ &\sqrt{a^2(m-1)+4\rho j}+(m-1)/2-\rho(j+1+m)
+                                      &&(x\in Y),\\
+ &2\sqrt{\rho j}+(m-1)/2-\rho(j+1+m)+a-g
+                                      &&(x\notin Y,\ m\ge2).
+\end{align*}
+Indeed, for \(x\in Y\), the diagonal gives \(h_x\ge jw_x\),
+so the sum of \(h_x,\rho/w_x\) and the added term is at least
+\[
+ h_x+\frac{a^2(m-1)+4\rho j}{4h_x}
+ \ge\sqrt{a^2(m-1)+4\rho j}.
+\]
+For the other atoms it suffices to use
+\(jw_x+\rho/w_x\ge2\sqrt{\rho j}\).
+
+
+After subtracting \(\lambda+\theta m\), both expressions
+increase with \(m\) for fixed \(j\), since
+\(1/2-\rho-\theta>0\). At \(m=2\) they reduce to
+\[
+ \sqrt{a^2+4\rho j}-1/2-\rho(j+1),\qquad
+ 2\sqrt{\rho j}-2z-\rho(j-1).
+\]
+They vanish at \(j=1\). Both are at least \(\rho\) for
+\(2\le j\le q\) by concavity. At two use
+\(1/4+6\rho+4\rho^2\ge(1/2+4\rho)^2\) and
+\(\sqrt2-1\ge z\). At \(q\) use \(\sqrt{6.4}>2.52\),
+\(\rho\le1/40\) and \(z<.16\).
+
+For an atom of mass \(w>.30\) counted in \(E\), both center
+positions have \(p_B\ge w>d_0\). It belongs to \(Y\) and
+\(h_x\ge w>a/2\). Before applying the square-root bound its
+excess per unit over \(\lambda+2\theta\) is at least
+\[
+ h_x+\frac{a^2}{4h_x}+\frac{\rho}{w}-1/2-2\rho
+            \ge\frac{(w-1/4-\rho)^2}{w}.
+\]
+Multiplication by \(w\) gives at least \(\rho(w-.30)\)
+since \(v^2\ge\rho(v-\rho/4)\) at \(v=w-1/4-\rho\).
+The cost of the additions is at most
+\(\sum_B\min\{(a-g)p_B,a^2/4\}\), by the definition of \(d_0\).
+On the other hand,
+\(\sum_{m_x\ge2}m_xw_x=\sum_B p_B\). Thus the contribution
+to \(F\) from atoms with at least two centers is at least
+\(\lambda\) times their mass minus \(\sum_B F_0(p_B)\), plus
+\(\rho E\) and their contribution to \(\rho M\).
+
+In each block write \(s=p+u+v\), where \(u,v\) are its
+single-center masses with \(j\le q/3,\ j>q/3\), respectively.
+Then
+\begin{equation}\label{eq:mixsingle}
+ F_0(p)-s(1/2-s)\le\phi(u)+\theta v .
+\end{equation}
+Indeed \(F_0(p)\) is \(\beta p\) up to \(d_0\) and
+\(\theta(1/2-p)\) thereafter. Thus \(F_0(p)\le p(1/2-p)\)
+by \(\beta\le1/2-d_0,\ \theta\le d_0\). Since both slopes of \(F_0\) are at least \(-\theta\), we have
+\(F_0(p)\le F_0(s)+\theta(u+v)\). Also,
+\(F_0(p)\le\beta p\le\beta(1/2-u)\). Taking the smaller of
+the resulting bounds gives \eqref{eq:mixsingle}.
+For single centers with \(j>q/3\) their own diagonal and the
+linear terms of \(F\) give at least
+\[
+             2\sqrt{\rho j}-\rho(j+2)\ge\lambda+\theta+\rho
+\]
+per unit. Indeed \(2\sqrt{x}-x>.927\) at both endpoints of
+\([1.6/3,1.6]\), and \(\lambda+\theta+3\rho\le.925\).
+Thus their contribution covers \(\theta v\) in
+\eqref{eq:mixsingle} as well as their shares of \(\lambda Z\)
+and \(\rho M\).
+
+\subsection{Single centers of small index}
+Each single center with \(j\le q/3\) is centered in a block
+of mass at least \(n-q+(q-j)/2+jw_x>n/3\), by \eqref{eq:point}.
+Thus there are at most two groups of these atoms per color,
+with masses \(u,v\) (now indexed by group), using zero for
+a missing group. Let \(F_i\) be their individual terms in \(F\)
+and the repetitions internal to each group, including self-pairs.
+Put
+\[
+         R_i=\lambda(1/2-u-v)+F_i-\phi(u)-\phi(v).
+\]
+The disjoint sets of ordered pairs used above give
+\begin{equation}\label{eq:bigremainder}
+     F+\sum_Bs_B(1/2-s_B)
+        \ge\lambda Z-\lambda k/2+\sum_i R_i+\rho(M+E).
+\end{equation}
+An anchor color has only the anchor in these groups. Its
+individual term \(\rho(1-2w_x)\) is nonnegative, and every
+all-\(Q\) atom belongs to its block. Therefore
+\begin{equation}\label{eq:biganchor}
+ R_i\ge(\lambda-\beta)(1/2-u)\ge3Q/16,
+\end{equation}
+using \(\lambda-\beta=3/8+2z-3\rho-2\rho^2\ge3/8\).
+A crossing color has \(R_i=\lambda/2\) by \textbf{Lemma~\ref{lem:crossing}}.
+
+\begin{lemma}\label{lem:bigfree}
+In a free color, if \(j\ge m_0\) for all members of the
+two groups and \(1\le m_0\le q/3\), then
+\[
+                  R_i\ge \rho\big(1.35+.17(m_0-1)\big).
+\]
+\end{lemma}
+\begin{proof}
+Assign to a member \(x\) a factor \(c_x\in[0,1]\). Let
+\(a_1,a_2\) be the vectors of total \(c_x w_x\) per \(Q\)
+label in the two groups, with reduced group masses \(u',v'\).
+The internal repetitions are at least
+\[
+ \|a_1\|^2+\|a_2\|^2+\sum_x(1-c_x^2)j_x w_x^2
+          \ge 2u'v'+\sum_x(1-c_x^2)j_xw_x^2 .
+\]
+Indeed, within a group the common center block accounts for
+one meeting, so all common \(Q\) labels count as repetitions.
+The last sum restores the unused part of the diagonal.
+Across the groups, each pair has a common \(Q\) label, giving
+\(a_1^\T a_2\ge u'v'\). Thus the second inequality follows
+by expanding \(\|a_1-a_2\|^2\ge0\).
+Since \((u-u')(v-v')\ge0\), we have
+\(2u'v'\ge2uv-2v(u-u')-2u(v-v')\).
+Combine the last diagonal terms with \(\rho\) per atom by
+the arithmetic--geometric mean inequality. Taking
+\(c_x=v/\sqrt{v^2+\rho j_x}\) in the first group and
+interchanging \(u,v\) in the other yields
+\[
+ F_i\ge2uv+\sum_{x\in1}w_x L_{j_x}(v)
+              +\sum_{x\in2}w_x L_{j_x}(u),\quad
+ L_j(v)=2\sqrt{v^2+\rho j}-2v-\rho(j+2).
+\]
+
+
+The function \(L_j(v)\) is concave in \(j\), with
+\(L_{q/3}(v)\ge L_1(v)\) since the difference decreases
+in \(v\) and is positive at \(1/2\). The chord joining \(L_1(v)\) to \(L_{q/3}(v)\) is therefore
+nondecreasing. Each \(j_x\ge m_0\) gives at least the value of
+this chord at \(m_0\). Since the desired bound is affine in
+\(m_0\), it suffices to check the two endpoints with the same
+endpoint function used for every member of both groups. The following two lines
+are lower bounds on \([0,1/2]\).
+\begin{align*}
+ L_1(v)&\ge\rho(2.7-8.7v),\\
+ L_{q/3}(v)&\ge .17+.8(1/2-v).
+\end{align*}
+For the first, rationalise the difference of square roots.
+It suffices to take \(\rho=1/40\) in
+\(2/(\sqrt{v^2+\rho}+v)-3\). This reduces to
+\(2\sqrt{v^2+1/40}\ge.1425+1.7825v\), whose squared difference
+has negative discriminant and positive leading coefficient.
+For the second use the tangent at \(1/2\), with value
+greater than \(.18\) and slope less than \(-.8\).
+
+Write \(c=1/2-d_0\), so \(.28<c<3/8\).
+For either line \(L\), the lower bound on \(R_i\) is
+\[
+ A(u,v)+uL(v)+vL(u),\qquad
+ A(u,v)=\lambda(1/2-u-v)+2uv-\phi(u)-\phi(v).
+\]
+This is affine in each variable separately between breakpoints.
+The six unordered corner values of \(A\) are
+\[
+\begin{array}{c|l}
+ (0,0)&\lambda/2\\
+ (1/2,0)&0\\
+ (c,0)&(\lambda-\beta)(1/2-c)\\
+ (1/2,1/2)&(1-\lambda)/2\\
+ (1/2,c)&c(1/8+\rho+2\rho^2)\\
+ (c,c)&2(3/8-c)(1/2-c)+2\rho c-4(1/2-c)\rho^2 .
+\end{array}
+\]
+All are nonnegative. For the second line every corner
+gives at least \(.13\), larger than
+\(\rho(1.35+.17(q/3-1))\). For the first line, divide by
+\(\rho\). The first four bounds are at least \(1.35\) directly.
+The fifth gives \(1.35+c(1/(8\rho)-5+2\rho)\ge1.35\).
+The last gives
+\[
+  (1/z+1)(1/2-c)+c(7.4-17.4c)-4\rho(1/2-c)
+       \ge\frac1{8z}+\frac58+.875c-.025>1.35.
+\]
+This verifies both endpoint estimates.
+\end{proof}
+
+\subsection{Summing the bounds}
+Put \(P=\lambda-\tau\). By \eqref{eq:largerank} and \eqref{eq:bigremainder},
+\begin{equation}\label{eq:sumlarge}
+ \begin{aligned}
+ \sum_i R_i+\rho(M+E)
+ &\le\lambda k/2-Pn+(P-c_Q)Q+(P-c_T)T\\
+ &<.66+.176Q .
+ \end{aligned}
+\end{equation}
+For the last line, \(0<P<3/8<c_T\) and
+\begin{align*}
+ P-c_Q&=3/8-1.6/7+\rho-4\rho^2+
+       \frac{\gamma}q\left(\frac{1.6}{(7/8)b}-1\right)<.176,\\
+ \lambda k/2-P(k-b)
+ &=21/64+\rho^2(2q-3/2)+\gamma
+             \left(1+\frac{1/2-4\rho^2}{q}\right)-\gamma^2/q^2<.66 .
+\end{align*}
+For upper bounds omit the negative terms outside
+\(\rho^2(2q-3/2)\), use \(b\ge7/8\), and set \(q=64\)
+in the resulting decreasing expressions.
+
+If \(1\le r\le2\), then \eqref{eq:biganchor} accounts for
+\(.176Q\), since \(3/16>.176\). Each free color contributes
+at least \(1.35\rho\), by \textbf{Lemma~\ref{lem:bigfree}} or by
+\(R_i=\lambda/2\) for a crossing color. Together they
+contribute at least \(1.35\rho(q-1)>.66\).
+If \(r=0\) and the groups of small index are all empty,
+then \(k\lambda/2>.66+.176k\) suffices. Otherwise choose
+the least \(j=m_0\) in those groups. All-\(Q\) atoms can
+meet the chosen atom only at its positive positions, so
+\(Q\le m_0+1\). By \textbf{Lemma~\ref{lem:bigfree}} the sum of \(R_i\)
+is at least
+\[
+                 1.6(1.35+.17(m_0-1))>.66+.176Q .
+\]
+This rules out \(r\le2\).
+
+
+It remains to assume \(r\ge3\), so \(Q=T=0\). Two or more
+crossing colors would give at least \(\lambda>.66\). We
+need one further bound. Let \(V\) be the mass of double
+centers with both centers free and no \(Q\). In the present
+units let \(h'_B=w(B)-1>0\) for a center block. By
+\eqref{eq:point} each such atom satisfies
+\[
+        h'_{B_1}+h'_{B_2}\ge(q-3)/2+(n-q)+w_x .
+\]
+Multiply by \(w_x\) and sum. Each block is counted with weight at most \(1/2\) and
+\(\sum_B h'_B\le n\) over the center blocks in each free
+color, since the blocks of a color are disjoint. Hence
+\[
+       V\le\frac{fn}{q-3+2(n-q)}\le\frac{qf}{q-3}\le1.05f .
+\]
+
+For each noncrossing free color, the low-index single
+centers and the members of \(X_i\) \emph{together} have mass
+at most one. Indeed, if \(X_i\) is empty, there are at most
+two groups of mass at most \(1/2\) each. Otherwise
+\textbf{Lemma~\ref{lem:crossing}} puts all the atoms in question in one
+center block, giving at most \(1/2\).
+
+With \(D=0\) we have thus bounded the mass outside \(M\)
+by \(r/2+f+1.05f\). Consequently
+\[
+ \sum_iR_i+\rho(M+E)
+ \ge\rho\left(1.35 f+(q/2-1/2-1.55f)_+\right)
+ \ge\frac{1.35}{1.55}\cdot .8(1-1/q)>.68 .
+\]
+With \(D=1\) the crossing color has no single centers and
+at most \(r\) members of \(X_i\) by \textbf{Lemma~\ref{lem:crossing}}.
+Their total mass is at most \(.30 r+E\). The mass outside
+\(M\) is at most \(.80r+(f-1)+1.05f+E\), whence
+\begin{align*}
+ \sum_iR_i+\rho(M+E)
+ &\ge .37+\rho\left(1.35(f-1)+(.2q-1.05-1.25(f-1))_+\right)\\
+ &\ge .37+1.6(.2-1.05/64)>.66 .
+\end{align*}
+Both estimates contradict \eqref{eq:sumlarge}. This proves
+\[
+               c_{q+1}<q+\frac18-\frac1{4q}\qquad(q\ge64)
+\]
+and completes the proof of \textbf{Theorem~\ref{thm:general}}. The numerical
+inequalities in this section can be checked independently
+with \texttt{verify/large.py}.

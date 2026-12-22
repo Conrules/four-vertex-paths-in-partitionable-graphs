@@ -1,0 +1,14 @@
+Two jumps: inputs, kernelless, vertex-restorable, arc-restorable 560 370 122 146
+Arbitrary jumps: sets, inputs, kernelless 511 2035 1379
+Triple brute checks 105
+s = 7 orders ([(43, 435), (194, 435), (299, 435)], [3, 29])
+s = 8 orders ([(447, 1360), (753, 1360)], [10, 16, 17])
+s = 9 orders ([(235, 407), (55, 703), (246, 703), (277, 703), (531, 703), (315, 7733), (1005, 7733), (2633, 7733), (5537, 7733), (6420, 7733), (7165, 7733)], [11, 19, 37])
+s = 10 orders ([], [3, 4, 7, 62])
+Three jumps: arithmetic tests, explicit constructions, general crosschecks 3760 1550 2293
+Conjecture 2.1 sample periods 650
+43 counts by jump {1: 1, 7: 1, 8: 3}
+194 counts by jump {1: 3, 7: 1, 8: 2}
+299 counts by jump {1: 3, 7: 2, 8: 1}
+Certificates for every translation at orders 43, 194, 299. Tables up to s=18 checked.
+PASS

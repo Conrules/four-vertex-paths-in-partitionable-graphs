@@ -1,0 +1,332 @@
+\section{Lists of groups and pairs of center colors}\label{sec:lists}
+
+We finish the proof for \(9\le q\le18\). Assume \(f\ge3\),
+with the two ranges and parameters of \sref{sec:extra}. We first
+bound the cost in each free color by listing the possible indices
+of one atom from each group. If the sum of these bounds is too
+large, we use the restrictions that a double center imposes on the
+groups in its two center colors.
+
+\subsection{All colors active and the first mass test}
+If \(d=f\), remove the costs of nonrepresentatives using a main
+label. The proof of \textbf{Lemma~\ref{lem:allactive}} up to
+\eqref{eq:paircharge} and \eqref{eq:twousers} applies for every
+\(q\). If each class of equal labels has at most four members
+we use \(E\le2\sigma\) in \eqref{eq:paircharge}. Otherwise use
+\(\sigma\ge4\) in \eqref{eq:twousers}. Thus
+\[
+ \sum_iY_i\le\max(2f-q+1,f-4)+\delta+Z .
+\]
+As \(h>v\), \eqref{eq:extra1} now contradicts
+\[
+                B>fp_1+v\max(2f-q+1,f-4) .
+\]
+We may therefore assume \(d<f\). By \eqref{eq:extra1} we need
+only consider \((q,f)\) with
+\begin{equation}\label{eq:firstmass}
+               B\le vn_0+(p_1-v)(f-1) .
+\end{equation}
+
+\subsection{The list for a single color}
+Use all ordinary atoms in this subsection. In each of the \(g\)
+groups of a free color, choose an atom maximizing \(\psi_j\)
+within its group. Arrange the resulting indices \(j_a\) in
+nondecreasing order. In an active color choose \(j_1=1\)
+in the main group, with all other indices at least two. In
+an inactive color all indices are at least two. Define
+\[
+ L=\min(q-1,1+\lfloor(2q-1)/r\rfloor),\quad
+ L_a=\max(2,q-j_a),\quad w_a=(j_a-f+1)_+ .
+\]
+For \(g\ge2\) keep only the lists satisfying
+\begin{equation}\label{eq:longlist}
+ \begin{gathered}
+  g\le L,\quad \sum_a L_a<2q,\qquad \sum_a w_a\le r,\qquad
+               \sum_a\max(L_a,w_a)\le2q,\\
+           \sum_{c\notin\{a,b\}}w_c\le j_a+j_b-2\quad(a\ne b).
+ \end{gathered}
+\end{equation}
+
+Indeed, \eqref{eq:groupnumber} and the lower bound \(2+\xi\)
+on the mass of each center block give \(g\le L\). By \eqref{eq:point}
+block \(a\) has mass at least \(L_a+\xi\). Since the blocks are
+disjoint, \(\sum_a L_a\le2q-(g-1)\xi<2q\).
+Block \(a\) contains at least \(w_a\) anchors since the chosen atom uses
+that many labels of anchored colors. These sets of anchors are
+disjoint. Summing the stronger of the two bounds for each block
+costs at most \(\delta\) in deficits. Thus
+\(\sum_a\max(L_a,w_a)\le2q+\xi+\delta<2q+1\), giving the integer
+bound.
+
+For the pair constraint let \(x,y\) denote the chosen atoms and
+also their masses, with blocks \(A,B'\). Write
+\(p_A=q+\xi-n_A,\ p_{B'}=q+\xi-n_{B'}\), and let \(w'\)
+be the mass of anchors outside \(A\cup B'\). The two atoms share
+a \(Q\) label in a free color. In this label \(2-x-y\) is the
+sum of the shortfall \(2-s-t\) and the mass of all other positive
+members. Each such member in \(A\) or \(B'\) gives a repetition
+with \(x\) or \(y\), respectively, and those outside include no
+anchors. Hence
+\[
+ 2-x-y\le e_x+e_y+p_A+p_{B'}-\xi-w' .
+\]
+Using \(e_x=j_a(1-x)-p_A\) and the analogous identity for \(y\)
+gives
+\[
+  w'+\xi\le (j_a-1)(1-x)+(j_b-1)(1-y)\le j_a+j_b-2 .
+\]
+Since \(w'\ge\sum_{c\notin\{a,b\}}w_c-\delta\) and \(\delta<1\),
+integrality gives
+the last constraint of \eqref{eq:longlist}.
+
+\pp{Inactive color}
+For an empty color the bound is zero and for one group it is
+\(v\). For a longer list take the sum of the largest
+\(\min(g,\max(2,2q-(g-1)r))\) of its \(\psi_{j_a}\).
+Indeed, if the total group mass exceeds two, it is at most
+\(2q-(g-1)r\) by \eqref{eq:groupnumber}. Since each group has
+mass at most one, assigning mass first to the groups of highest
+cost gives the stated upper bound. Call the maximum of
+these bounds \(U\).
+
+\pp{Active color}
+A single group costs at most \(p_1\). With \(g\ge2\) write
+\(a,x,b,Y\) for the total mass of representatives, their largest
+mass, their number and the total mass outside the main group.
+Every outside atom uses all the representative labels, which
+must lie in distinct other free colors. So
+\[
+ b\le b_0=\min(j_2,f-1),\qquad x\ge a/b,\qquad Y\le2-x .
+\]
+Write \(c_1,c_2\) for the two largest outside costs
+\(\psi_{j_a}\), padding by zero. Since each outside group has mass at most one and their total
+mass is at most \(2-x\), their cost is at most \(c_1+(1-x)c_2\).
+The main group costs at most \(p_1a+v(1-a)\). Substituting
+\(x\ge a/b_0\), we obtain
+\(v+(p_1-v)a+c_1+(1-a/b_0)c_2\). Taking the larger value at
+\(a=0,1\) gives
+\begin{equation}\label{eq:twooutside}
+       \max\{v+c_1+c_2,\ p_1+c_1+(1-1/b_0)c_2\} .
+\end{equation}
+Use this in the first range. For \(13\le q\le18\) take instead
+the maximum over the following possibilities.
+\begin{enumerate}
+\item If \(b=1\), the representative saves \((a-\tau)_+^2\)
+in total cost by \sref{sec:improvements}. Use
+\[
+                     v+c_1+c_2+M_\tau(p_1-v-c_2).
+\]
+\item If \(b\ge2,\ g=2\), every outside atom shares its center
+block and at least two labels with the entire outside group.
+Thus \(h_x^+\ge2Y\) there, including self-contacts.
+For \(j=2\) use \sref{sec:improvements} with \(L=2Y\). For
+\(j\ge3\) use \(w\). The outside cost is at most
+\[
+ \max\{wY,vY-(2Y-\tau\sqrt2)_+^2/2\}
+             \le\max\{w,(v\tau\sqrt2+v^2/4)/2\}.
+\]
+Indeed \(Y\le1\), and the second expression in the first maximum
+is increasing up to \(Y=\tau\sqrt2/2\). Beyond this point it is
+a concave quadratic with maximum at \(Y=(\tau\sqrt2+v/2)/2\).
+Add \(p_1\) for the main group. We may use \(\sqrt2\le1.414214\).
+\item If \(b\ge2,\ g\ge3\), \textbf{Lemma~\ref{lem:two}} rules out \(j=2\)
+outside. Use \eqref{eq:twooutside} only on lists with \(j_2\ge3\).
+\end{enumerate}
+Let \(P\) be the maximum of the active bounds. All these bounds
+still apply when we delete nonrepresentatives using main labels.
+Indeed the lists can be formed before deletion. In (i) the
+corrected representative cost is nonnegative as \((1-\tau)^2<p_1\).
+In (ii) one can use the larger of \(w\) and the reduced
+per-unit bound, so the same inequality holds after deletion.
+For cases satisfying \eqref{eq:firstmass}, the arithmetic
+checks give \(P\ge U\).
+
+\subsection{A free color with no ordinary atom}
+In this case the cost is at most \((f-1)P\). The test
+\(B>(f-1)P\) works except at \((q,f)=(17,3),(18,3)\).
+For these two rows use the deletion of main-label users as
+above. In the notation of \sref{sec:groups}, a multiple color
+is active and has a counted atom outside its main group.
+For multiple colors retain the directed edges of
+\sref{sec:anchored}. The bounds \eqref{eq:main} and \eqref{eq:receive}
+give, with no assignments,
+\begin{equation}\label{eq:again}
+ B_i\le p_1-(p_1-v)(1-a_i)+vY_i,\qquad
+             x_i+Y_i+\sum_{j\to i}Y_j\le2 .
+\end{equation}
+We have \(P+U<B,\ P+p_1<B\), so the other two colors \(i,j\)
+must both be multiple. Write \(g\) for the missing color.
+If \(i\to j\), all representatives of \(j\) have their labels
+in \(g\), since there is no reverse edge. Thus \(h_j=1\),
+\(x_j=a_j\). By \eqref{eq:again}, \(Y_i+Y_j\le2-a_j\).
+The two main groups together cost at most
+\(p_1+v+(p_1-v)a_j\). Adding \(v(2-a_j)\) and maximizing
+over \(0\le a_j\le1\) gives total cost at most
+\[
+                    p_1+3v+\max(0,p_1-2v)<B .
+\]
+This applies also to the opposite direction.
+
+If there is no edge, each color has just one representative,
+with its label in \(g\). Each has at most three groups, so
+\(X\le6\). If \(D_0\le11\), we have
+\(B+\gamma(n_0-17)>2P\), contrary to \eqref{eq:extra2}.
+Suppose \(D_0>11\). A double center with no \(Q\) and an
+anchored center color has its other center in \(g\), by
+the proof of \textbf{Lemma~\ref{lem:threefree}}. Those with center colors
+\(i,j\) have mass at most two. Indeed, choose two ordinary
+atoms in distinct \(i\)-groups. Such a double center must meet
+one of them in its center block in \(j\), giving at most two
+possible blocks. The same argument bounds each pair \(i,g\)
+and \(j,g\) by two. In particular the mass of double centers
+centered in \(g\) exceeds nine, so \(K_g\ge10\).
+
+Fix \(i\) and its representative label \(D_i\). Choose a double
+center with no \(Q\), centered in \(g\) outside \(D_i\) and
+in an anchored color \(\alpha\). Such a choice exists since
+otherwise \(D_0\le6+1\). We claim all counted outside atoms
+of \(i\) lie in a single group. If \(U_\alpha\) lies in the
+main block of \(i\), every outside atom is in \(P_\alpha\)
+to meet it. All these atoms use \(D_i\), so the chosen double
+center must be a leaf in their center block in \(i\).
+Otherwise the representative lies in \(P_\alpha\), and the
+double center must be a leaf in the main block of \(i\).
+An outside atom then has to meet the double center in
+\(\alpha\), outside \(P_\alpha\). Whether a leaf or a \(Q\)
+there, it must have \(U_\alpha\) in its center block in \(i\).
+This proves the claim. The same holds for \(j\).
+
+Use \eqref{eq:ten} on each representative and each counted
+outside atom, since they use the label in \(g\). Each outside
+group has mass at most one. The resulting total cost is at most
+\(2(v+v_0+M_\tau(p_0-v))<B\).
+
+\subsection{All free colors represented by ordinary atoms}
+Restore all costs. Put \(s=f-d\ge1\) and \(C=dP+sU\).
+By \eqref{eq:extra1}, \(B<\sum_i B_i\le C\), so we can discard
+every case with \(B>C\). When \(f=3\), \textbf{Lemma~\ref{lem:threefree}} gives
+\(X+D_0\le17/2\). In the first range \(B+\gamma(n_0-17/2)>3P\)
+for every row under consideration, and in the second
+\(B+\gamma(n_0-17/2)>C\) on the remaining rows.
+These inequalities contradict \eqref{eq:extra2}. Hence \(f\ge4\).
+
+Call a double center with no \(Q\) external here if it is centered
+in no ordinary group's center block. Both its center colors
+\(i,j\) must be free by the proof of \textbf{Lemma~\ref{lem:threefree}}.
+Every ordinary atom centered in \(i\) must be in the double
+center's block in \(j\), and conversely. Thus for a fixed
+pair the mass of external double centers is at most one.
+Every ordinary atom of \(i\) and every ordinary atom of \(j\)
+can meet one another only at a shared \(Q\) label. These
+conclusions apply to the two center colors of the external
+atom. It may be a leaf in the main block of a third color.
+Each ordinary group and the double centers centered in its
+block have combined mass at most one. Hence
+\(X+D_0\le fL+\binom f2\). In the second range first discard
+\(B+\gamma(n_0-fL-\binom f2)_+>C\).
+
+For the remaining rows the following three comparisons suffice,
+apart from two cases treated below.
+\begin{enumerate}
+\item If some external pair consists of two active colors,
+their representatives must use the same label. All ordinary
+atoms of both colors use this label. Compare
+\(C-2P+2p_1\) with \(B\).
+\item For a pair with \(i\) active and \(j\) inactive, the
+label of the heaviest representative of \(i\) receives all
+ordinary atoms of \(j\) and all outside atoms of \(i\).
+This gives the cost bound \(C-P-U+p_1+2v\), used in the
+first range. In the second we subtract
+\(\min(p_1-v,v/(f-2))\) as well. Indeed if the combined mass
+of the two sets is at most one we save \(v\). Otherwise, if
+\(i\) has outside atoms, they share all representative labels,
+in distinct free colors other than \(i,j\). If there are no
+outside atoms then \(j\) has multiple groups, and these all
+use every representative label of \(i\). Again the labels
+must be in distinct free colors other than \(i,j\), by
+\textbf{Lemma~\ref{lem:anchorproperties}}. Thus \(h_i\le f-2\).
+The combined mass is at most \(2-a_i/h_i\), and the main
+group costs at most \(p_1-(p_1-v)(1-a_i)\), so the saving is at least
+\((p_1-v)(1-a_i)+va_i/(f-2)\ge\min(p_1-v,v/(f-2))\).
+Compare the resulting bound with \(B\).
+\item With no external pair involving an active color, use
+\(X+D_0\le fL+\binom s2\), comparing \(C\) with
+\(B+\gamma(n_0-fL-\binom s2)_+\).
+\end{enumerate}
+A case with too few active colors for its indicated pair is
+omitted. For \(9\le q\le12\) the only triples \((q,f,d)\)
+reaching these comparisons are
+\((11,4,3),(12,4,2),(12,4,3),(12,5,4)\).
+All are excluded. In the second range the only triples left
+by the comparisons are \((17,7,6),(18,8,7)\).
+
+\subsection{The last two triples}
+In both triples \(d=f-1\), and, putting \(\Lambda=C-B\), we have
+\(p_1-v\ge v/2\) and
+\begin{equation}\label{eq:lastpressure}
+ 0\le\Lambda<\min\left\{P-p_1-v/6,\ U-v,\
+  2(P-p_1-v)+\min(v,p_1-v),\ 3(P-p_1-3v/4)\right\}.
+\end{equation}
+Delete nonrepresentatives using main labels again.
+By \eqref{eq:again}, every active color is multiple with
+\(Y_i>1/6\), since otherwise the saving from \(P\) exceeds
+\(\Lambda\). Denote the unique inactive color by \(g\).
+
+If there is no directed edge, every active color has its
+unique representative label \(D_i\) in \(g\). A counted ordinary
+atom of \(g\) using a label in \(i\) uses it outside the main
+block. It can meet the representative of \(i\) only by being
+a center at \(D_i\) in \(g\). Thus different counted groups of
+\(g\) cannot share a label in any free color. There is at most
+one such group, saving \(U-v\), a contradiction.
+
+If some edge \(i\to j\) has \(h_j=1\), \eqref{eq:again} gives
+the same two-color bound \(p_1+3v+\max(0,p_1-2v)\) as before.
+Subtracting this bound from \(2P\) gives
+\(2(P-p_1-v)+\min(v,p_1-v)>\Lambda\) by \eqref{eq:lastpressure},
+a contradiction.
+Otherwise let \(\mathcal I\) be the colors receiving an edge.
+Each \(i\in\mathcal I\) has \(h_i\ge2\) and sends at least
+\(h_i-1\) edges, all ending in \(\mathcal I\).
+Every color in \(\mathcal I\) therefore sends at least one edge
+to another color in \(\mathcal I\). Since there are no reverse
+edges, \(|\mathcal I|\ge3\). In the sum of the second inequality of
+\eqref{eq:again} over \(\mathcal I\), each \(Y_i\) occurs once at
+\(i\) and at least \(h_i-1\) times at the ends of its outgoing edges.
+Consequently
+\[
+               \sum_{i\in\mathcal I}(h_iY_i+x_i)\le2|\mathcal I|.
+\]
+Since \(x_i\ge a_i/h_i\) and \(h_i\) is an integer at least two,
+\[
+ (h_i-2)Y_i+x_i+2(p_1/v-1)(1-a_i)
+                      \ge(h_i-2)/6+1/h_i\ge1/2 .
+\]
+For the first inequality we used \(Y_i>1/6\) and
+\(2(p_1/v-1)\ge1\). The second follows from
+\((h_i-2)/6+1/h_i-1/2=(h_i-2)(h_i-3)/(6h_i)\ge0\).
+Subtracting the sum of these lower bounds from the preceding
+upper bound gives
+\(\sum_{i\in\mathcal I}(vY_i-(p_1-v)(1-a_i))\le3v|\mathcal I|/4\).
+Thus the first inequality of \eqref{eq:again} gives total cost
+on \(\mathcal I\) at most \(|\mathcal I|(p_1+3v/4)\).
+This contradicts the last term of \eqref{eq:lastpressure}.
+
+\pp{Arithmetic check}
+The scripts \texttt{verify/groups.py} and
+\texttt{verify/extension.py} implement the comparisons for the
+two ranges, respectively. They enumerate both active and inactive
+lists in \eqref{eq:longlist} for the rows retained by
+\eqref{eq:firstmass}. For \(g\ge2\) the numbers of such lists
+in order of increasing \(q\) are
+\[
+ 227,\ 453,\ 825,\ 1400,\ 3693,\ 5746,\ 8728,\ 13011,\ 19076,\ 27543 .
+\]
+The second script counts \(2\,018\,302\) local integer choices
+for its basic costs, including the second choice for \(f=2\).
+Special restrictions on individual labels are checked separately.
+These lists allow configurations which need not be realized by
+any model. Each comparison uses integers or rational numbers.
+The reductions above exclude every strict model in the indicated
+ranges. Together with \textbf{Theorem~\ref{thm:coefficient}} and \textbf{Example~\ref{ex:stars}} and the
+earlier cases, this proves \textbf{Theorem~\ref{thm:fixed}}. \proofend

@@ -1,0 +1,369 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\bd}{b}
+\newcommand{\lam}{\lambda}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Deltaa}{\Delta}
+\newcommand{\lamg}[2]{\lambda_{#1}(#2)}
+\newcommand{\Ha}{\mathop{\rm H}\nolimits}
+
+\begin{document}
+
+\paperheading{Optimal Local Edge Connectivity and\\the Realization of Cut Sequences}{Optimal Local Edge Connectivity and the Realization of Cut Sequences}
+
+\paperabstract{We prove a conjecture of Fricke, Oellermann and Swart. Every graphic sequence with minimum degree at least two has a simple realization in which the local edge connectivity of every pair of vertices equals the smaller of their degrees. The proof gives a polynomial-time construction. We also characterize the cut sequences of connected simple graphs. After deleting the terms equal to one, it suffices to add a single term determined by the maximum and the parity of the sum, and test whether the resulting sequence is graphic.}{local edge connectivity, cut sequence, graphic sequence, Gomory--Hu tree}
+
+\section{Introduction}
+All graphs are finite, simple and undirected. Write $d(v)$ for degree, $b(S)$ for the size of the edge boundary of $S$, and $\lambda(u,v)$ for the minimum size of an edge cut separating $u$ from $v$. Equivalently, $\lambda(u,v)$ counts a maximum family of edge-disjoint paths. A graph is \emph{optimally edge-connected} if
+\[
+       \lambda(u,v)=\min\{d(u),d(v)\}\qquad(u\ne v).
+\]
+This is also called maximal local edge connectivity. Fricke, Oellermann and Swart conjectured that every graphic sequence of minimum degree at least two has such a realization. See Oellermann~\cite[p.~25, Conjecture~E]{O} and Dankelmann and Oellermann~\cite[p.~167]{DO}. In this paper, we prove the conjecture.
+
+\begin{theorem}\label{th:optimal}
+Every graphic sequence with smallest term at least two has an optimally edge-connected simple realization. Such a realization can be constructed in polynomial time.
+\end{theorem}
+
+A \emph{cut sequence} is the decreasing list, allowing ties, of the edge weights of a Gomory--Hu tree. The list depends only on the graph. Hofmann \cite[Chapter~4]{Hof} gives sufficient conditions using shifted Erd\H{o}s--Gallai inequalities and exhibits realizations outside those conditions. We give an exact criterion.
+
+\begin{theorem}\label{th:cuts}
+From a list of $n-1$ positive integers delete all ones and order the remaining terms as $c_1\ge\cdots\ge c_m$. If $m=0$ the list is realizable by a tree. Otherwise it is the cut sequence of a connected simple graph if and only if the augmented list below is graphic.
+\begin{equation}\label{eq:aug}
+       (c_1+\epsilon,\ c_1,\ c_2,\ldots,c_m),
+       \qquad \epsilon=\left(\sum_{i=2}^{m}c_i\right)\bmod 2 .
+\end{equation}
+\end{theorem}
+
+For example, the cut sequence $(4,4,2,2,2)$ violates the shifted inequality at index two. The augmented list $(4,4,4,2,2,2)$ is realized by a triangle with a different new common neighbor on each of its three edges, retaining the original edges. In general, the cut sequence of an optimally edge-connected graph is its degree sequence with one maximum term omitted. This gives the sufficiency in \textbf{Theorem~\ref{th:cuts}} by \textbf{Theorem~\ref{th:optimal}}. To prove necessity, we use a Gomory--Hu tree to verify the Erd\H{o}s--Gallai inequalities and show that a parity adjustment is always possible.
+
+\section{Choosing Vertices of Equal Degree}
+For disjoint nonempty sets $A,B$, let $\lambda(A,B)$ be the minimum size of a cut placing all of $A$ on one side and all of $B$ on the other. We first record a restriction on cuts through four terminals.
+
+\begin{lemma}\label{lem:four}
+If four vertices are pairwise joined with edge connectivity at least $q>0$, some partition of them into two pairs requires more than $q$ edges to separate the pairs.
+\end{lemma}
+\begin{proof}
+Otherwise choose a cut of size $q$ for each of the three partitions. Label every vertex by its three side bits, using $000$ at one terminal. The four terminal labels are $000,011,101,110$. Each corresponding label class has boundary at least $q$, since it separates two terminals. Their four boundaries thus sum to at least $4q$. Each edge contributes at least as much to the sum of the three cut sizes as to this boundary sum. Indeed an edge between two terminal classes changes two bits, and an edge leaving just one such class changes at least one bit. This gives $3q\ge4q$, a contradiction.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.9cm]
+\foreach \x/\txta/\txtb in {0/00/11,4.2/01/10,8.4/01/10}{
+  \begin{scope}[xshift=\x cm]
+  \fill[water,rounded corners] (0,0) rectangle (1.48,1.65);
+  \fill[peach,rounded corners] (1.65,0) rectangle (3.13,1.65);
+  \end{scope}}
+\foreach \x/\a/\b/\c/\d in {0/000/011/101/110,4.2/000/101/011/110,8.4/000/110/011/101}{
+  \begin{scope}[xshift=\x cm]
+  \node[txt] at (.74,1.2){\texttt{\a}};
+  \node[txt] at (.74,.45){\texttt{\b}};
+  \node[txt,text=ember] at (2.39,1.2){\texttt{\c}};
+  \node[txt,text=ember] at (2.39,.45){\texttt{\d}};
+  \end{scope}}
+\end{tikzpicture}
+\caption{The three hypothetical minimum cuts. The side bits of any two terminals differ in exactly two positions.}
+\end{figure}
+
+\begin{lemma}\label{lem:choose}
+Let $A,L$ be disjoint sets of vertices such that any two vertices of $A\cup L$ have local edge connectivity at least $q>0$. If $A\ne\varnothing$, suppose further that $\lambda(A,L)>q$. For each $2\le m\le |L|$, there is a set $P\subseteq L$ of size $m$ such that
+\[
+ \lambda(A,P)>q\quad\text{if }A\ne\varnothing,\qquad
+ \lambda(A\cup P,L\setminus P)>q\quad\text{if }|L\setminus P|\ge2.
+\]
+\end{lemma}
+\begin{proof}
+Suppose first that $A=\varnothing$. If $|L|-m\le1$, any choice of $P$ works. Otherwise, take four vertices of $L$ and apply \textbf{Lemma~\ref{lem:four}} to obtain two pairs requiring more than $q$ edges to separate. Choose $P$ to contain one pair and avoid the other, which is possible since $2\le m\le |L|-2$.
+
+Now suppose that $A\ne\varnothing$. Put two members of $L$ in the same class if some shore of boundary $q$ disjoint from $A$ contains both, and include equality. This relation is transitive. When two such shores share a terminal, their intersection and union each have boundary at least $q$, so submodularity forces both to have boundary $q$. If there were just one class, fix a member and take the union of the shores pairing it with every other member. The union would separate $L$ from $A$ at cost $q$. Thus there are at least two classes. A set meeting two classes cannot lie in a shore of boundary $q$ disjoint from $A$.
+
+Take two points in different classes for $P$. This suffices if at most one point will be left. Otherwise, if there are two disjoint pairs each meeting different classes, include one pair and reserve the other for the complement. If no such pairs exist, the classes have sizes $1,|L|-1$. Indeed a largest class of size at least two can be paired twice with its complement if that complement has size at least two, and four singletons also suffice.
+
+Take the singleton $p$ and three other points. By \textbf{Lemma~\ref{lem:four}} we may pair $p$ with one of the three so that separating that pair from the other two costs more than $q$. Include the pair containing $p$ in $P$ and leave the opposite pair out. Fill all unused places arbitrarily.
+\end{proof}
+
+\section{The Proof of \texorpdfstring{Theorem~\ref{th:optimal}}{Theorem 1.1}}
+For a graph of maximum degree $\Delta$, let $A$ and $B$ denote its vertices of degrees $\Delta$ and $\Delta-1$. We strengthen \textbf{Theorem~\ref{th:optimal}} by requiring
+\begin{equation}\label{eq:ind}
+       \lambda(A,B)\ge\Delta\qquad\text{whenever }|B|\ge2 .
+\end{equation}
+This asks for one extra unit only when the two entire degree classes are separated. A cut isolating a single vertex of $B$ still has size $\Delta-1$.
+
+\subsection{Reduction of the minimum degree}
+Lists of twos are realized by cycles. If just one degree $\Delta$ exceeds two, it is even by the handshaking lemma and thus at least four. Use $\frac{\Delta}{2}$ cycles sharing only the vertex of degree $\Delta$, distributing the other vertices with at least two on each cycle. There are enough since $\Delta\le n-1$. The graph is bridgeless, so all pairs have connectivity at least two, and $B$ is empty.
+
+In all remaining cases remove a vertex $x$ of minimum prescribed degree $m$ and decrease the $m$ largest remaining entries by one. This is the Havel--Hakimi reduction at a minimum term~\cite{Hak}. The reduced list is graphic. Indeed in any realization, if $x$ sees $b$ but misses $a$ with $d(a)\ge d(b)$, some neighbor $z$ of $a$ other than $b$ misses $b$. This follows by comparing the two neighborhoods off $\{a,b\}$, since $x$ occurs only on the $b$ side. Replace $xb,az$ by $xa,bz$ until the desired neighbors have been chosen.
+
+The new minimum is at least two. This is automatic for $m\ge3$, and for $m=2$ there are at least two entries above two. Take an optimal realization $H$ of the shorter list satisfying \eqref{eq:ind} for its own maximum. We shall choose the $m$ neighbors $P$ of $x$ among the prescribed reduced degree classes. Any choices in ties produce the same degree list.
+
+\subsection{Restoring the deleted vertex}
+Write $r$ and $s$ for the numbers of original entries $\Delta$ and $\Delta-1$ \emph{excluding} $x$. In particular $r\ge1$, and in a regular list $r=n-1$. A graph is optimally edge-connected if and only if every cut has size at least the smaller of the two maximum degrees on its sides. Indeed, necessity follows by taking a vertex of maximum degree on each side. For sufficiency, apply the cut bound to a minimum cut separating any given pair.
+
+A cut isolating $x$ meets this test. If it splits the old vertices and crosses a new edge, its size has gone up by at least one and each side's maximum has gone up by at most one, since $x$ has minimum degree. Only cuts keeping $P$ with $x$ need attention.
+
+If $r\le m$, then $P$ includes all $r$ old vertices prescribed degree $\Delta$. They have degree $\Delta-1$ in $H$, and the opposite side has unchanged maximum at most $\Delta-1$. Thus every choice gives optimality. If $r>m$, the $r-m$ unchanged vertices of degree $\Delta$ form $A_H$. The chosen vertices $P$ have degree $\Delta-1$ in $H$. We need only ensure
+\begin{equation}\label{eq:choose}
+       \lambda_H(A_H,P)\ge\Delta.
+\end{equation}
+Indeed any cut splitting $A_H$ already costs $\Delta$. A cut keeping $P$ with $x$ and with all of $A_H$ has unchanged degree bound on the opposite side. The remaining possibility, a cut placing $A_H$ opposite $P$, is covered by \eqref{eq:choose}.
+
+We now choose the vertices to be raised so as to satisfy~\eqref{eq:choose} when needed and preserve~\eqref{eq:ind}. Let $B_0$ be the set of the $s$ old vertices prescribed degree $\Delta-1$. Thus $B=B_0$ or $B_0\cup\{x\}$. When $|B|\ge2$ but $s=1$, we have $x\in B$ and $m=\Delta-1$. In particular $r\ge m$, since $r+s=n-1$ and $\Delta\le n-1$. If $r\ge m$, every vertex of $P$ belongs to $A$. A cut separating $A$ and $B$ then crosses all $m$ new edges as well as a nonempty cut of $H$. This gives~\eqref{eq:ind} when $s=1$.
+
+\key{Case 1. $r\ge m$}
+Let $A'$ be the set of vertices of degree $\Delta$ in $H$, possibly empty. The degree-$(\Delta-1)$ class $L$ of $H$ consists of the $m$ vertices to be raised and the $s$ vertices of $B_0$. Since $H$ is optimal, any two vertices of $A'\cup L$ have local edge connectivity at least $\Delta-1$. If $A'\ne\varnothing$, then $\lambda_H(A',L)\ge\Delta$ by~\eqref{eq:ind} in $H$, since $|L|\ge m\ge2$.
+
+Apply \textbf{Lemma~\ref{lem:choose}} with $A'$ in place of $A$ and $q=\Delta-1$. Choose the resulting $m$ vertices as $P$ and let $B_0=L\setminus P$. When $r>m$, the first assertion gives~\eqref{eq:choose}, so $G$ is optimal. When $r=m$, optimality follows directly from the cut argument above. If $s\ge2$, the second assertion gives
+\[
+ \lambda_H(A'\cup P,B_0)\ge\Delta.
+\]
+Every cut separating $A$ from $B$ separates these two sets, proving~\eqref{eq:ind}. The case $s=1$ was treated above.
+
+\key{Case 2. $r<m$}
+Optimality is already proved. To check~\eqref{eq:ind}, we may assume $|B|\ge2$ and hence $s\ge2$. All $r$ maxima and at least one member of $B_0$ are chosen. If some member of $B_0$ is untouched, its degree in $H$ is $\Delta-1$, as is that of each old maximum. A cut separating $A$ and $B$ costs at least $\Delta-1$ in $H$ and crosses a new edge.
+
+Otherwise all of $B_0$ is chosen. If $r\ge2$, the old cut costs at least $\Delta-2$. At least two new edges cross, since $x$ is either with $B$ or is opposite all $s\ge2$ members of $B_0$.
+
+It remains to consider $r=1$ when all of $B_0$ is chosen. The unique maximum in $H$ has degree $\Delta-1$, and its next class $L$ of degree $\Delta-2$ has at least $s$ vertices. By \eqref{eq:ind} in $H$ and \textbf{Lemma~\ref{lem:choose}} with $q=\Delta-2$, choose the $s$ members of $B_0$ from $L$ so that separating them from the maximum costs at least $\Delta-1$. At least one new edge crosses. This proves \eqref{eq:ind} and completes the induction.\hfill$\qedsymbol$
+
+\subsection{The choice of neighbors and the running time}
+\noindent\begin{minipage}[c]{.31\linewidth}
+\centering
+\begin{tikzpicture}[scale=.96]
+ \foreach \v/\a/\b in {p/0/0,q/3/0,u/.7/1.25,v/2.3/1.25,w/1.5/-1.2}{
+     \coordinate (\v) at (\a,\b);}
+ \draw[edge] (p)--(u)--(v)--(q)--(w)--(p)--(q);
+ \foreach \a/\b in {p/left,q/right,u/above,v/above,w/below}
+  \node[vtx,label=\b:{$\a$}] at (\a){};
+ \node[hot,inner sep=2.7pt] at (u){};
+ \node[hot,inner sep=2.7pt] at (w){};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+The list $(3,3,3,3,2,2)$ reduces to $(3,3,2,2,2)$. In the realization at left, $u,v,w$ all have degree two. Choosing $u,v$ for the new vertex $x$ gives a cut of size two around $\{x,u,v\}$, separating vertices of degree three. Choosing $u,w$ instead puts the two new neighbors on different branches. The cut test in Case~1 now holds.
+\end{minipage}
+\par\medskip
+
+A set separation test is a unit-capacity minimum cut after identifying the terminals on each side, allowing parallel edges. The pair tests in the two lemmas and the degree reduction take polynomial time. There are fewer than $n$ reductions.
+
+\section{Leaves, Bridges and Cut Trees}
+\subsection{The unrestricted degree-list test}
+For completeness \textbf{Theorem~\ref{th:optimal}} gives the full test after the elementary reduction in \cite[p.~167]{DO}. Discard zeros. An empty list is harmless, and if all remaining degrees are one, the only nonempty optimal possibility is a single edge. If exactly one degree exceeds one, the positive part must be a star.
+
+Otherwise write $d_1\ge d_2\ge\cdots$ with $d_2\ge2$, and let $\ell$ count the ones. The test is
+\[
+       d_1-\ell\ge d_2
+       \quad\text{and}\quad
+       (d_1-\ell,d_2,\ldots,d_{n-\ell})\text{ is graphic},
+\]
+where $n$ now counts positive degrees. Every leaf must attach to a unique maximum. Indeed, if its neighbor has some other vertex of at least its degree, the leaf edge cannot help paths to that vertex. All leaves thus attach to the same vertex, and its remaining degree must be at least $d_2$. Conversely use \textbf{Theorem~\ref{th:optimal}} on the reduced list and attach the leaves at the vertex of degree $d_1-\ell$.
+
+\subsection{Facts about the cut sequence}
+A Gomory--Hu tree $T$ of $G$ is a weighted tree on $V(G)$ in which each tree edge $uv$ has weight $\lambda_G(u,v)$ and its deletion induces a cut of that size in $G$~\cite{GH}. Local connectivity is the minimum tree weight on the connecting path. Indeed a cut separating its ends separates the ends of some path edge, and a lightest path edge gives a matching cut.
+
+For integer $p\ge1$, the classes of vertices connected at level $p$ are the components left after deleting tree edges of weight less than $p$. Thus the number of weights at least $p$ equals the order minus the number of classes, proving independence of $T$. If a graph is optimal, the vertices of degree at least $p$ form a single class when nonempty, and all others are singletons. Consequently its cut sequence is its degree list with one maximum omitted.
+
+Contracting a bridge deletes exactly one entry equal to one. For $p\ge2$ the two classes containing its endpoints merge, and no other classes change. To see this, the two original sides meet at a single vertex after contraction. Paths within a side do not need the other side, and connectivity across the join is the smaller of the two connectivities to the common vertex. Simplicity is preserved. Conversely adding a leaf appends one weight equal to one.
+
+\subsection{Constructing a graph from the augmented list}
+When the augmented list \eqref{eq:aug} is graphic, realize it by \textbf{Theorem~\ref{th:optimal}}. Omitting one maximum leaves precisely the required terms above one. Append the prescribed number of leaves. If the input consists only of ones, any tree of the right order suffices, including a singleton for empty input.
+
+\section{The Necessity in \texorpdfstring{Theorem~\ref{th:cuts}}{Theorem 1.2}}
+We now prove necessity in \textbf{Theorem~\ref{th:cuts}}. Contract all bridges and assume the resulting graph has $m+1\ge2$ vertices, with cut sequence $c_1\ge\cdots\ge c_m\ge2$. Consider the list
+\[
+                 a=(c_1,c_1,c_2,\ldots,c_m)
+\]
+before the parity adjustment. We will verify the ordinary Erd\H{o}s--Gallai inequalities~\cite{EG} and show that equality in any one of them forces an even sum.
+
+\subsection{Marking vertices in a cut tree}
+Fix $2\le r\le m+1$ and order the tree edges by decreasing weight, with arbitrary tie breaking. Use the forests $F\subseteq H$ consisting of the first $r-1$ and the first $h$ edges respectively, where
+\[
+              h=\max\{r-1,\#\{i:c_i>r\}\}.
+\]
+Root the component of $F$ containing the first edge at one of its endpoints. Root all other nontrivial components arbitrarily. Mark every nonroot vertex of these components and also the selected endpoint of the first edge. Charge each edge weight to its child, and charge $c_1$ again to that selected root. This marks $r$ distinct vertices, each charged at most its degree. Write $M$ for the marked set.
+
+Let $V_i$ be the components of $H$, including isolated vertices. Put $h_i=|V_i|-1$ and $s_i=|M\cap V_i|$. Then $\sum h_i=h$, $\sum s_i=r$, and $s_i\le h_i$ except possibly in the component containing the extra root. Each component carrying a mark has $h_i\ge1$.
+
+The contribution to the marked degree sum from edges internal to components is at most $\sum_i s_i h_i$. Each edge between components is counted at least once by $\sum_{j>h}c_j$, since its path in $T$ uses a deleted tree edge and the corresponding fundamental cut has that weight. Only edges with both ends marked might need a second charge. Simplicity therefore gives
+\begin{align}
+ \sum_{j=1}^r a_j
+   &\le \sum_{v\in M}d(v)
+    \le \sum_i s_i h_i+\sum_{i<j}s_i s_j+\sum_{j>h} c_j \notag\\
+   &\le rh+\sum_{j>h} c_j
+    = r(r-1)+\sum_{j=r}^{m}\min(r,c_j).
+    \label{eq:mark}
+\end{align}
+For the last inequality, $s_i s_j\le s_i h_j+s_j h_i$. At most one index can have $s_i>h_i$, and the inequality is strict when both components carry marks. This proves the required inequality at $r$. At $r=1$ it is simply $c_1\le m$.
+
+If the actual degree list is $d_1\ge\cdots\ge d_{m+1}$, then $c_j\le d_{j+1}$ for each $j$. The first $j$ tree edges have at least $j+1$ distinct endpoints and each endpoint has degree at least $c_j$.
+
+\subsection{Equality and parity}
+A graph with a universal vertex is optimal. In any cut, consider the side $S$ missing the universal vertex. For each $v\in S$, at most $|S|-1$ incident edges stay inside, and all $|S|-1$ other vertices send an edge to the universal vertex. Hence $b(S)\ge d(v)$. This proves optimality by the cut test.
+
+If $c_1=m$, both endpoints of a heaviest tree edge are universal. Omitting one maximum degree gives the cut sequence, and adding it back gives $a$. Thus equality at index one forces an even sum.
+
+Suppose now that equality holds in \eqref{eq:mark}. If $h=r-1$, the right side is $r(r-1)+\sum_{j=r}^m c_j$, so the sum of the whole list $a$ is even. Assume $h>r-1$.
+
+Strictness in the component count puts all marks in one component $U$ of $H$. Every other component is a singleton, since a positive $h_j$ outside $U$ would make the last inequality strict. Equality in the internal degree bound makes every marked vertex adjacent to all other vertices of $U$. Each edge between components uses exactly one of the deleted tree edges and has exactly one marked endpoint. In particular vertices outside $U$ have neighbors only in $M$. Each has degree at most $r$. Let $Y=U\setminus M$.
+
+Equality in the charging step also means that the degrees on $M$ are exactly $a_1,\ldots,a_r$ as a multiset. They are at least $h=|U|-1$. All other degrees are at most $h$, since $Y$ has no neighbors outside $U$ and $h\ge r$. Thus $a_1,\ldots,a_r$ are the $r$ largest degrees.
+
+Fix $z\in M$. For $y\in Y$, the graph induced by $U$ has a universal vertex and retains the entire degree of $y$, so $\lambda_G(y,z)=d(y)$. For $y$ outside $U$, its neighbors are a clique in $M$. There are $d(y)$ edge-disjoint paths to $z$ of length at most two, one through each neighbor, using the direct edge if present. Other members of $M$ are connected to $z$ at level at least $h$ inside $U$.
+
+It follows that for each $1\le p\le h$, all vertices of degree at least $p$ lie in the same class as $z$ at level $p$. The other vertices form singleton classes. Thus the number of cut weights at least $p$ is the number of degrees at least $p$ minus one. For $p>h$, the same identity holds whenever at least one degree is at least $p$. Indeed, $c_j=d_{j+1}$ for $1\le j<r$, and $c_j\le d_{j+1}\le h$ for $j\ge r$. Hence the cut sequence is the degree sequence with one maximum omitted. Since $d_1=c_1$, the list $a$ is the degree sequence of $G$ and its sum is even.
+
+If $\sum a_j$ is odd, all the integer inequalities are strict. Increasing the first term by one increases each left side by one and changes no right side. The resulting list is decreasing and even. The same conclusion holds without a change in the even case. Erd\H{o}s--Gallai now proves graphicality of \eqref{eq:aug}, completing \textbf{Theorem~\ref{th:cuts}}.\hfill$\qedsymbol$
+
+\section{Finite Checks}
+The proofs use no enumeration. Two finite tests of the constructions are provided. The first starts with degree lists. The second starts with graphs and tests both directions of the recognition criterion.
+
+\key{Degree lists}
+We generated every decreasing graphic list of order at most 13 with entries at least two, using ordinary degree reduction to decide graphicality. The program \texttt{optimal.py} implements the induction, selecting the vertices to be raised by minimum-cut tests in the reduced graph. For each output we compared the degrees to the input and checked every bipartition into nonempty shores, including singleton shores, for the defining degree bound and the additional invariant \eqref{eq:ind}. The independent C program read $501{,}334$ graphs and checked $1{,}742{,}086{,}246$ cuts.
+
+\key{Cut lists}
+For $2\le n\le10$, we generated the nonisomorphic connected graphs using \texttt{geng -c} \cite{nauty}. A separate program enumerates cuts in increasing order of capacity. Whenever a cut of size $p$ splits a current class in two, it records one weight $p$. The threshold description in Section~4 proves that the output is the cut sequence.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Connected graphs & Lists tested & Realizable & Requiring $\epsilon=1$\\
+\midrule
+2--5 &30&49&22&2\\
+6 &112&126&46&10\\
+7 &853&462&156&46\\
+8 &11,117&1,716&554&180\\
+9 &261,080&6,435&1,998&703\\
+10 &11,716,571&24,310&7,324&2,651\\
+\midrule
+Total &11,989,763&33,098&10,100&3,592\\
+\bottomrule
+\end{tabular}
+\end{center}
+The test inputs were all decreasing lists of $n-1$ terms from $\{1,\ldots,n-1\}$. The criterion accepted exactly the lists in the graph census. For each acceptance we constructed a graph and recomputed its cut sequence. Of the $10{,}100$ accepted lists, 744 violate at least one shifted Erd\H{o}s--Gallai inequality.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{DO} P. Dankelmann and O.~R. Oellermann, \href{https://combinatorialpress.com/article/ars/Volume\%20077/volume-77-paper-14.pdf\#page=7}{Degree sequences of optimally edge-connected multigraphs}, \emph{Ars Combin.} \textbf{77} (2005), 161--168. See p.~167.
+\bibitem{EG} P. Erd\H{o}s and T. Gallai, Graphs with prescribed degrees of vertices (Hungarian), \emph{Mat. Lapok} \textbf{11} (1960), 264--274. See also A. Tripathi, S. Venugopalan and D.~B. West, \Doi{10.1016/j.disc.2009.09.023}{A short constructive proof of the Erd\H{o}s--Gallai characterization of graphic lists}, \emph{Discrete Math.} \textbf{310} (2010), 843--844.
+\bibitem{GH} R.~E. Gomory and T.~C. Hu, \Doi{10.1137/0109047}{Multi-terminal network flows}, \emph{J. Soc. Indust. Appl. Math.} \textbf{9} (1961), 551--570.
+\bibitem{Hak} S.~L. Hakimi, \Doi{10.1137/0110037}{On realizability of a set of integers as degrees of the vertices of a linear graph. I}, \emph{J. Soc. Indust. Appl. Math.} \textbf{10} (1962), 496--506.
+\bibitem{Hof} T. Hofmann, \href{https://d-nb.info/1298916216/34\#page=86}{\emph{On Pairwise Graph Connectivity}}, Ph.D. thesis, Chemnitz University of Technology, 2023. See Chapter~4, especially pp.~85--88.
+\bibitem{nauty} B.~D. McKay and A. Piperno, \href{https://pallini.di.uniroma1.it/}{nauty and Traces}, version 2.9.3.
+\bibitem{O} O.~R. Oellermann, Menger's theorem, in \href{https://www.cambridge.org/9780521802314}{\emph{Topics in Structural Graph Theory}}, Cambridge University Press, 2013, Chapter~1, Section~5, p.~25.
+\end{thebibliography}
+\end{document}

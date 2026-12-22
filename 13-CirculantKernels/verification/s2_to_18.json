@@ -1,0 +1,5330 @@
+[
+  {
+    "s": 2,
+    "cycle_length_counts": {
+      "4": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 1,
+          "period": 4,
+          "multiplicity": 1,
+          "sample": 1
+        }
+      ],
+      "2": [
+        {
+          "residue": 2,
+          "period": 4,
+          "multiplicity": 1,
+          "sample": 2
+        }
+      ],
+      "3": [
+        {
+          "residue": 3,
+          "period": 4,
+          "multiplicity": 1,
+          "sample": 4
+        }
+      ]
+    },
+    "include_n_mod_t": [],
+    "exclude_divisors": [
+      4
+    ]
+  },
+  {
+    "s": 3,
+    "cycle_length_counts": {
+      "7": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 6,
+          "period": 7,
+          "multiplicity": 1,
+          "sample": 1
+        }
+      ],
+      "3": [
+        {
+          "residue": 5,
+          "period": 7,
+          "multiplicity": 1,
+          "sample": 4
+        }
+      ],
+      "4": [
+        {
+          "residue": 2,
+          "period": 7,
+          "multiplicity": 1,
+          "sample": 10
+        },
+        {
+          "residue": 6,
+          "period": 7,
+          "multiplicity": 1,
+          "sample": 8
+        }
+      ]
+    },
+    "include_n_mod_t": [],
+    "exclude_divisors": [
+      7
+    ]
+  },
+  {
+    "s": 4,
+    "cycle_length_counts": {
+      "3": 1,
+      "8": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 1,
+          "period": 8,
+          "multiplicity": 2,
+          "sample": 1
+        }
+      ],
+      "4": [
+        {
+          "residue": 2,
+          "period": 8,
+          "multiplicity": 1,
+          "sample": 10
+        },
+        {
+          "residue": 6,
+          "period": 8,
+          "multiplicity": 1,
+          "sample": 8
+        }
+      ],
+      "5": [
+        {
+          "residue": 7,
+          "period": 8,
+          "multiplicity": 1,
+          "sample": 16
+        }
+      ]
+    },
+    "include_n_mod_t": [],
+    "exclude_divisors": [
+      3,
+      8
+    ]
+  },
+  {
+    "s": 5,
+    "cycle_length_counts": {
+      "7": 1,
+      "11": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 4,
+          "period": 7,
+          "multiplicity": 1,
+          "sample": 9
+        },
+        {
+          "residue": 10,
+          "period": 11,
+          "multiplicity": 2,
+          "sample": 1
+        }
+      ],
+      "5": [
+        {
+          "residue": 9,
+          "period": 11,
+          "multiplicity": 1,
+          "sample": 16
+        }
+      ],
+      "6": [
+        {
+          "residue": 3,
+          "period": 7,
+          "multiplicity": 1,
+          "sample": 36
+        },
+        {
+          "residue": 2,
+          "period": 11,
+          "multiplicity": 1,
+          "sample": 42
+        },
+        {
+          "residue": 10,
+          "period": 11,
+          "multiplicity": 1,
+          "sample": 32
+        }
+      ]
+    },
+    "include_n_mod_t": [],
+    "exclude_divisors": [
+      7,
+      11
+    ]
+  },
+  {
+    "s": 6,
+    "cycle_length_counts": {
+      "4": 1,
+      "12": 1,
+      "13": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 1,
+          "period": 12,
+          "multiplicity": 3,
+          "sample": 1
+        }
+      ],
+      "6": [
+        {
+          "residue": 2,
+          "period": 12,
+          "multiplicity": 1,
+          "sample": 42
+        },
+        {
+          "residue": 10,
+          "period": 12,
+          "multiplicity": 1,
+          "sample": 32
+        },
+        {
+          "residue": 8,
+          "period": 13,
+          "multiplicity": 1,
+          "sample": 36
+        }
+      ],
+      "7": [
+        {
+          "residue": 11,
+          "period": 12,
+          "multiplicity": 1,
+          "sample": 64
+        },
+        {
+          "residue": 5,
+          "period": 13,
+          "multiplicity": 1,
+          "sample": 82
+        }
+      ]
+    },
+    "include_n_mod_t": [],
+    "exclude_divisors": [
+      4,
+      13
+    ]
+  },
+  {
+    "s": 7,
+    "cycle_length_counts": {
+      "3": 1,
+      "15": 1,
+      "29": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 14,
+          "period": 15,
+          "multiplicity": 3,
+          "sample": 1
+        },
+        {
+          "residue": 14,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 17
+        },
+        {
+          "residue": 15,
+          "period": 29,
+          "multiplicity": 4,
+          "sample": 9
+        }
+      ],
+      "7": [
+        {
+          "residue": 13,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 64
+        },
+        {
+          "residue": 9,
+          "period": 29,
+          "multiplicity": 2,
+          "sample": 68
+        },
+        {
+          "residue": 20,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 82
+        }
+      ],
+      "8": [
+        {
+          "residue": 2,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 170
+        },
+        {
+          "residue": 14,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 128
+        },
+        {
+          "residue": 14,
+          "period": 29,
+          "multiplicity": 3,
+          "sample": 132
+        },
+        {
+          "residue": 20,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 162
+        },
+        {
+          "residue": 24,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 136
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        43,
+        435
+      ],
+      [
+        194,
+        435
+      ],
+      [
+        299,
+        435
+      ]
+    ],
+    "exclude_divisors": [
+      3,
+      29
+    ]
+  },
+  {
+    "s": 8,
+    "cycle_length_counts": {
+      "10": 1,
+      "16": 2,
+      "17": 2
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 7,
+          "period": 10,
+          "multiplicity": 1,
+          "sample": 73
+        },
+        {
+          "residue": 1,
+          "period": 16,
+          "multiplicity": 4,
+          "sample": 1
+        }
+      ],
+      "8": [
+        {
+          "residue": 2,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 170
+        },
+        {
+          "residue": 6,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 162
+        },
+        {
+          "residue": 10,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 136
+        },
+        {
+          "residue": 14,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 128
+        },
+        {
+          "residue": 5,
+          "period": 17,
+          "multiplicity": 1,
+          "sample": 148
+        }
+      ],
+      "9": [
+        {
+          "residue": 3,
+          "period": 10,
+          "multiplicity": 1,
+          "sample": 292
+        },
+        {
+          "residue": 15,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 256
+        },
+        {
+          "residue": 12,
+          "period": 17,
+          "multiplicity": 1,
+          "sample": 322
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        447,
+        1360
+      ],
+      [
+        753,
+        1360
+      ]
+    ],
+    "exclude_divisors": [
+      10,
+      16,
+      17
+    ]
+  },
+  {
+    "s": 9,
+    "cycle_length_counts": {
+      "11": 1,
+      "19": 2,
+      "37": 2
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 4,
+          "period": 11,
+          "multiplicity": 1,
+          "sample": 137
+        },
+        {
+          "residue": 18,
+          "period": 19,
+          "multiplicity": 4,
+          "sample": 1
+        },
+        {
+          "residue": 18,
+          "period": 37,
+          "multiplicity": 4,
+          "sample": 17
+        },
+        {
+          "residue": 19,
+          "period": 37,
+          "multiplicity": 10,
+          "sample": 9
+        }
+      ],
+      "9": [
+        {
+          "residue": 11,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 292
+        },
+        {
+          "residue": 17,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 256
+        },
+        {
+          "residue": 13,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 322
+        },
+        {
+          "residue": 24,
+          "period": 37,
+          "multiplicity": 2,
+          "sample": 276
+        }
+      ],
+      "10": [
+        {
+          "residue": 7,
+          "period": 11,
+          "multiplicity": 1,
+          "sample": 580
+        },
+        {
+          "residue": 2,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 682
+        },
+        {
+          "residue": 8,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 658
+        },
+        {
+          "residue": 18,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 512
+        },
+        {
+          "residue": 6,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 552
+        },
+        {
+          "residue": 13,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 642
+        },
+        {
+          "residue": 18,
+          "period": 37,
+          "multiplicity": 6,
+          "sample": 516
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        235,
+        407
+      ],
+      [
+        55,
+        703
+      ],
+      [
+        246,
+        703
+      ],
+      [
+        277,
+        703
+      ],
+      [
+        531,
+        703
+      ],
+      [
+        315,
+        7733
+      ],
+      [
+        1005,
+        7733
+      ],
+      [
+        2633,
+        7733
+      ],
+      [
+        5537,
+        7733
+      ],
+      [
+        6420,
+        7733
+      ],
+      [
+        7165,
+        7733
+      ]
+    ],
+    "exclude_divisors": [
+      11,
+      19,
+      37
+    ]
+  },
+  {
+    "s": 10,
+    "cycle_length_counts": {
+      "3": 1,
+      "4": 1,
+      "7": 1,
+      "20": 3,
+      "21": 3,
+      "62": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 1,
+          "period": 20,
+          "multiplicity": 5,
+          "sample": 1
+        },
+        {
+          "residue": 21,
+          "period": 62,
+          "multiplicity": 6,
+          "sample": 73
+        },
+        {
+          "residue": 41,
+          "period": 62,
+          "multiplicity": 1,
+          "sample": 145
+        }
+      ],
+      "10": [
+        {
+          "residue": 2,
+          "period": 20,
+          "multiplicity": 1,
+          "sample": 682
+        },
+        {
+          "residue": 6,
+          "period": 20,
+          "multiplicity": 1,
+          "sample": 552
+        },
+        {
+          "residue": 14,
+          "period": 20,
+          "multiplicity": 1,
+          "sample": 642
+        },
+        {
+          "residue": 18,
+          "period": 20,
+          "multiplicity": 1,
+          "sample": 512
+        },
+        {
+          "residue": 12,
+          "period": 62,
+          "multiplicity": 3,
+          "sample": 548
+        },
+        {
+          "residue": 50,
+          "period": 62,
+          "multiplicity": 1,
+          "sample": 658
+        }
+      ],
+      "11": [
+        {
+          "residue": 19,
+          "period": 20,
+          "multiplicity": 1,
+          "sample": 1024
+        },
+        {
+          "residue": 33,
+          "period": 62,
+          "multiplicity": 1,
+          "sample": 1096
+        },
+        {
+          "residue": 41,
+          "period": 62,
+          "multiplicity": 5,
+          "sample": 1060
+        },
+        {
+          "residue": 50,
+          "period": 62,
+          "multiplicity": 2,
+          "sample": 1298
+        }
+      ]
+    },
+    "include_n_mod_t": [],
+    "exclude_divisors": [
+      3,
+      4,
+      7,
+      62
+    ]
+  },
+  {
+    "s": 11,
+    "cycle_length_counts": {
+      "13": 1,
+      "15": 1,
+      "23": 4,
+      "45": 3,
+      "67": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 10,
+          "period": 13,
+          "multiplicity": 1,
+          "sample": 585
+        },
+        {
+          "residue": 7,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 321
+        },
+        {
+          "residue": 8,
+          "period": 15,
+          "multiplicity": 2,
+          "sample": 161
+        },
+        {
+          "residue": 22,
+          "period": 23,
+          "multiplicity": 5,
+          "sample": 1
+        },
+        {
+          "residue": 22,
+          "period": 45,
+          "multiplicity": 9,
+          "sample": 17
+        },
+        {
+          "residue": 23,
+          "period": 45,
+          "multiplicity": 18,
+          "sample": 9
+        },
+        {
+          "residue": 22,
+          "period": 67,
+          "multiplicity": 1,
+          "sample": 273
+        },
+        {
+          "residue": 45,
+          "period": 67,
+          "multiplicity": 6,
+          "sample": 137
+        }
+      ],
+      "11": [
+        {
+          "residue": 18,
+          "period": 23,
+          "multiplicity": 1,
+          "sample": 1156
+        },
+        {
+          "residue": 21,
+          "period": 23,
+          "multiplicity": 1,
+          "sample": 1024
+        },
+        {
+          "residue": 13,
+          "period": 67,
+          "multiplicity": 3,
+          "sample": 1092
+        },
+        {
+          "residue": 54,
+          "period": 67,
+          "multiplicity": 2,
+          "sample": 1298
+        }
+      ],
+      "12": [
+        {
+          "residue": 3,
+          "period": 13,
+          "multiplicity": 1,
+          "sample": 2340
+        },
+        {
+          "residue": 7,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 2128
+        },
+        {
+          "residue": 2,
+          "period": 23,
+          "multiplicity": 1,
+          "sample": 2730
+        },
+        {
+          "residue": 5,
+          "period": 23,
+          "multiplicity": 1,
+          "sample": 2642
+        },
+        {
+          "residue": 22,
+          "period": 23,
+          "multiplicity": 1,
+          "sample": 2048
+        },
+        {
+          "residue": 22,
+          "period": 45,
+          "multiplicity": 9,
+          "sample": 2052
+        },
+        {
+          "residue": 22,
+          "period": 67,
+          "multiplicity": 5,
+          "sample": 2116
+        },
+        {
+          "residue": 54,
+          "period": 67,
+          "multiplicity": 1,
+          "sample": 2594
+        },
+        {
+          "residue": 58,
+          "period": 67,
+          "multiplicity": 1,
+          "sample": 2184
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        67,
+        345
+      ],
+      [
+        202,
+        345
+      ],
+      [
+        322,
+        871
+      ],
+      [
+        188,
+        1005
+      ],
+      [
+        322,
+        1005
+      ],
+      [
+        817,
+        1005
+      ],
+      [
+        156,
+        1541
+      ],
+      [
+        482,
+        1541
+      ],
+      [
+        826,
+        1541
+      ],
+      [
+        1126,
+        1541
+      ],
+      [
+        458,
+        4485
+      ],
+      [
+        1628,
+        4485
+      ],
+      [
+        12743,
+        13065
+      ],
+      [
+        6445,
+        20033
+      ],
+      [
+        7316,
+        20033
+      ],
+      [
+        9773,
+        20033
+      ],
+      [
+        10644,
+        20033
+      ],
+      [
+        17800,
+        20033
+      ],
+      [
+        18671,
+        20033
+      ],
+      [
+        2693,
+        23115
+      ],
+      [
+        9773,
+        23115
+      ],
+      [
+        16808,
+        23115
+      ],
+      [
+        18773,
+        23115
+      ]
+    ],
+    "exclude_divisors": [
+      13,
+      15,
+      23,
+      67
+    ]
+  },
+  {
+    "s": 12,
+    "cycle_length_counts": {
+      "7": 1,
+      "8": 1,
+      "14": 1,
+      "24": 5,
+      "25": 6,
+      "74": 3
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 1,
+          "period": 24,
+          "multiplicity": 6,
+          "sample": 1
+        },
+        {
+          "residue": 25,
+          "period": 74,
+          "multiplicity": 21,
+          "sample": 73
+        },
+        {
+          "residue": 49,
+          "period": 74,
+          "multiplicity": 6,
+          "sample": 145
+        }
+      ],
+      "12": [
+        {
+          "residue": 2,
+          "period": 24,
+          "multiplicity": 1,
+          "sample": 2730
+        },
+        {
+          "residue": 10,
+          "period": 24,
+          "multiplicity": 1,
+          "sample": 2594
+        },
+        {
+          "residue": 14,
+          "period": 24,
+          "multiplicity": 1,
+          "sample": 2184
+        },
+        {
+          "residue": 22,
+          "period": 24,
+          "multiplicity": 1,
+          "sample": 2048
+        },
+        {
+          "residue": 14,
+          "period": 25,
+          "multiplicity": 1,
+          "sample": 2340
+        },
+        {
+          "residue": 16,
+          "period": 25,
+          "multiplicity": 1,
+          "sample": 2128
+        },
+        {
+          "residue": 30,
+          "period": 74,
+          "multiplicity": 1,
+          "sample": 2642
+        },
+        {
+          "residue": 44,
+          "period": 74,
+          "multiplicity": 3,
+          "sample": 2180
+        }
+      ],
+      "13": [
+        {
+          "residue": 23,
+          "period": 24,
+          "multiplicity": 1,
+          "sample": 4096
+        },
+        {
+          "residue": 9,
+          "period": 25,
+          "multiplicity": 1,
+          "sample": 5386
+        },
+        {
+          "residue": 11,
+          "period": 25,
+          "multiplicity": 1,
+          "sample": 5266
+        },
+        {
+          "residue": 30,
+          "period": 74,
+          "multiplicity": 2,
+          "sample": 5202
+        },
+        {
+          "residue": 49,
+          "period": 74,
+          "multiplicity": 15,
+          "sample": 4132
+        },
+        {
+          "residue": 69,
+          "period": 74,
+          "multiplicity": 1,
+          "sample": 4360
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        641,
+        1850
+      ],
+      [
+        789,
+        1850
+      ],
+      [
+        839,
+        22200
+      ],
+      [
+        4391,
+        22200
+      ],
+      [
+        17089,
+        22200
+      ],
+      [
+        20641,
+        22200
+      ]
+    ],
+    "exclude_divisors": [
+      7,
+      8,
+      25,
+      74
+    ]
+  },
+  {
+    "s": 13,
+    "cycle_length_counts": {
+      "3": 1,
+      "15": 1,
+      "27": 8,
+      "53": 5,
+      "79": 3,
+      "107": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 4,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 2185
+        },
+        {
+          "residue": 26,
+          "period": 27,
+          "multiplicity": 6,
+          "sample": 1
+        },
+        {
+          "residue": 26,
+          "period": 53,
+          "multiplicity": 20,
+          "sample": 17
+        },
+        {
+          "residue": 27,
+          "period": 53,
+          "multiplicity": 35,
+          "sample": 9
+        },
+        {
+          "residue": 26,
+          "period": 79,
+          "multiplicity": 6,
+          "sample": 273
+        },
+        {
+          "residue": 53,
+          "period": 79,
+          "multiplicity": 21,
+          "sample": 137
+        },
+        {
+          "residue": 27,
+          "period": 107,
+          "multiplicity": 8,
+          "sample": 585
+        },
+        {
+          "residue": 80,
+          "period": 107,
+          "multiplicity": 1,
+          "sample": 1169
+        }
+      ],
+      "13": [
+        {
+          "residue": 5,
+          "period": 27,
+          "multiplicity": 1,
+          "sample": 4756
+        },
+        {
+          "residue": 25,
+          "period": 27,
+          "multiplicity": 1,
+          "sample": 4096
+        },
+        {
+          "residue": 17,
+          "period": 53,
+          "multiplicity": 2,
+          "sample": 4176
+        },
+        {
+          "residue": 36,
+          "period": 53,
+          "multiplicity": 1,
+          "sample": 5386
+        },
+        {
+          "residue": 32,
+          "period": 79,
+          "multiplicity": 2,
+          "sample": 5202
+        },
+        {
+          "residue": 47,
+          "period": 79,
+          "multiplicity": 3,
+          "sample": 4356
+        },
+        {
+          "residue": 15,
+          "period": 107,
+          "multiplicity": 4,
+          "sample": 4388
+        },
+        {
+          "residue": 92,
+          "period": 107,
+          "multiplicity": 1,
+          "sample": 5266
+        }
+      ],
+      "14": [
+        {
+          "residue": 11,
+          "period": 15,
+          "multiplicity": 1,
+          "sample": 9284
+        },
+        {
+          "residue": 2,
+          "period": 27,
+          "multiplicity": 1,
+          "sample": 10922
+        },
+        {
+          "residue": 22,
+          "period": 27,
+          "multiplicity": 1,
+          "sample": 10306
+        },
+        {
+          "residue": 26,
+          "period": 27,
+          "multiplicity": 1,
+          "sample": 8192
+        },
+        {
+          "residue": 26,
+          "period": 53,
+          "multiplicity": 15,
+          "sample": 8196
+        },
+        {
+          "residue": 36,
+          "period": 53,
+          "multiplicity": 1,
+          "sample": 10762
+        },
+        {
+          "residue": 44,
+          "period": 53,
+          "multiplicity": 1,
+          "sample": 8352
+        },
+        {
+          "residue": 21,
+          "period": 79,
+          "multiplicity": 1,
+          "sample": 8712
+        },
+        {
+          "residue": 26,
+          "period": 79,
+          "multiplicity": 15,
+          "sample": 8260
+        },
+        {
+          "residue": 32,
+          "period": 79,
+          "multiplicity": 1,
+          "sample": 10402
+        },
+        {
+          "residue": 42,
+          "period": 107,
+          "multiplicity": 1,
+          "sample": 8776
+        },
+        {
+          "residue": 80,
+          "period": 107,
+          "multiplicity": 7,
+          "sample": 8484
+        },
+        {
+          "residue": 92,
+          "period": 107,
+          "multiplicity": 3,
+          "sample": 10386
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        619,
+        795
+      ],
+      [
+        664,
+        1185
+      ],
+      [
+        79,
+        1431
+      ],
+      [
+        566,
+        1431
+      ],
+      [
+        971,
+        1431
+      ],
+      [
+        1139,
+        1431
+      ],
+      [
+        199,
+        1605
+      ],
+      [
+        269,
+        2133
+      ],
+      [
+        1132,
+        2133
+      ],
+      [
+        1922,
+        2133
+      ],
+      [
+        1943,
+        2133
+      ],
+      [
+        187,
+        2889
+      ],
+      [
+        1376,
+        2889
+      ],
+      [
+        1727,
+        2889
+      ],
+      [
+        2327,
+        2889
+      ],
+      [
+        822,
+        4187
+      ],
+      [
+        980,
+        4187
+      ],
+      [
+        1448,
+        4187
+      ],
+      [
+        2633,
+        4187
+      ],
+      [
+        2739,
+        4187
+      ],
+      [
+        3365,
+        4187
+      ],
+      [
+        990,
+        5671
+      ],
+      [
+        1043,
+        5671
+      ],
+      [
+        1192,
+        5671
+      ],
+      [
+        4372,
+        5671
+      ],
+      [
+        4479,
+        5671
+      ],
+      [
+        4681,
+        5671
+      ],
+      [
+        2614,
+        7155
+      ],
+      [
+        5344,
+        7155
+      ],
+      [
+        5486,
+        7155
+      ],
+      [
+        348,
+        8453
+      ],
+      [
+        2660,
+        8453
+      ],
+      [
+        5793,
+        8453
+      ],
+      [
+        7142,
+        8453
+      ],
+      [
+        7689,
+        8453
+      ],
+      [
+        8105,
+        8453
+      ],
+      [
+        4129,
+        10665
+      ],
+      [
+        4234,
+        10665
+      ],
+      [
+        10481,
+        10665
+      ],
+      [
+        2381,
+        14445
+      ],
+      [
+        5044,
+        14445
+      ],
+      [
+        7639,
+        14445
+      ],
+      [
+        5741,
+        62805
+      ],
+      [
+        17269,
+        62805
+      ],
+      [
+        32516,
+        62805
+      ],
+      [
+        55084,
+        62805
+      ],
+      [
+        12641,
+        85065
+      ],
+      [
+        21641,
+        85065
+      ],
+      [
+        37144,
+        85065
+      ],
+      [
+        65419,
+        85065
+      ],
+      [
+        18223,
+        113049
+      ],
+      [
+        19955,
+        113049
+      ],
+      [
+        28382,
+        113049
+      ],
+      [
+        30863,
+        113049
+      ],
+      [
+        61825,
+        113049
+      ],
+      [
+        70252,
+        113049
+      ],
+      [
+        72733,
+        113049
+      ],
+      [
+        89402,
+        113049
+      ],
+      [
+        17269,
+        126795
+      ],
+      [
+        76841,
+        126795
+      ],
+      [
+        85841,
+        126795
+      ],
+      [
+        123814,
+        126795
+      ],
+      [
+        9779,
+        153117
+      ],
+      [
+        67009,
+        153117
+      ],
+      [
+        86911,
+        153117
+      ],
+      [
+        106706,
+        153117
+      ],
+      [
+        109048,
+        153117
+      ],
+      [
+        123199,
+        153117
+      ],
+      [
+        126608,
+        153117
+      ],
+      [
+        148745,
+        153117
+      ],
+      [
+        28382,
+        228231
+      ],
+      [
+        48085,
+        228231
+      ],
+      [
+        59935,
+        228231
+      ],
+      [
+        60482,
+        228231
+      ],
+      [
+        112912,
+        228231
+      ],
+      [
+        145012,
+        228231
+      ],
+      [
+        191786,
+        228231
+      ],
+      [
+        203636,
+        228231
+      ],
+      [
+        76841,
+        448009
+      ],
+      [
+        197442,
+        448009
+      ],
+      [
+        216797,
+        448009
+      ],
+      [
+        304671,
+        448009
+      ],
+      [
+        364790,
+        448009
+      ],
+      [
+        445376,
+        448009
+      ]
+    ],
+    "exclude_divisors": [
+      3,
+      53,
+      79,
+      107
+    ]
+  },
+  {
+    "s": 14,
+    "cycle_length_counts": {
+      "4": 1,
+      "16": 1,
+      "28": 9,
+      "29": 11,
+      "57": 1,
+      "86": 7,
+      "114": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 13,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 4681
+        },
+        {
+          "residue": 1,
+          "period": 28,
+          "multiplicity": 7,
+          "sample": 1
+        },
+        {
+          "residue": 29,
+          "period": 86,
+          "multiplicity": 56,
+          "sample": 73
+        },
+        {
+          "residue": 57,
+          "period": 86,
+          "multiplicity": 21,
+          "sample": 145
+        }
+      ],
+      "14": [
+        {
+          "residue": 2,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 10922
+        },
+        {
+          "residue": 6,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 10402
+        },
+        {
+          "residue": 10,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 10762
+        },
+        {
+          "residue": 18,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 8352
+        },
+        {
+          "residue": 22,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 8712
+        },
+        {
+          "residue": 26,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 8192
+        },
+        {
+          "residue": 8,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 9380
+        },
+        {
+          "residue": 9,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 8528
+        },
+        {
+          "residue": 16,
+          "period": 57,
+          "multiplicity": 2,
+          "sample": 8772
+        },
+        {
+          "residue": 41,
+          "period": 57,
+          "multiplicity": 1,
+          "sample": 10514
+        },
+        {
+          "residue": 34,
+          "period": 86,
+          "multiplicity": 3,
+          "sample": 8852
+        },
+        {
+          "residue": 52,
+          "period": 86,
+          "multiplicity": 1,
+          "sample": 10306
+        },
+        {
+          "residue": 16,
+          "period": 114,
+          "multiplicity": 4,
+          "sample": 8740
+        },
+        {
+          "residue": 98,
+          "period": 114,
+          "multiplicity": 2,
+          "sample": 10386
+        }
+      ],
+      "15": [
+        {
+          "residue": 3,
+          "period": 16,
+          "multiplicity": 1,
+          "sample": 18724
+        },
+        {
+          "residue": 27,
+          "period": 28,
+          "multiplicity": 1,
+          "sample": 16384
+        },
+        {
+          "residue": 20,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 21514
+        },
+        {
+          "residue": 21,
+          "period": 29,
+          "multiplicity": 1,
+          "sample": 21010
+        },
+        {
+          "residue": 41,
+          "period": 57,
+          "multiplicity": 1,
+          "sample": 20770
+        },
+        {
+          "residue": 52,
+          "period": 86,
+          "multiplicity": 2,
+          "sample": 20546
+        },
+        {
+          "residue": 57,
+          "period": 86,
+          "multiplicity": 35,
+          "sample": 16420
+        },
+        {
+          "residue": 63,
+          "period": 86,
+          "multiplicity": 1,
+          "sample": 17704
+        },
+        {
+          "residue": 98,
+          "period": 114,
+          "multiplicity": 2,
+          "sample": 20754
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        269,
+        912
+      ],
+      [
+        953,
+        1596
+      ],
+      [
+        1691,
+        2494
+      ],
+      [
+        1777,
+        2494
+      ],
+      [
+        2093,
+        4902
+      ],
+      [
+        2207,
+        4902
+      ],
+      [
+        2809,
+        4902
+      ],
+      [
+        4243,
+        19952
+      ],
+      [
+        11811,
+        19952
+      ],
+      [
+        12189,
+        19952
+      ],
+      [
+        19757,
+        19952
+      ],
+      [
+        3037,
+        26448
+      ],
+      [
+        21277,
+        26448
+      ],
+      [
+        2213,
+        34916
+      ],
+      [
+        16799,
+        34916
+      ],
+      [
+        19207,
+        34916
+      ],
+      [
+        34721,
+        34916
+      ],
+      [
+        6685,
+        39216
+      ],
+      [
+        12499,
+        39216
+      ],
+      [
+        27889,
+        46284
+      ],
+      [
+        29485,
+        46284
+      ],
+      [
+        26293,
+        68628
+      ],
+      [
+        51715,
+        68628
+      ],
+      [
+        110539,
+        142158
+      ],
+      [
+        115441,
+        142158
+      ]
+    ],
+    "exclude_divisors": [
+      4,
+      29,
+      57,
+      86
+    ]
+  },
+  {
+    "s": 15,
+    "cycle_length_counts": {
+      "17": 2,
+      "31": 16,
+      "61": 7,
+      "91": 7,
+      "121": 1,
+      "123": 4
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 7,
+          "period": 17,
+          "multiplicity": 1,
+          "sample": 9289
+        },
+        {
+          "residue": 30,
+          "period": 31,
+          "multiplicity": 7,
+          "sample": 1
+        },
+        {
+          "residue": 30,
+          "period": 61,
+          "multiplicity": 35,
+          "sample": 17
+        },
+        {
+          "residue": 31,
+          "period": 61,
+          "multiplicity": 56,
+          "sample": 9
+        },
+        {
+          "residue": 30,
+          "period": 91,
+          "multiplicity": 21,
+          "sample": 273
+        },
+        {
+          "residue": 61,
+          "period": 91,
+          "multiplicity": 56,
+          "sample": 137
+        },
+        {
+          "residue": 30,
+          "period": 121,
+          "multiplicity": 1,
+          "sample": 4369
+        },
+        {
+          "residue": 91,
+          "period": 121,
+          "multiplicity": 8,
+          "sample": 2185
+        },
+        {
+          "residue": 31,
+          "period": 123,
+          "multiplicity": 36,
+          "sample": 585
+        },
+        {
+          "residue": 92,
+          "period": 123,
+          "multiplicity": 8,
+          "sample": 1169
+        }
+      ],
+      "15": [
+        {
+          "residue": 12,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 18964
+        },
+        {
+          "residue": 17,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 18724
+        },
+        {
+          "residue": 29,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 16384
+        },
+        {
+          "residue": 21,
+          "period": 61,
+          "multiplicity": 1,
+          "sample": 21514
+        },
+        {
+          "residue": 40,
+          "period": 61,
+          "multiplicity": 2,
+          "sample": 16720
+        },
+        {
+          "residue": 36,
+          "period": 91,
+          "multiplicity": 3,
+          "sample": 17684
+        },
+        {
+          "residue": 55,
+          "period": 91,
+          "multiplicity": 2,
+          "sample": 20546
+        },
+        {
+          "residue": 17,
+          "period": 121,
+          "multiplicity": 4,
+          "sample": 17476
+        },
+        {
+          "residue": 104,
+          "period": 121,
+          "multiplicity": 3,
+          "sample": 20754
+        },
+        {
+          "residue": 53,
+          "period": 123,
+          "multiplicity": 1,
+          "sample": 21010
+        },
+        {
+          "residue": 70,
+          "period": 123,
+          "multiplicity": 4,
+          "sample": 17572
+        }
+      ],
+      "16": [
+        {
+          "residue": 10,
+          "period": 17,
+          "multiplicity": 1,
+          "sample": 37412
+        },
+        {
+          "residue": 2,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 43690
+        },
+        {
+          "residue": 14,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 42130
+        },
+        {
+          "residue": 19,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 41282
+        },
+        {
+          "residue": 30,
+          "period": 31,
+          "multiplicity": 1,
+          "sample": 32768
+        },
+        {
+          "residue": 10,
+          "period": 61,
+          "multiplicity": 1,
+          "sample": 33440
+        },
+        {
+          "residue": 21,
+          "period": 61,
+          "multiplicity": 1,
+          "sample": 43018
+        },
+        {
+          "residue": 30,
+          "period": 61,
+          "multiplicity": 21,
+          "sample": 32772
+        },
+        {
+          "residue": 6,
+          "period": 91,
+          "multiplicity": 1,
+          "sample": 35368
+        },
+        {
+          "residue": 30,
+          "period": 91,
+          "multiplicity": 35,
+          "sample": 32836
+        },
+        {
+          "residue": 55,
+          "period": 91,
+          "multiplicity": 1,
+          "sample": 41090
+        },
+        {
+          "residue": 30,
+          "period": 121,
+          "multiplicity": 7,
+          "sample": 33860
+        },
+        {
+          "residue": 104,
+          "period": 121,
+          "multiplicity": 1,
+          "sample": 41506
+        },
+        {
+          "residue": 108,
+          "period": 121,
+          "multiplicity": 1,
+          "sample": 34952
+        },
+        {
+          "residue": 53,
+          "period": 123,
+          "multiplicity": 3,
+          "sample": 41490
+        },
+        {
+          "residue": 92,
+          "period": 123,
+          "multiplicity": 28,
+          "sample": 33060
+        },
+        {
+          "residue": 101,
+          "period": 123,
+          "multiplicity": 1,
+          "sample": 35144
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        143,
+        1037
+      ],
+      [
+        874,
+        1547
+      ],
+      [
+        91,
+        1891
+      ],
+      [
+        650,
+        1891
+      ],
+      [
+        823,
+        1891
+      ],
+      [
+        1128,
+        1891
+      ],
+      [
+        1363,
+        1891
+      ],
+      [
+        1435,
+        2057
+      ],
+      [
+        1775,
+        2091
+      ],
+      [
+        309,
+        2821
+      ],
+      [
+        849,
+        2821
+      ],
+      [
+        1486,
+        2821
+      ],
+      [
+        2032,
+        2821
+      ],
+      [
+        2603,
+        2821
+      ],
+      [
+        588,
+        3751
+      ],
+      [
+        743,
+        3751
+      ],
+      [
+        756,
+        3751
+      ],
+      [
+        2571,
+        3751
+      ],
+      [
+        3055,
+        3751
+      ],
+      [
+        215,
+        3813
+      ],
+      [
+        1177,
+        3813
+      ],
+      [
+        1691,
+        3813
+      ],
+      [
+        2306,
+        3813
+      ],
+      [
+        2882,
+        3813
+      ],
+      [
+        1128,
+        5551
+      ],
+      [
+        1668,
+        5551
+      ],
+      [
+        1790,
+        5551
+      ],
+      [
+        3761,
+        5551
+      ],
+      [
+        4423,
+        5551
+      ],
+      [
+        4605,
+        5551
+      ],
+      [
+        1119,
+        7381
+      ],
+      [
+        1180,
+        7381
+      ],
+      [
+        1556,
+        7381
+      ],
+      [
+        1677,
+        7381
+      ],
+      [
+        5825,
+        7381
+      ],
+      [
+        6201,
+        7381
+      ],
+      [
+        1199,
+        7503
+      ],
+      [
+        2653,
+        7503
+      ],
+      [
+        4727,
+        7503
+      ],
+      [
+        4850,
+        7503
+      ],
+      [
+        6304,
+        7503
+      ],
+      [
+        6365,
+        7503
+      ],
+      [
+        1966,
+        11011
+      ],
+      [
+        2148,
+        11011
+      ],
+      [
+        4702,
+        11011
+      ],
+      [
+        4944,
+        11011
+      ],
+      [
+        6309,
+        11011
+      ],
+      [
+        8863,
+        11011
+      ],
+      [
+        2675,
+        11193
+      ],
+      [
+        2882,
+        11193
+      ],
+      [
+        7310,
+        11193
+      ],
+      [
+        8311,
+        11193
+      ],
+      [
+        8518,
+        11193
+      ],
+      [
+        10793,
+        11193
+      ],
+      [
+        830,
+        14883
+      ],
+      [
+        2390,
+        14883
+      ],
+      [
+        2921,
+        14883
+      ],
+      [
+        6080,
+        14883
+      ],
+      [
+        11962,
+        14883
+      ],
+      [
+        12493,
+        14883
+      ],
+      [
+        6994,
+        32147
+      ],
+      [
+        7147,
+        32147
+      ],
+      [
+        8031,
+        32147
+      ],
+      [
+        20954,
+        32147
+      ],
+      [
+        21991,
+        32147
+      ],
+      [
+        29250,
+        32147
+      ],
+      [
+        30998,
+        32147
+      ],
+      [
+        31882,
+        32147
+      ],
+      [
+        32035,
+        32147
+      ],
+      [
+        9343,
+        47957
+      ],
+      [
+        10683,
+        47957
+      ],
+      [
+        17296,
+        47957
+      ],
+      [
+        23484,
+        47957
+      ],
+      [
+        29247,
+        47957
+      ],
+      [
+        32548,
+        47957
+      ],
+      [
+        35435,
+        47957
+      ],
+      [
+        38736,
+        47957
+      ],
+      [
+        42048,
+        47957
+      ],
+      [
+        7640,
+        63767
+      ],
+      [
+        11482,
+        63767
+      ],
+      [
+        18846,
+        63767
+      ],
+      [
+        32052,
+        63767
+      ],
+      [
+        34381,
+        63767
+      ],
+      [
+        45587,
+        63767
+      ],
+      [
+        54951,
+        63767
+      ],
+      [
+        58793,
+        63767
+      ],
+      [
+        62043,
+        63767
+      ],
+      [
+        4090,
+        64821
+      ],
+      [
+        6181,
+        64821
+      ],
+      [
+        6620,
+        64821
+      ],
+      [
+        10156,
+        64821
+      ],
+      [
+        12247,
+        64821
+      ],
+      [
+        20818,
+        64821
+      ],
+      [
+        54713,
+        64821
+      ],
+      [
+        56804,
+        64821
+      ],
+      [
+        60340,
+        64821
+      ],
+      [
+        4920,
+        94367
+      ],
+      [
+        37189,
+        94367
+      ],
+      [
+        84211,
+        94367
+      ],
+      [
+        88033,
+        94367
+      ],
+      [
+        49990,
+        125477
+      ],
+      [
+        52622,
+        125477
+      ],
+      [
+        57929,
+        125477
+      ],
+      [
+        67293,
+        125477
+      ],
+      [
+        22702,
+        127551
+      ],
+      [
+        52622,
+        127551
+      ],
+      [
+        115321,
+        127551
+      ],
+      [
+        121186,
+        127551
+      ],
+      [
+        6558,
+        172081
+      ],
+      [
+        9343,
+        172081
+      ],
+      [
+        20536,
+        172081
+      ],
+      [
+        39864,
+        172081
+      ],
+      [
+        78721,
+        172081
+      ],
+      [
+        95313,
+        172081
+      ],
+      [
+        109261,
+        172081
+      ],
+      [
+        120454,
+        172081
+      ],
+      [
+        134170,
+        172081
+      ],
+      [
+        142567,
+        172081
+      ],
+      [
+        159311,
+        172081
+      ],
+      [
+        167476,
+        172081
+      ],
+      [
+        17078,
+        187187
+      ],
+      [
+        59065,
+        187187
+      ],
+      [
+        64100,
+        187187
+      ],
+      [
+        114332,
+        187187
+      ],
+      [
+        40076,
+        190281
+      ],
+      [
+        56365,
+        190281
+      ],
+      [
+        156526,
+        190281
+      ],
+      [
+        171778,
+        190281
+      ],
+      [
+        2044,
+        228811
+      ],
+      [
+        32035,
+        228811
+      ],
+      [
+        86895,
+        228811
+      ],
+      [
+        87453,
+        228811
+      ],
+      [
+        112759,
+        228811
+      ],
+      [
+        116419,
+        228811
+      ],
+      [
+        116977,
+        228811
+      ],
+      [
+        120607,
+        228811
+      ],
+      [
+        150131,
+        228811
+      ],
+      [
+        201331,
+        228811
+      ],
+      [
+        204991,
+        228811
+      ],
+      [
+        205549,
+        228811
+      ],
+      [
+        17782,
+        232593
+      ],
+      [
+        57472,
+        232593
+      ],
+      [
+        83671,
+        232593
+      ],
+      [
+        89030,
+        232593
+      ],
+      [
+        122824,
+        232593
+      ],
+      [
+        162514,
+        232593
+      ],
+      [
+        173707,
+        232593
+      ],
+      [
+        194072,
+        232593
+      ],
+      [
+        200029,
+        232593
+      ],
+      [
+        211222,
+        232593
+      ],
+      [
+        212860,
+        232593
+      ],
+      [
+        231587,
+        232593
+      ],
+      [
+        43819,
+        253011
+      ],
+      [
+        69350,
+        253011
+      ],
+      [
+        91705,
+        253011
+      ],
+      [
+        127867,
+        253011
+      ],
+      [
+        83144,
+        341341
+      ],
+      [
+        105166,
+        341341
+      ],
+      [
+        105257,
+        341341
+      ],
+      [
+        152067,
+        341341
+      ],
+      [
+        171232,
+        341341
+      ],
+      [
+        171323,
+        341341
+      ],
+      [
+        193345,
+        341341
+      ],
+      [
+        196232,
+        341341
+      ],
+      [
+        218133,
+        341341
+      ],
+      [
+        218254,
+        341341
+      ],
+      [
+        240155,
+        341341
+      ],
+      [
+        284320,
+        341341
+      ],
+      [
+        9379,
+        346983
+      ],
+      [
+        37462,
+        346983
+      ],
+      [
+        76537,
+        346983
+      ],
+      [
+        86693,
+        346983
+      ],
+      [
+        123523,
+        346983
+      ],
+      [
+        153851,
+        346983
+      ],
+      [
+        154888,
+        346983
+      ],
+      [
+        201874,
+        346983
+      ],
+      [
+        232202,
+        346983
+      ],
+      [
+        238936,
+        346983
+      ],
+      [
+        269032,
+        346983
+      ],
+      [
+        317287,
+        346983
+      ],
+      [
+        23686,
+        461373
+      ],
+      [
+        58702,
+        461373
+      ],
+      [
+        83218,
+        461373
+      ],
+      [
+        101506,
+        461373
+      ],
+      [
+        148316,
+        461373
+      ],
+      [
+        261814,
+        461373
+      ],
+      [
+        280102,
+        461373
+      ],
+      [
+        281947,
+        461373
+      ],
+      [
+        326912,
+        461373
+      ],
+      [
+        339634,
+        461373
+      ],
+      [
+        341479,
+        461373
+      ],
+      [
+        386444,
+        461373
+      ],
+      [
+        281342,
+        671671
+      ],
+      [
+        281433,
+        671671
+      ],
+      [
+        367373,
+        671671
+      ],
+      [
+        400618,
+        671671
+      ],
+      [
+        493408,
+        671671
+      ],
+      [
+        526562,
+        671671
+      ],
+      [
+        6497,
+        682773
+      ],
+      [
+        142658,
+        682773
+      ],
+      [
+        143695,
+        682773
+      ],
+      [
+        145333,
+        682773
+      ],
+      [
+        537664,
+        682773
+      ],
+      [
+        675463,
+        682773
+      ],
+      [
+        142750,
+        907863
+      ],
+      [
+        207532,
+        907863
+      ],
+      [
+        411659,
+        907863
+      ],
+      [
+        443815,
+        907863
+      ],
+      [
+        832934,
+        907863
+      ],
+      [
+        865621,
+        907863
+      ],
+      [
+        163199,
+        1354353
+      ],
+      [
+        235453,
+        1354353
+      ],
+      [
+        356362,
+        1354353
+      ],
+      [
+        545606,
+        1354353
+      ],
+      [
+        559474,
+        1354353
+      ],
+      [
+        820972,
+        1354353
+      ]
+    ],
+    "exclude_divisors": [
+      17,
+      31,
+      61,
+      91,
+      121,
+      123
+    ]
+  },
+  {
+    "s": 16,
+    "cycle_length_counts": {
+      "3": 1,
+      "11": 1,
+      "18": 2,
+      "32": 16,
+      "33": 21,
+      "65": 4,
+      "98": 14,
+      "130": 4,
+      "164": 1
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 11,
+          "period": 18,
+          "multiplicity": 1,
+          "sample": 17545
+        },
+        {
+          "residue": 1,
+          "period": 32,
+          "multiplicity": 8,
+          "sample": 1
+        },
+        {
+          "residue": 33,
+          "period": 98,
+          "multiplicity": 126,
+          "sample": 73
+        },
+        {
+          "residue": 65,
+          "period": 98,
+          "multiplicity": 56,
+          "sample": 145
+        },
+        {
+          "residue": 33,
+          "period": 164,
+          "multiplicity": 10,
+          "sample": 4681
+        },
+        {
+          "residue": 131,
+          "period": 164,
+          "multiplicity": 1,
+          "sample": 9361
+        }
+      ],
+      "16": [
+        {
+          "residue": 2,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 43690
+        },
+        {
+          "residue": 6,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 35368
+        },
+        {
+          "residue": 10,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 33440
+        },
+        {
+          "residue": 14,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 41506
+        },
+        {
+          "residue": 18,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 34952
+        },
+        {
+          "residue": 22,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 43018
+        },
+        {
+          "residue": 26,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 41090
+        },
+        {
+          "residue": 30,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 32768
+        },
+        {
+          "residue": 28,
+          "period": 33,
+          "multiplicity": 1,
+          "sample": 36996
+        },
+        {
+          "residue": 9,
+          "period": 65,
+          "multiplicity": 2,
+          "sample": 35140
+        },
+        {
+          "residue": 56,
+          "period": 65,
+          "multiplicity": 1,
+          "sample": 42002
+        },
+        {
+          "residue": 20,
+          "period": 98,
+          "multiplicity": 1,
+          "sample": 41282
+        },
+        {
+          "residue": 78,
+          "period": 98,
+          "multiplicity": 3,
+          "sample": 35348
+        },
+        {
+          "residue": 56,
+          "period": 130,
+          "multiplicity": 2,
+          "sample": 41490
+        },
+        {
+          "residue": 74,
+          "period": 130,
+          "multiplicity": 4,
+          "sample": 34980
+        },
+        {
+          "residue": 18,
+          "period": 164,
+          "multiplicity": 5,
+          "sample": 35108
+        },
+        {
+          "residue": 146,
+          "period": 164,
+          "multiplicity": 1,
+          "sample": 42130
+        }
+      ],
+      "17": [
+        {
+          "residue": 7,
+          "period": 18,
+          "multiplicity": 1,
+          "sample": 74308
+        },
+        {
+          "residue": 31,
+          "period": 32,
+          "multiplicity": 1,
+          "sample": 65536
+        },
+        {
+          "residue": 5,
+          "period": 33,
+          "multiplicity": 1,
+          "sample": 84562
+        },
+        {
+          "residue": 56,
+          "period": 65,
+          "multiplicity": 1,
+          "sample": 82978
+        },
+        {
+          "residue": 13,
+          "period": 98,
+          "multiplicity": 1,
+          "sample": 70696
+        },
+        {
+          "residue": 20,
+          "period": 98,
+          "multiplicity": 2,
+          "sample": 82242
+        },
+        {
+          "residue": 65,
+          "period": 98,
+          "multiplicity": 70,
+          "sample": 65572
+        },
+        {
+          "residue": 56,
+          "period": 130,
+          "multiplicity": 2,
+          "sample": 82962
+        },
+        {
+          "residue": 51,
+          "period": 164,
+          "multiplicity": 1,
+          "sample": 70216
+        },
+        {
+          "residue": 131,
+          "period": 164,
+          "multiplicity": 9,
+          "sample": 67876
+        },
+        {
+          "residue": 146,
+          "period": 164,
+          "multiplicity": 4,
+          "sample": 83090
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        641,
+        1170
+      ],
+      [
+        641,
+        2080
+      ],
+      [
+        1249,
+        3168
+      ],
+      [
+        457,
+        3234
+      ],
+      [
+        787,
+        5412
+      ],
+      [
+        1829,
+        6370
+      ],
+      [
+        4541,
+        6370
+      ],
+      [
+        4671,
+        6370
+      ],
+      [
+        6991,
+        9702
+      ],
+      [
+        2591,
+        10660
+      ],
+      [
+        4559,
+        10660
+      ],
+      [
+        6101,
+        10660
+      ],
+      [
+        8849,
+        12870
+      ],
+      [
+        853,
+        16236
+      ],
+      [
+        7679,
+        18720
+      ],
+      [
+        9889,
+        18720
+      ],
+      [
+        27649,
+        51744
+      ],
+      [
+        32863,
+        51744
+      ],
+      [
+        1699,
+        57330
+      ],
+      [
+        31079,
+        57330
+      ],
+      [
+        43169,
+        68640
+      ],
+      [
+        38099,
+        95940
+      ],
+      [
+        61369,
+        95940
+      ],
+      [
+        11969,
+        101920
+      ],
+      [
+        90879,
+        101920
+      ],
+      [
+        141839,
+        210210
+      ],
+      [
+        228157,
+        265188
+      ],
+      [
+        252775,
+        265188
+      ],
+      [
+        231929,
+        351780
+      ],
+      [
+        445129,
+        522340
+      ],
+      [
+        485819,
+        522340
+      ]
+    ],
+    "exclude_divisors": [
+      3,
+      11,
+      32,
+      65,
+      98,
+      164
+    ]
+  },
+  {
+    "s": 17,
+    "cycle_length_counts": {
+      "7": 1,
+      "19": 2,
+      "23": 1,
+      "35": 31,
+      "69": 9,
+      "103": 14,
+      "137": 4,
+      "139": 12,
+      "173": 2
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 4,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 34953
+        },
+        {
+          "residue": 16,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 37449
+        },
+        {
+          "residue": 11,
+          "period": 23,
+          "multiplicity": 2,
+          "sample": 5377
+        },
+        {
+          "residue": 12,
+          "period": 23,
+          "multiplicity": 3,
+          "sample": 2689
+        },
+        {
+          "residue": 34,
+          "period": 35,
+          "multiplicity": 8,
+          "sample": 1
+        },
+        {
+          "residue": 34,
+          "period": 69,
+          "multiplicity": 54,
+          "sample": 17
+        },
+        {
+          "residue": 35,
+          "period": 69,
+          "multiplicity": 81,
+          "sample": 9
+        },
+        {
+          "residue": 34,
+          "period": 103,
+          "multiplicity": 56,
+          "sample": 273
+        },
+        {
+          "residue": 69,
+          "period": 103,
+          "multiplicity": 126,
+          "sample": 137
+        },
+        {
+          "residue": 34,
+          "period": 137,
+          "multiplicity": 8,
+          "sample": 4369
+        },
+        {
+          "residue": 103,
+          "period": 137,
+          "multiplicity": 36,
+          "sample": 2185
+        },
+        {
+          "residue": 35,
+          "period": 139,
+          "multiplicity": 120,
+          "sample": 585
+        },
+        {
+          "residue": 104,
+          "period": 139,
+          "multiplicity": 36,
+          "sample": 1169
+        },
+        {
+          "residue": 69,
+          "period": 173,
+          "multiplicity": 1,
+          "sample": 18577
+        },
+        {
+          "residue": 104,
+          "period": 173,
+          "multiplicity": 10,
+          "sample": 9289
+        }
+      ],
+      "17": [
+        {
+          "residue": 27,
+          "period": 35,
+          "multiplicity": 1,
+          "sample": 74788
+        },
+        {
+          "residue": 33,
+          "period": 35,
+          "multiplicity": 1,
+          "sample": 65536
+        },
+        {
+          "residue": 21,
+          "period": 103,
+          "multiplicity": 2,
+          "sample": 82242
+        },
+        {
+          "residue": 82,
+          "period": 103,
+          "multiplicity": 3,
+          "sample": 70676
+        },
+        {
+          "residue": 59,
+          "period": 137,
+          "multiplicity": 3,
+          "sample": 82962
+        },
+        {
+          "residue": 78,
+          "period": 137,
+          "multiplicity": 4,
+          "sample": 69956
+        },
+        {
+          "residue": 40,
+          "period": 139,
+          "multiplicity": 1,
+          "sample": 84562
+        },
+        {
+          "residue": 99,
+          "period": 139,
+          "multiplicity": 4,
+          "sample": 69764
+        },
+        {
+          "residue": 19,
+          "period": 173,
+          "multiplicity": 10,
+          "sample": 69924
+        },
+        {
+          "residue": 154,
+          "period": 173,
+          "multiplicity": 4,
+          "sample": 83090
+        }
+      ],
+      "18": [
+        {
+          "residue": 3,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 149796
+        },
+        {
+          "residue": 15,
+          "period": 19,
+          "multiplicity": 1,
+          "sample": 148548
+        },
+        {
+          "residue": 11,
+          "period": 23,
+          "multiplicity": 1,
+          "sample": 132416
+        },
+        {
+          "residue": 2,
+          "period": 35,
+          "multiplicity": 1,
+          "sample": 174762
+        },
+        {
+          "residue": 8,
+          "period": 35,
+          "multiplicity": 1,
+          "sample": 168594
+        },
+        {
+          "residue": 34,
+          "period": 35,
+          "multiplicity": 1,
+          "sample": 131072
+        },
+        {
+          "residue": 34,
+          "period": 69,
+          "multiplicity": 27,
+          "sample": 131076
+        },
+        {
+          "residue": 21,
+          "period": 103,
+          "multiplicity": 1,
+          "sample": 164482
+        },
+        {
+          "residue": 34,
+          "period": 103,
+          "multiplicity": 70,
+          "sample": 131140
+        },
+        {
+          "residue": 48,
+          "period": 103,
+          "multiplicity": 1,
+          "sample": 141352
+        },
+        {
+          "residue": 34,
+          "period": 137,
+          "multiplicity": 28,
+          "sample": 132164
+        },
+        {
+          "residue": 44,
+          "period": 137,
+          "multiplicity": 1,
+          "sample": 139912
+        },
+        {
+          "residue": 59,
+          "period": 137,
+          "multiplicity": 1,
+          "sample": 165922
+        },
+        {
+          "residue": 40,
+          "period": 139,
+          "multiplicity": 3,
+          "sample": 166482
+        },
+        {
+          "residue": 104,
+          "period": 139,
+          "multiplicity": 84,
+          "sample": 131364
+        },
+        {
+          "residue": 134,
+          "period": 139,
+          "multiplicity": 1,
+          "sample": 139528
+        },
+        {
+          "residue": 69,
+          "period": 173,
+          "multiplicity": 9,
+          "sample": 135716
+        },
+        {
+          "residue": 123,
+          "period": 173,
+          "multiplicity": 1,
+          "sample": 140360
+        },
+        {
+          "residue": 154,
+          "period": 173,
+          "multiplicity": 6,
+          "sample": 166034
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        103,
+        805
+      ],
+      [
+        517,
+        805
+      ],
+      [
+        536,
+        1957
+      ],
+      [
+        1669,
+        1957
+      ],
+      [
+        494,
+        2369
+      ],
+      [
+        1875,
+        2369
+      ],
+      [
+        2081,
+        2369
+      ],
+      [
+        1429,
+        2603
+      ],
+      [
+        1840,
+        2603
+      ],
+      [
+        1847,
+        2641
+      ],
+      [
+        2125,
+        2641
+      ],
+      [
+        196,
+        3151
+      ],
+      [
+        333,
+        3151
+      ],
+      [
+        2955,
+        3151
+      ],
+      [
+        655,
+        3197
+      ],
+      [
+        2403,
+        3197
+      ],
+      [
+        2542,
+        3197
+      ],
+      [
+        327,
+        3287
+      ],
+      [
+        1365,
+        3287
+      ],
+      [
+        1154,
+        3605
+      ],
+      [
+        1888,
+        3605
+      ],
+      [
+        2197,
+        3605
+      ],
+      [
+        2554,
+        3605
+      ],
+      [
+        1230,
+        3979
+      ],
+      [
+        2403,
+        3979
+      ],
+      [
+        2749,
+        3979
+      ],
+      [
+        489,
+        4795
+      ],
+      [
+        1678,
+        4795
+      ],
+      [
+        1952,
+        4795
+      ],
+      [
+        2799,
+        4795
+      ],
+      [
+        243,
+        4865
+      ],
+      [
+        874,
+        4865
+      ],
+      [
+        1077,
+        4865
+      ],
+      [
+        4269,
+        4865
+      ],
+      [
+        1749,
+        6055
+      ],
+      [
+        3183,
+        6055
+      ],
+      [
+        3702,
+        6055
+      ],
+      [
+        4479,
+        6055
+      ],
+      [
+        4051,
+        14111
+      ],
+      [
+        5377,
+        14111
+      ],
+      [
+        5583,
+        14111
+      ],
+      [
+        8528,
+        14111
+      ],
+      [
+        10060,
+        14111
+      ],
+      [
+        10334,
+        14111
+      ],
+      [
+        1772,
+        14317
+      ],
+      [
+        2403,
+        14317
+      ],
+      [
+        3996,
+        14317
+      ],
+      [
+        5322,
+        14317
+      ],
+      [
+        8995,
+        14317
+      ],
+      [
+        10321,
+        14317
+      ],
+      [
+        8223,
+        15295
+      ],
+      [
+        9028,
+        15295
+      ],
+      [
+        13467,
+        15295
+      ],
+      [
+        14272,
+        15295
+      ],
+      [
+        2403,
+        17819
+      ],
+      [
+        2699,
+        17819
+      ],
+      [
+        6420,
+        17819
+      ],
+      [
+        11399,
+        17819
+      ],
+      [
+        11660,
+        17819
+      ],
+      [
+        15120,
+        17819
+      ],
+      [
+        1703,
+        19043
+      ],
+      [
+        5103,
+        19043
+      ],
+      [
+        6498,
+        19043
+      ],
+      [
+        13940,
+        19043
+      ],
+      [
+        17340,
+        19043
+      ],
+      [
+        18666,
+        19043
+      ],
+      [
+        1884,
+        23701
+      ],
+      [
+        5813,
+        23701
+      ],
+      [
+        9238,
+        23701
+      ],
+      [
+        15378,
+        23701
+      ],
+      [
+        17888,
+        23701
+      ],
+      [
+        21817,
+        23701
+      ],
+      [
+        6851,
+        24047
+      ],
+      [
+        11572,
+        24047
+      ],
+      [
+        12475,
+        24047
+      ],
+      [
+        14774,
+        24047
+      ],
+      [
+        17196,
+        24047
+      ],
+      [
+        19703,
+        24047
+      ],
+      [
+        288,
+        45011
+      ],
+      [
+        40561,
+        45011
+      ],
+      [
+        5969,
+        59869
+      ],
+      [
+        53234,
+        59869
+      ],
+      [
+        794,
+        60743
+      ],
+      [
+        29567,
+        60743
+      ],
+      [
+        16343,
+        68495
+      ],
+      [
+        18313,
+        68495
+      ],
+      [
+        20257,
+        68495
+      ],
+      [
+        22227,
+        68495
+      ],
+      [
+        27858,
+        68495
+      ],
+      [
+        31772,
+        68495
+      ],
+      [
+        48788,
+        68495
+      ],
+      [
+        52702,
+        68495
+      ],
+      [
+        54363,
+        68495
+      ],
+      [
+        58277,
+        68495
+      ],
+      [
+        60303,
+        68495
+      ],
+      [
+        64217,
+        68495
+      ],
+      [
+        9534,
+        75601
+      ],
+      [
+        41366,
+        75601
+      ],
+      [
+        288,
+        82915
+      ],
+      [
+        9833,
+        82915
+      ],
+      [
+        61882,
+        82915
+      ],
+      [
+        71427,
+        82915
+      ],
+      [
+        4898,
+        91105
+      ],
+      [
+        9668,
+        91105
+      ],
+      [
+        9693,
+        91105
+      ],
+      [
+        14463,
+        91105
+      ],
+      [
+        27718,
+        91105
+      ],
+      [
+        32513,
+        91105
+      ],
+      [
+        38737,
+        91105
+      ],
+      [
+        43507,
+        91105
+      ],
+      [
+        43532,
+        91105
+      ],
+      [
+        48302,
+        91105
+      ],
+      [
+        61557,
+        91105
+      ],
+      [
+        66352,
+        91105
+      ],
+      [
+        3018,
+        92435
+      ],
+      [
+        4443,
+        92435
+      ],
+      [
+        13582,
+        92435
+      ],
+      [
+        15007,
+        92435
+      ],
+      [
+        29503,
+        92435
+      ],
+      [
+        37073,
+        92435
+      ],
+      [
+        38498,
+        92435
+      ],
+      [
+        40067,
+        92435
+      ],
+      [
+        47637,
+        92435
+      ],
+      [
+        49062,
+        92435
+      ],
+      [
+        63558,
+        92435
+      ],
+      [
+        74122,
+        92435
+      ],
+      [
+        32787,
+        110285
+      ],
+      [
+        51693,
+        110285
+      ],
+      [
+        62687,
+        110285
+      ],
+      [
+        81593,
+        110285
+      ],
+      [
+        13582,
+        111895
+      ],
+      [
+        24737,
+        111895
+      ],
+      [
+        71128,
+        111895
+      ],
+      [
+        82283,
+        111895
+      ],
+      [
+        2372,
+        115045
+      ],
+      [
+        7908,
+        115045
+      ],
+      [
+        14482,
+        115045
+      ],
+      [
+        33493,
+        115045
+      ],
+      [
+        34273,
+        115045
+      ],
+      [
+        40067,
+        115045
+      ],
+      [
+        40847,
+        115045
+      ],
+      [
+        45603,
+        115045
+      ],
+      [
+        46383,
+        115045
+      ],
+      [
+        52177,
+        115045
+      ],
+      [
+        52957,
+        115045
+      ],
+      [
+        110843,
+        115045
+      ],
+      [
+        77177,
+        139265
+      ],
+      [
+        81087,
+        139265
+      ],
+      [
+        112988,
+        139265
+      ],
+      [
+        116898,
+        139265
+      ],
+      [
+        3777,
+        268109
+      ],
+      [
+        31999,
+        268109
+      ],
+      [
+        93400,
+        268109
+      ],
+      [
+        111185,
+        268109
+      ],
+      [
+        121622,
+        268109
+      ],
+      [
+        139407,
+        268109
+      ],
+      [
+        139647,
+        268109
+      ],
+      [
+        167869,
+        268109
+      ],
+      [
+        1524,
+        272023
+      ],
+      [
+        26862,
+        272023
+      ],
+      [
+        69182,
+        272023
+      ],
+      [
+        73109,
+        272023
+      ],
+      [
+        84611,
+        272023
+      ],
+      [
+        140767,
+        272023
+      ],
+      [
+        156196,
+        272023
+      ],
+      [
+        227300,
+        272023
+      ],
+      [
+        40630,
+        324553
+      ],
+      [
+        83203,
+        324553
+      ],
+      [
+        159011,
+        329291
+      ],
+      [
+        227781,
+        329291
+      ],
+      [
+        6159,
+        338561
+      ],
+      [
+        123991,
+        338561
+      ],
+      [
+        193606,
+        338561
+      ],
+      [
+        195267,
+        338561
+      ],
+      [
+        195336,
+        338561
+      ],
+      [
+        264882,
+        338561
+      ],
+      [
+        266612,
+        338561
+      ],
+      [
+        273444,
+        338561
+      ],
+      [
+        50631,
+        361817
+      ],
+      [
+        81970,
+        361817
+      ],
+      [
+        95592,
+        361817
+      ],
+      [
+        186672,
+        361817
+      ],
+      [
+        222018,
+        361817
+      ],
+      [
+        272400,
+        361817
+      ],
+      [
+        286022,
+        361817
+      ],
+      [
+        358059,
+        361817
+      ],
+      [
+        355638,
+        409837
+      ],
+      [
+        355707,
+        409837
+      ],
+      [
+        34328,
+        437989
+      ],
+      [
+        253357,
+        437989
+      ],
+      [
+        76935,
+        450319
+      ],
+      [
+        126828,
+        450319
+      ],
+      [
+        154854,
+        450319
+      ],
+      [
+        180370,
+        450319
+      ],
+      [
+        337646,
+        450319
+      ],
+      [
+        387539,
+        450319
+      ],
+      [
+        415565,
+        450319
+      ],
+      [
+        441081,
+        450319
+      ],
+      [
+        5659,
+        456893
+      ],
+      [
+        100532,
+        456893
+      ],
+      [
+        124579,
+        456893
+      ],
+      [
+        342213,
+        456893
+      ],
+      [
+        366260,
+        456893
+      ],
+      [
+        394025,
+        456893
+      ],
+      [
+        418072,
+        456893
+      ],
+      [
+        438505,
+        456893
+      ],
+      [
+        51067,
+        493885
+      ],
+      [
+        65178,
+        493885
+      ],
+      [
+        243767,
+        493885
+      ],
+      [
+        257878,
+        493885
+      ],
+      [
+        427107,
+        493885
+      ],
+      [
+        431927,
+        493885
+      ],
+      [
+        441218,
+        493885
+      ],
+      [
+        446038,
+        493885
+      ],
+      [
+        49797,
+        501095
+      ],
+      [
+        92748,
+        501095
+      ],
+      [
+        170032,
+        501095
+      ],
+      [
+        212983,
+        501095
+      ],
+      [
+        427107,
+        501095
+      ],
+      [
+        452857,
+        501095
+      ],
+      [
+        470058,
+        501095
+      ],
+      [
+        495808,
+        501095
+      ],
+      [
+        53234,
+        545123
+      ],
+      [
+        439266,
+        545123
+      ],
+      [
+        5555,
+        553081
+      ],
+      [
+        534693,
+        553081
+      ],
+      [
+        81933,
+        623665
+      ],
+      [
+        202168,
+        623665
+      ],
+      [
+        264882,
+        623665
+      ],
+      [
+        322768,
+        623665
+      ],
+      [
+        367037,
+        623665
+      ],
+      [
+        487272,
+        623665
+      ],
+      [
+        603443,
+        623665
+      ],
+      [
+        607872,
+        623665
+      ],
+      [
+        200612,
+        666505
+      ],
+      [
+        238698,
+        666505
+      ],
+      [
+        286022,
+        666505
+      ],
+      [
+        324108,
+        666505
+      ],
+      [
+        331232,
+        666505
+      ],
+      [
+        369318,
+        666505
+      ],
+      [
+        374362,
+        666505
+      ],
+      [
+        412448,
+        666505
+      ],
+      [
+        14463,
+        829535
+      ],
+      [
+        458642,
+        829535
+      ],
+      [
+        482343,
+        829535
+      ],
+      [
+        742447,
+        829535
+      ],
+      [
+        753192,
+        829535
+      ],
+      [
+        766148,
+        829535
+      ],
+      [
+        776893,
+        829535
+      ],
+      [
+        820297,
+        829535
+      ],
+      [
+        52438,
+        841645
+      ],
+      [
+        57367,
+        841645
+      ],
+      [
+        129508,
+        841645
+      ],
+      [
+        209607,
+        841645
+      ],
+      [
+        281748,
+        841645
+      ],
+      [
+        565487,
+        841645
+      ],
+      [
+        637628,
+        841645
+      ],
+      [
+        821942,
+        841645
+      ],
+      [
+        393405,
+        1961429
+      ],
+      [
+        502619,
+        1961429
+      ],
+      [
+        624661,
+        1961429
+      ],
+      [
+        685925,
+        1961429
+      ],
+      [
+        1000418,
+        1961429
+      ],
+      [
+        1414980,
+        1961429
+      ],
+      [
+        587285,
+        2441203
+      ],
+      [
+        647643,
+        2441203
+      ],
+      [
+        1264476,
+        2441203
+      ],
+      [
+        1316203,
+        2441203
+      ],
+      [
+        1570098,
+        2441203
+      ],
+      [
+        1578729,
+        2441203
+      ],
+      [
+        198035,
+        2476841
+      ],
+      [
+        1075299,
+        2476841
+      ],
+      [
+        1115435,
+        2476841
+      ],
+      [
+        1567399,
+        2476841
+      ],
+      [
+        1888072,
+        2476841
+      ],
+      [
+        2314067,
+        2476841
+      ],
+      [
+        197931,
+        3294439
+      ],
+      [
+        581472,
+        3294439
+      ],
+      [
+        895398,
+        3294439
+      ],
+      [
+        1548281,
+        3294439
+      ],
+      [
+        2849952,
+        3294439
+      ],
+      [
+        3119294,
+        3294439
+      ]
+    ],
+    "exclude_divisors": [
+      7,
+      19,
+      23,
+      103,
+      137,
+      139,
+      173
+    ]
+  },
+  {
+    "s": 18,
+    "cycle_length_counts": {
+      "4": 1,
+      "10": 1,
+      "12": 1,
+      "20": 2,
+      "22": 1,
+      "36": 28,
+      "37": 43,
+      "73": 12,
+      "110": 25,
+      "146": 12,
+      "182": 2,
+      "184": 5
+    },
+    "rows": {
+      "1": [
+        {
+          "residue": 7,
+          "period": 22,
+          "multiplicity": 1,
+          "sample": 41281
+        },
+        {
+          "residue": 15,
+          "period": 22,
+          "multiplicity": 2,
+          "sample": 20641
+        },
+        {
+          "residue": 1,
+          "period": 36,
+          "multiplicity": 9,
+          "sample": 1
+        },
+        {
+          "residue": 37,
+          "period": 110,
+          "multiplicity": 250,
+          "sample": 73
+        },
+        {
+          "residue": 73,
+          "period": 110,
+          "multiplicity": 125,
+          "sample": 145
+        },
+        {
+          "residue": 73,
+          "period": 182,
+          "multiplicity": 10,
+          "sample": 17545
+        },
+        {
+          "residue": 109,
+          "period": 182,
+          "multiplicity": 1,
+          "sample": 35089
+        },
+        {
+          "residue": 37,
+          "period": 184,
+          "multiplicity": 55,
+          "sample": 4681
+        },
+        {
+          "residue": 147,
+          "period": 184,
+          "multiplicity": 10,
+          "sample": 9361
+        }
+      ],
+      "18": [
+        {
+          "residue": 2,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 174762
+        },
+        {
+          "residue": 10,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 139912
+        },
+        {
+          "residue": 14,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 141352
+        },
+        {
+          "residue": 22,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 164482
+        },
+        {
+          "residue": 26,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 165922
+        },
+        {
+          "residue": 34,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 131072
+        },
+        {
+          "residue": 5,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 152212
+        },
+        {
+          "residue": 20,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 149796
+        },
+        {
+          "residue": 24,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 132416
+        },
+        {
+          "residue": 31,
+          "period": 73,
+          "multiplicity": 2,
+          "sample": 139524
+        },
+        {
+          "residue": 42,
+          "period": 73,
+          "multiplicity": 1,
+          "sample": 169042
+        },
+        {
+          "residue": 42,
+          "period": 146,
+          "multiplicity": 2,
+          "sample": 166482
+        },
+        {
+          "residue": 104,
+          "period": 146,
+          "multiplicity": 4,
+          "sample": 139396
+        },
+        {
+          "residue": 20,
+          "period": 182,
+          "multiplicity": 10,
+          "sample": 139812
+        },
+        {
+          "residue": 162,
+          "period": 182,
+          "multiplicity": 6,
+          "sample": 166034
+        },
+        {
+          "residue": 82,
+          "period": 184,
+          "multiplicity": 1,
+          "sample": 168594
+        },
+        {
+          "residue": 102,
+          "period": 184,
+          "multiplicity": 5,
+          "sample": 140324
+        }
+      ],
+      "19": [
+        {
+          "residue": 7,
+          "period": 22,
+          "multiplicity": 1,
+          "sample": 272464
+        },
+        {
+          "residue": 35,
+          "period": 36,
+          "multiplicity": 1,
+          "sample": 262144
+        },
+        {
+          "residue": 13,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 348202
+        },
+        {
+          "residue": 17,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 337042
+        },
+        {
+          "residue": 32,
+          "period": 37,
+          "multiplicity": 1,
+          "sample": 329794
+        },
+        {
+          "residue": 42,
+          "period": 73,
+          "multiplicity": 1,
+          "sample": 332962
+        },
+        {
+          "residue": 73,
+          "period": 110,
+          "multiplicity": 125,
+          "sample": 262180
+        },
+        {
+          "residue": 42,
+          "period": 146,
+          "multiplicity": 2,
+          "sample": 332882
+        },
+        {
+          "residue": 93,
+          "period": 182,
+          "multiplicity": 1,
+          "sample": 279688
+        },
+        {
+          "residue": 109,
+          "period": 182,
+          "multiplicity": 9,
+          "sample": 270916
+        },
+        {
+          "residue": 162,
+          "period": 182,
+          "multiplicity": 4,
+          "sample": 332050
+        },
+        {
+          "residue": 82,
+          "period": 184,
+          "multiplicity": 4,
+          "sample": 332434
+        },
+        {
+          "residue": 139,
+          "period": 184,
+          "multiplicity": 1,
+          "sample": 280648
+        },
+        {
+          "residue": 147,
+          "period": 184,
+          "multiplicity": 45,
+          "sample": 264484
+        }
+      ]
+    },
+    "include_n_mod_t": [
+      [
+        205,
+        814
+      ],
+      [
+        227,
+        814
+      ],
+      [
+        579,
+        814
+      ],
+      [
+        469,
+        1606
+      ],
+      [
+        1137,
+        1606
+      ],
+      [
+        1283,
+        1606
+      ],
+      [
+        2305,
+        2628
+      ],
+      [
+        1019,
+        6734
+      ],
+      [
+        1929,
+        6734
+      ],
+      [
+        3021,
+        6734
+      ],
+      [
+        2355,
+        6808
+      ],
+      [
+        3091,
+        6808
+      ],
+      [
+        5851,
+        6808
+      ],
+      [
+        1929,
+        13286
+      ],
+      [
+        11211,
+        13286
+      ],
+      [
+        11357,
+        13286
+      ],
+      [
+        699,
+        13432
+      ],
+      [
+        3827,
+        13432
+      ],
+      [
+        9605,
+        13432
+      ],
+      [
+        1115,
+        14652
+      ],
+      [
+        1907,
+        14652
+      ],
+      [
+        3095,
+        14652
+      ],
+      [
+        323,
+        28908
+      ],
+      [
+        6747,
+        59422
+      ],
+      [
+        38867,
+        59422
+      ],
+      [
+        40473,
+        59422
+      ],
+      [
+        15745,
+        74074
+      ],
+      [
+        17747,
+        74074
+      ],
+      [
+        63793,
+        74074
+      ],
+      [
+        4371,
+        74888
+      ],
+      [
+        8419,
+        74888
+      ],
+      [
+        14491,
+        74888
+      ],
+      [
+        18865,
+        97236
+      ],
+      [
+        66169,
+        97236
+      ],
+      [
+        76681,
+        97236
+      ],
+      [
+        6443,
+        121212
+      ],
+      [
+        24481,
+        121212
+      ],
+      [
+        39203,
+        121212
+      ],
+      [
+        63793,
+        121212
+      ],
+      [
+        88343,
+        121212
+      ],
+      [
+        96553,
+        121212
+      ],
+      [
+        75805,
+        146146
+      ],
+      [
+        323,
+        147752
+      ],
+      [
+        81791,
+        239148
+      ],
+      [
+        155521,
+        239148
+      ],
+      [
+        227937,
+        491582
+      ],
+      [
+        294367,
+        491582
+      ],
+      [
+        374083,
+        491582
+      ],
+      [
+        120189,
+        496984
+      ],
+      [
+        173917,
+        496984
+      ],
+      [
+        375397,
+        496984
+      ],
+      [
+        172629,
+        619528
+      ],
+      [
+        194995,
+        619528
+      ],
+      [
+        362435,
+        619528
+      ],
+      [
+        373557,
+        619528
+      ],
+      [
+        540997,
+        619528
+      ],
+      [
+        613595,
+        619528
+      ],
+      [
+        161507,
+        1222312
+      ],
+      [
+        926109,
+        1222312
+      ]
+    ],
+    "exclude_divisors": [
+      4,
+      10,
+      22,
+      37,
+      73,
+      182
+    ]
+  }
+]

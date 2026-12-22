@@ -1,0 +1,11 @@
+n   tested  actual  odd-core  cut-lists-outside-shift
+ 2       1       1         0                     0
+ 3       3       2         0                     0
+ 4      10       5         0                     0
+ 5      35      14         2                     0
+ 6     126      46        10                     2
+ 7     462     156        46                     9
+ 8    1716     554       180                    39
+ 9    6435    1998       703                   148
+10   24310    7324      2651                   546
+total 33098 accepted and verified 10100 rejected 22998

@@ -1,0 +1,13 @@
+n=3  input=1  accepted=0
+n=4  input=3  accepted=1
+n=5  input=10  accepted=0
+n=6  input=56  accepted=0
+n=7  input=468  accepted=0
+n=8  input=7123  accepted=0
+n=9  input=194066  accepted=0
+n=10  input=9743542  accepted=0
+n=11 d=2  input=1  accepted=0
+n=11 d=4  input=264  accepted=227
+n=11 d=6  input=266  accepted=0
+n=11 d=8  input=6  accepted=0
+n=11 d=10  input=1  accepted=0

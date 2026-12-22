@@ -1,0 +1,218 @@
+\section{A finite range of larger color counts}\label{sec:finite}
+
+\subsection{Costs of noncrossing colors}
+We now bound \eqref{eq:noncost} for a fixed noncrossing free
+color \(i\). We use the notation of \textbf{Proposition~\ref{prop:ranktest}}. Put
+\begin{align*}
+ K_j&=\omega+a+(j-1)b,\qquad
+ \mathcal J=\{1\le j\le q:K_j^2>4cj\},\\
+ V(l,h)&=\max\left(\{0\}\cup
+      \{K_j-2\sqrt{(j-h)c}: j\in\mathcal J,\ j\ge l\}\right),\\
+ G_*&=\max\left(\{0\}\cup
+      \{n(av_n-v_n^2-c):1\le n\le\lfloor1/b\rfloor\}\right),
+        \qquad v_n=\min(a/2,1/n).
+\end{align*}
+All indices are integers. If a set of atoms has total mass at most
+one, then \(\sum(-P_1(u))_+\le G_*\). Indeed, \(P_1(u)>0\) on
+\([0,b]\) since \(a<2\) and \(c=2b\). Thus there are at most
+\(\lfloor1/b\rfloor\) positive summands. For a fixed number \(n\)
+of such summands and a fixed total mass, concavity of \(-P_1\)
+shows that their sum is largest when the masses are equal. The
+best common mass in \([0,1/n]\) is \(v_n\).
+
+Keep only single centers with positive contributions in
+\eqref{eq:noncost}, including those using anchor labels, and group
+them by center block. Each contributes \(K_j u-ju^2-c-ue>0\),
+so \(j\in\mathcal J\). We use the following observation throughout.
+If \(j\ge l\ge h\), then
+\[
+ K_j u-ju^2-c\le (K_j-2\sqrt{(j-h)c})u-hu^2
+                 \le V(l,h)u-hu^2 .
+\]
+Thus, in a group of mass \(s\) with indices at least \(l\), a lower
+bound of the form \(L-h\sum u^2\) on the ordered repetitions gives
+the upper bound \(V(l,h)s-L\) on the total contribution. This follows
+by summing the preceding inequality and using the repetition terms
+in \(\sum ue\).
+
+Take \(B_*\) to be the largest of the bounds below. In the case
+\(r=0\) with no atom of index one, omit every alternative requiring
+such an atom and replace \(\omega+G_*\) by \(\omega\) for a single block.
+
+\pp{At most one group}
+Use \(\omega+G_*\), since for \(j\ge2\) we have \(P_j\ge0\).
+If \(X_i\ne\varnothing\), all its members and all single centers
+of color \(i\) are centered in one block by \textbf{Lemma~\ref{lem:crossing}}
+and the noncrossing assumption. This same bound applies,
+including the second sum in \eqref{eq:noncost}.
+
+\pp{Two groups without index one}
+Let \(l,m\in\mathcal J\) be the minimum indices in the two
+groups, both at least two. Use
+\[
+       D(l,m)+D(m,l),\qquad
+       D(l,m)=\min\{\omega,V(l,0),mV(l,1)^2/4\}.
+\]
+Indeed, take an atom of index \(m\) in the second group.
+Each member of the first must share a \(Q\) label with it.
+Choose one such label for each member. If the resulting classes
+have masses \(s_1,\ldots,s_m\), any two members of the same
+class meet also in their common center block. Thus the ordered
+repetitions in the first group, of mass \(s=\sum_b s_b\), are at least
+\(\sum_b s_b^2-\sum u^2\ge s^2/m-\sum u^2\). Applying the observation
+with \(h=1\), we obtain \(V(l,1)s-s^2/m\le mV(l,1)^2/4\).
+The bounds \(\omega\) and \(V(l,0)\) follow from \(P_j\ge0\)
+and the same observation with \(h=0\), respectively, since \(s\le1\).
+Interchanging the groups gives \(D(m,l)\).
+
+\pp{Two groups with index one}
+All \(h\ge1\) atoms of index one are in the first group with
+distinct labels, by \sref{sec:identities}. Every member of
+the second group uses all \(h\) labels. In particular \(h\le q\).
+If all indices there are at least \(h+1\), use
+\[
+  \begin{cases}
+     \omega+H_0+V(2,1)^2/4& h=1,\\
+     \omega+G_*+V(h+1,h)^2/(4h)&2\le h\le q .
+  \end{cases}
+\]
+Indeed, two members of the second group meet in the center block
+and at all \(h\) labels. If their group has mass \(s\), this gives at
+least \(h(s^2-\sum u^2)\) in ordered repetitions. Its contribution
+is therefore at most \(V(h+1,h)s-hs^2\le V(h+1,h)^2/(4h)\).
+In the first group, when \(h=1\), only one atom can contribute
+a positive term \(-P_1\), which is at most \(H_0\).
+
+If a member \(y\) of the second group has index exactly \(h\),
+then \(h\ge2\). For blocks \(M,C\) of the groups put
+\(p_M=q+\xi-n_M,\ p_C=q+\xi-n_C\), and let
+\(x_1,\ldots,x_h\) be the index-one atoms, identified with
+their masses. The count in \textbf{Lemma~\ref{lem:two}} gives
+\[
+  2h-\sum_a x_a-hy\le p_M+p_C-\xi+\sum_a e_{x_a}+e_y .
+\]
+Indeed at each label the shortfalls of \(x_a,y\) cover
+\(2-t_B\). Every further \(Q\) user in \(M\) or \(C\) gives
+a repetition with \(x_a\) or \(y\), respectively. Outside the
+two blocks the first use costs the atom's mass and subsequent
+uses give repetitions with \(y\). By \eqref{eq:point},
+\(e_{x_a}=1-x_a-p_M\) and \(e_y=h(1-y)-p_C\).
+Substituting these expressions cancels \(2h-\sum_a x_a-hy\)
+and gives \((h-1)p_M\le-\xi\).
+In the first group the contribution of an atom is
+\((K_j-j+p_M)u-c\), whose linear coefficient decreases
+in \(j\) since \(b<1\). Its maximum is at most
+\(K_1-1-\ell/(h-1)\). The center mass is at most one and there
+are at least \(h\) terms \(-c\). Hence we may use
+\[
+                \omega+(K_1-1-hc-\ell/(h-1))_+ ,
+\]
+where the term \(\omega\) is for the second group.
+
+\pp{Three or more groups}
+Allow lists of \(n\ge3\) entries \(j_a\in\mathcal J\) with
+at most one entry equal to one and
+\(\sum_a(q-j_a+\ell)\le2q+\ell\). Use the sum of the prices
+\[
+             b_1=\omega+G_*,\qquad
+             b_j=\min(\omega,K_j-2\sqrt{jc})\quad(j\ge2).
+\]
+Choose index one for a group with such an atom. In each other
+group choose an index of largest price. The list condition
+follows from \eqref{eq:point}, and each group has center
+mass at most one. This finishes the proof of the formula for
+\(B_*\).
+
+\subsection{Two boundary cases}
+
+\pp{No free color}
+For \(f=0\), every nonanchor has \(m\ge3\) by
+\textbf{Lemma~\ref{lem:anchorproperties}}. In \eqref{eq:secondrank} take
+\(\lambda=0,\ b=2/q\). Each anchor gives at most one.
+For \(2\le j\le q\) the per-unit contribution of a nonanchor
+is at most
+\[
+             -1+2(j+4)/q-4\sqrt{j/q}\le-1 .
+\]
+The function of \(j\) on the left is convex. At \(j=2\) the
+desired inequality reduces to \(12/q\le4\sqrt{2/q}\), and at
+\(j=q\) it reduces to \(2+8/q\le4\). Both hold for \(q\ge9\).
+Since \(r=q+1\) and the total nonanchor mass is \(q-1+\xi\), \(N\xi\le2-\xi\), impossible for
+\(\ell\ge.12,\ q\ge9\).
+
+\pp{No anchors, \(q=9,10\)}
+Use \textbf{Proposition~\ref{prop:couple}} with \(\tau=.8,\ b=.24\). In the notation
+of \sref{sec:sparse}, the same calculation of the four per-unit
+bounds gives
+\[
+ (P_0,V_0,W_0)=(.848,.338,.335),\qquad
+ F_0=\begin{cases}.840&q=9,\\ .901&q=10.\end{cases}
+\]
+As there are no anchors, use \(T\) for all centerless mass,
+\(F\) for its all-\(Q\) part and \(d\) for the number of
+active colors. Keep the full \(\xi\) coefficient in
+\eqref{eq:coupled}. After moving \(V_0\xi\) to the left
+the expression there increases with \(\xi\), so we need
+\[
+ \begin{aligned}
+ B(q,q+1)+(3q+2l_0+3\ell/2)\ell
+    \le {}&V_0(2q+\ell-T)+(P_0-V_0)d\\
+           &+W_0(T-F)+F_0F-H/2 .
+ \end{aligned}
+\]
+Here \(H=\sum d_Bh_B\) as in \textbf{Proposition~\ref{prop:couple}}. If \(d=0\),
+then \(F\le2(\lfloor9q/16\rfloor+1)\) by the small-index
+argument of \textbf{Proposition~\ref{prop:ranktest}}. Use \(W_0\le V_0\) to obtain
+a contradiction. If \(d\ge1\), the main-block count of
+\sref{sec:sparse} bounds the second line on the right by
+\(F_0T-c'd(T-2)_+\) with
+\(c'=\min(F_0-W_0,(q-3)/4)\). The resulting bound is
+nonincreasing for \(T\ge2\). At each of the four corners
+\(T=0,2,\ d=1,q+1\), the inequality fails for \(\ell=.12\).
+
+\subsection{Verification of the finite table}
+For \(19\le q\le160\) take \(\ell=2\eps_{q+1}\) from the finite
+ranges of \textbf{Theorem~\ref{thm:general}}. For completeness the calculation
+also includes \(9\le q\le18\) with \(\ell=.12\). The bounds above allow us to check all cases using integer
+and rational arithmetic while keeping the atom masses arbitrary.
+\begin{enumerate}
+\item Take \(0\le r\le q+1,\ f=q+1-r\). Use the preceding
+boundary cases when applicable. For \(r=0\) distinguish the
+presence or absence of index one. For \(r\le1\) set \(D=0\).
+For \(2\le r\le q\) use all \(0\le D\le f\).
+\item For each triple \((a_1,a_2,a_3)\) in the first list at
+\(q\) in \texttt{verify/parameters.json}, try \textbf{Proposition~\ref{prop:ranktest}}
+with \(z=a_1/1000,\ t=a_2/(2\cdot10^6),\
+\mu=a_3/(2\cdot10^6)\). Take \(\alpha\) from
+\eqref{eq:alphacross} by division whenever a positive right
+side is needed. Skip a test if any hypothesis fails.
+For each triple with nonempty \(\mathcal J\) the code checks
+\(5(q-\max\mathcal J+\ell)>2q+\ell\). Lists for \(B_*\)
+therefore have length at most four.
+\item For any remaining case with \(r\ge3\), try
+\textbf{Proposition~\ref{prop:heighttest}} with \(\tau=i/1000\) for each \(i\)
+in the second list. To find \(\mathsf P\), start with the
+empty list. Extend lists by one entry at a time subject to
+\eqref{eq:list}, putting an index one first if present.
+At each length keep only the largest sum of prices for each
+pair \((\sum j_a,\sum(j_a-f+1)_+)\). Indeed, after the first
+entry every further index is at least two. For a fixed length,
+the two sums determine all remaining restrictions in \eqref{eq:list},
+so any admissible continuation works for every list with these
+same sums. One may omit nonpositive
+prices, or replace an index by a larger index of at least
+the same price that requires no more anchors.
+\end{enumerate}
+The file \texttt{verify/general.py} performs these steps.
+Square roots are bounded below by integer square roots after
+scaling. In the row test, lower bounds on \(G\) are evaluated
+in units of \(10^{-12}\), rounding each division down in
+the positive terms of \(\mathcal F\). The branch at
+\(H=\tau\sqrt b\) is decided by exact squaring. In the rank
+test a strict comparison with an affine function of \(D\)
+may use its coefficients rounded down to multiples of
+\(10^{-12}\) on the side required to be positive.
+The boundary tests cover 156 cases, the tight-row test
+679\,928 cases and the row bound 15\,772 cases. All
+695\,856 integer cases give a contradiction. This proves
+the finite ranges of \textbf{Theorem~\ref{thm:general}}.

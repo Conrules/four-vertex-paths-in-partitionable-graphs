@@ -1,0 +1,59 @@
+\subsection{An example and the organization of the proof}\label{page:guide}
+An atom represents a class of vertices with the same roles.
+In each color the atoms are partitioned into blocks. Consider
+a block of mass three with center mass \(s=1/2\), middle mass
+\(t=1\), and leaf mass \(i=3/2\). Its charge \(2s+t=2\) uses the
+full capacity. A center can meet any member of the block, and two
+middle vertices can meet. All other pairs require another color.
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{figures/contacts.pdf}
+\captionof{figure}{The numbers in the cells are sums of charges.
+Each area represents the mass of ordered pairs of those two roles.
+The dark cells give the contacts.}\label{fig:contacts}
+\end{center}
+The mass of ordered contacts is \((s+t)^2+2si=15/4\), out of
+\(3^2=9\). Summing over colors counts some pairs more than once.
+The surplus, including the diagonal, is recorded by a symmetric
+matrix \(D\). Equation~\eqref{eq:budget} identifies exactly how
+much of this surplus the model can afford. \textbf{Lemma~\ref{lem:trace}}
+provides a lower bound using the number of positive eigenvalues.
+
+\pp{Organization of the proof}
+The table lists the sections used in each part of the proof. Appendix~\ref{sec:notation}
+collects the notation.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{.235\linewidth}@{\hspace{1em}}p{.724\linewidth}@{}}
+\toprule
+Result & Sections used in the proof\\
+\midrule
+Five colors &
+\sref{sec:cores} and Sections~\ref{sec:five-model}--\ref{sec:five-anchor}
+classify equality using the matrix and group estimates.
+Sections~\ref{sec:stability}--\ref{sec:integer} pass back to graphs.\\
+Six to nine &
+Sections~\ref{sec:inertia}--\ref{sec:color} bound repetitions.
+Sections~\ref{sec:prices}--\ref{sec:sparse} separate the cases
+according to the number of anchors.\\
+Ten to nineteen &
+Sections~\ref{sec:pooled}--\ref{sec:lists} refine the preceding
+estimates using variance, group sizes and \sref{sec:height}.\\
+Upper bounds &
+Sections~\ref{sec:height}--\ref{sec:finite} give the finite table.
+\sref{sec:large} gives the uniform bound. Sections~\ref{sec:near}
+and~\ref{sec:projection} analyze near equality.\\
+Strict models &
+Sections~\ref{sec:rounding}--\ref{sec:nine} and
+\ref{sec:pairedrows}--\ref{sec:overlap} bound the number,
+weight and intersections of middle roles.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+\textit{Units.} A model has mass \(N=\sum_x u_x\) and block capacity
+two. In Sections~\ref{sec:large}--\ref{sec:projection} the weights are
+\(w_x=u_x/2\) and the capacity is one. Thus the threshold \(N=2q\)
+becomes \(n=\sum_x w_x=q\). All terminating decimals in the proofs
+are exact rationals.

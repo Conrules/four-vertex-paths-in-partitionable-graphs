@@ -1,0 +1,2 @@
+certificates by order {6: 2, 7: 13, 8: 109, 9: 831, 10: 6790}
+sharp for all 325 pairs (n,k), n=2..26

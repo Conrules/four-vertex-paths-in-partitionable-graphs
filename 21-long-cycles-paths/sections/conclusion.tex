@@ -1,0 +1,59 @@
+\section{Concluding remarks}\label{sec:conclusion}
+
+The finite formula \eqref{eq:lp} separates two problems. To determine the leading
+term, it suffices to show that every model of capacity two has mass
+at most \(2q\). To determine the next term one also needs information
+on models at or near that mass, together with a transfer to individual
+edges. This is the point at which the five-color proof uses the
+classification in \textbf{Theorem~\ref{thm:classification}}.
+
+\pp{The size of a possible excess}
+For \(q\ge19\), put \(\Delta_q=c_{q+1}-q\).
+\textbf{Theorem~\ref{thm:general}} and \textbf{Theorem~\ref{thm:power}} give two different improvements on
+\(1/8\). The explicit one applies from \(q=64\). The other gives a
+larger saving for sufficiently large \(q\), but the saving still
+tends to zero. Thus these estimates alone leave room for positive
+\(\Delta_q\). Even a very small excess matters, since \(q\) is fixed
+when the target order tends to infinity.
+
+\pp{A necessary condition for positive excess}
+If \(\Delta_q>0\), we can choose a strict model by minimizing support
+first, as in \sref{sec:identities}. In the table, \(t_*\) is the
+threshold for pure blocks after the indicated merging. Each row
+gives a lower bound on the number of selected nonanchor \(Q\)
+positions at \emph{one} nonanchor atom.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+Range & \(t_*\) & Positions & Positive prices & Result\\
+\midrule
+\(q\ge19\)   & .430592 & 9  & & \textbf{Theorem~\ref{thm:nine}}\\
+\(q\ge128\)  & .32     & 13 & & \textbf{Theorem~\ref{thm:thirteen}}\\
+\(q\ge1024\) & .2738   & 15 & \(q\ge1400\) & \textbf{Theorem~\ref{thm:weighted}}, I\\
+\(q\ge1000\) & .25     & 16 & \(q\ge1500\) & \textbf{Theorem~\ref{thm:weighted}}, II\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth column states when all the indicated positions may be
+required to have positive price. Changing the threshold can change
+the merged partition and the witnessing atom. Each row is a
+separate assertion.
+
+For \(q\ge1500\), a positive answer to the following question would exclude strict models. Does every model satisfying the other constraints of Case II satisfy
+\[
+             \sum_{x\in R} u_x(P_x-15/4)_+\le .005(f+1)\,?
+\]
+It would also suffice to reverse any one of the strict inequalities in
+\textbf{Theorem~\ref{thm:intersections}} for a suitable deletion. Either would
+contradict a necessary condition in this range. This approach
+would still leave \(19\le q<1500\) to be treated. An alternative would be to use the nine-position condition of
+\textbf{Theorem~\ref{thm:nine}}, which already applies to every \(q\ge19\).
+
+\pp{The second term}
+For \(6\le k\le19\) the present arguments determine the leading
+term. The eventual periodicity in \textbf{Proposition~\ref{prop:periodic}} concerns the
+connected matching threshold. Whether the integer corrections
+for cycles or paths exhibit comparable behavior in these colors
+is a separate question.

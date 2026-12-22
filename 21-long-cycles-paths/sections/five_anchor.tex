@@ -1,0 +1,261 @@
+\section{Completing the five-color classification}\label{sec:five-anchor}
+Continue with the unpaired template. Now \(r\ge1\), and when
+\(r=1\) we have \(T<.71\). Write \(M_i\) for the main block of
+an active color \(i\), let \(h_i\) count its representatives,
+and write \(s_i=s_{M_i},\ d_i=1-s_i\). In this section we use
+\(D_i\) for the label of a heaviest representative, of mass
+\(x_i\). By \eqref{eq:point} we have \(h_{M_i}\ge1+x_i\).
+Thus \eqref{eq:fivebudget} includes the saving
+\begin{equation}\label{eq:mainfour}
+                       H_i=(x_i+2s_i-.48)_+d_i
+\end{equation}
+at each main block, with the convention that we use zero
+when the block is ordinary.
+
+\subsection{At most two free colors}
+The group arguments at the start of \sref{sec:anchored} apply
+also to this template. When \(f=0\), we have \(Z\ge3\),
+contradicting \eqref{eq:fivebudget}. When \(f=1\), use the
+extra term in that inequality. If there are ordinary atoms,
+\(X+D_0\le1\) and their cost is at most \(p_1<3\gamma\).
+If there are none, \(D_0\le3\). In either case,
+\(K<\gamma(4-X-D_0)\), and the term \(\delta\) absorbs
+\(\gamma\delta\), a contradiction.
+
+When \(f=2\) and just one color has ordinary atoms, its cost
+is at most \(p_1+v<1\). Indeed if there is more than one
+group, they use a common label, and the representatives
+have mass at most one. If both colors have ordinary atoms
+and at least one has a single group, we have \(X+D_0\le3\)
+and cost at most \(2p_1+v<1+2\gamma\). If both have two or more
+groups then \(X+D_0\le4\). Each color has its ordinary atoms
+using a common label in the other. With colors \(i,j\) let
+\(a_i=0\) for an inactive color and let \(X_j\) be the ordinary
+mass centered in \(j\). Then \(X_j\le2-2a_i\). In fact, if
+\(a_i>0\), an ordinary atom of \(j\) outside the common label
+used by color \(i\) has to meet its representative at \(M_i\).
+So \(M_i\) is the common label used by \(j\). Hence \(X_i+X_j\le4-2A\), and the cost is at most
+\(v(4-2A)+(p_1-v)A=4v+(p_1-3v)A\le4v<1+\gamma\). In each comparison
+the extra \(-\gamma\delta\) is absorbed by \(\delta\).
+
+\subsection{Assignments when all free colors are active}
+Assume \(f=d\in\{3,4\}\). Each ordinary atom outside its main
+group which uses a main label assigns its cost to one such
+label. When it has index two and both labels are main, it
+assigns half to each. Let \(Y_i\) count the remaining mass of
+ordinary atoms outside the main group of color \(i\). Again
+call \(i\) multiple if \(Y_i>0\). We call the atoms counted by
+\(Y_i\) the remaining outside atoms of \(i\). Draw an arrow
+\(i\to j\) from a multiple color for every color \(j\)
+of a representative label of \(i\). This time the target
+need not be multiple.
+
+The following three observations describe which labels the
+remaining outside atoms must use and where the assigned costs
+can occur.
+\begin{enumerate}
+\item The \(h_i\) labels of a multiple color are in distinct
+other free colors, outside the main blocks. Each remaining
+outside atom of \(i\) uses all of them. If \(i\to j\), every
+representative of \(j\) belongs to \(M_i\) to meet the
+corresponding representative of \(i\). Let \(x\) be a remaining outside atom of \(i\), and let \(y\)
+be a representative of \(j\). The atom \(x\) lies outside
+\(M_i\) and uses a label outside \(M_j\) in color \(j\).
+Thus \(x\) and \(y\) meet in neither \(i\) nor \(j\).
+They must share the label of \(y\). In particular no representative of \(j\)
+uses a main label, and the representatives of \(j\) in
+\(M_i\) are leaves. There is no reverse arrow.
+\item If a remaining outside atom has index two, its source
+\(i\) and its unique target \(j\) satisfy \(h_i=h_j=1\).
+In fact if the two labels were both labels of representatives
+of \(i\), the two targets would each have to use the other
+label, by the previous assertion. Their representatives
+would miss each other. With just one target, all its
+representatives must use the second label, so there is just one.
+\item Call a main block \(M_j\) exceptional if it receives
+an assignment from an atom of index two with just one main
+label. Then some color \(k\) has a single representative
+whose label is \(M_j\). To see this, suppose the assigning
+atom is centered in \(i\). Every representative of \(i\)
+uses one of its two labels. If all use \(M_j\), take \(k=i\).
+Otherwise the second label is in a free color \(k\) outside
+\(M_k\). As in the first assertion, every representative of
+\(k\) is in \(M_i\) and must use the first label \(M_j\).
+This proves the claim. Such a witness \(k\) is not multiple
+and receives no arrow.
+\end{enumerate}
+
+Let \(C_i\) be the cost of the main group plus the assignments
+to \(M_i\), minus \(H_i\). The cost of the group alone is at
+most \(v s_i+(p_1-v)a_i\). Each assigned unit costs at most
+\(v\), or at most \(w\) at a nonexceptional block since
+\(v/2<w\). As \(t_{M_i}\le2d_i\), we get
+\begin{equation}\label{eq:assignfour}
+ C_i\le p_1,\qquad
+ C_i\le p_1-v(1-a_i)\quad\text{at a nonexceptional block}.
+\end{equation}
+Indeed, with \(b=v\) at an exceptional block and \(b=w\)
+otherwise, the bound on \(C_i\) is
+\(v s_i+(p_1-v)a_i+2b(1-s_i)\).
+Since \(a_i\le s_i\), this is at most
+\(p_1a_i+\max\{v,2b\}(1-a_i)\).
+Now use \(p_1\ge2v\) and \(p_1-2w\ge v\).
+
+\pp{Three free colors, all active}
+We must account for a cost of at least two, even after
+subtracting the \(H_i\). If there is an exceptional block,
+its witness is excluded from the directed graph. There can
+be at most one arrow \(i\to j\). Without an arrow the cost
+is at most \(3p_1<2\). With the arrow, \(h_i=1\), and at most
+one of \(i,j\) is exceptional, as there is only one possible
+witness. If \(h_j\ge2\), all remaining outside atoms cost at
+most \(w\) per unit, giving \(3p_1+2w<2\). If \(h_j=1\), use
+\(Y_i\le\min(2-a_i,2-a_j)\) and \eqref{eq:assignfour} at the
+nonexceptional endpoint, giving \(3p_1+v<2\).
+
+Suppose no block is exceptional. With one multiple color
+use \(Y_i\le2-a_i\) if \(h_i=1\), and the unit bound \(w\)
+otherwise. With two multiple colors \(i,j\), if \(i\to j\),
+then \(h_j=1\) and \(Y_i+Y_j\le2-a_j\) by use of \(D_j\).
+The same applies with the names interchanged. If there is
+no such arrow, both point to the third color \(k\), giving
+\(Y_i+Y_j\le2-x_k\). Use the unit bound \(w\) if \(h_k>1\).
+In each case, either the remaining outside cost is at most
+\(2w\), or there is a color \(l\) with total remaining
+outside mass at most \(2-a_l\). In the latter case the saving
+\(v(1-a_l)\) in \(C_l\) leaves at most \(v\) to add to
+\(3p_1\). Both bounds are less than two.
+
+If all three colors are multiple, the arrows form a directed
+triangle and all \(h_i=1\). The proof of \textbf{Lemma~\ref{lem:allactive}}
+uses only the availability of a single main block per color,
+the two label uses by each remaining outside atom and the
+anchor properties. Therefore \(\sum_iY_i\le3+\delta+Z-A\).
+By \eqref{eq:assignfour} the total cost after the savings is at
+most \(3p_1+v(\delta+Z)\), contradicting \eqref{eq:fivebudget}.
+
+\pp{Four free colors, all active}
+The mass bound in \eqref{eq:fivebudget} gives
+\begin{equation}\label{eq:fourmass}
+      A\ge(1.166-.422T)/.3016>2.87 .
+\end{equation}
+Let \(z_i\) be the mass from \(\mathcal T\) in \(M_i\).
+All these uses are as \(Q\), since the only leaf role is in
+the anchor block. We claim
+\begin{equation}\label{eq:reserve}
+                  C_i\le p_1-.131(1-a_i)-.131z_i .
+\end{equation}
+When \(M_i\) is nonexceptional, the assignments cost at most
+\(w(2d_i-z_i)\). Thus the preceding argument gives
+\(C_i\le p_1-v(1-a_i)-wz_i\), which suffices. If \(s_i\ge.51\), then
+\(H_i\ge.54d_i\) covers all assignments, and the group cost
+alone gives \eqref{eq:reserve} since \(z_i\le2d_i\).
+Otherwise consider an exceptional \(M_i\) with witness \(k\).
+The witness uses mass \(a_k\ge A-2-a_i>d_i-.13\) of this
+label. This mass is disjoint from all assignments. Thus
+\[
+ p_1-C_i\ge(p_1-2v)d_i+(p_1-v)(s_i-a_i)+v(z_i+d_i-.13).
+\]
+Since \(d_i>.49\), we have
+\((p_1-v)d_i-.13v\ge .131d_i\). Using
+\(1-a_i=d_i+s_i-a_i\) now gives \eqref{eq:reserve}.
+
+For each remaining outside atom of color \(i\), allow a
+payment per unit from \(i\) and each of its targets. A paying
+color \(j\) supplies \(\omega_j=.131\) if \(h_j=1\), and
+\(.049\) otherwise. For an atom of index two, the source and its unique target
+each have one representative, so their payments sum to
+\(2(.131)=v\). At higher indices, a source with one target
+has one representative, giving at least \(.131+.049>w\)
+in total. With two or more targets the total is at least
+\(3(.049)>w\). Thus the payments cover the cost in all cases.
+
+Every unit charged to color \(i\) uses \(D_i\). The fixed
+representative uses mass \(x_i\) of this label and the members
+of \(\mathcal T\) outside \(M_i\) must use it too. Thus the
+total mass charged to \(i\) is at most \(2-x_i-T+z_i\).
+This argument bounds each color separately even when some
+of the labels coincide. If \(h_i=1\), then \(x_i=a_i\), and adding
+\(.131(2-x_i-T+z_i)\) to \eqref{eq:reserve} gives
+\(p_1+.131(1-T)\). For \(h_i>1\), the term \(-.131z_i\)
+absorbs \(.049z_i\), giving at most \(p_1+.049(2-T)\).
+Thus the cost per color, including all payments, is at most
+\(p_1+\max\{.131(1-T),.049(2-T)\}\).
+Consequently \eqref{eq:fivebudget} would give
+\[
+     3\le4p_1+4\max\{.131(1-T),.049(2-T)\}+.684T<3 ,
+\]
+since the maximum of the two affine functions is convex and
+the bound holds at \(T=0,.71\).
+
+\subsection{Inactive colors}
+For \(f=4\), \eqref{eq:fourmass} still holds and \(d=3\).
+Each main block has \(s_i\ge a_i>.87\), so all are high.
+Let \(Z'\) be the mass of \(\mathcal T\) in their union.
+The improved cost of \(.260\) there saves at least \(.4Z'\).
+Thus
+\[
+ 3\le1.834+.3016 A+.422T-.4Z',\qquad
+ T-Z'\ge(.2612-.022T)/.4>.61 .
+\]
+The remaining \(T-Z'\) must use every representative label.
+There must be at least three distinct labels. Indeed, the
+representatives have mass \(A>2.87\), so they cannot all use
+one label. If they used just two, those two labels would have
+to accommodate mass \(A+2(T-Z')>4\). The repeated contacts within these remaining
+atoms, including the diagonal, have ordered mass at least
+\(2(T-Z')^2\), exceeding \(T-Z'\) in violation of
+\eqref{eq:weakcap}.
+
+Let \(f=3\). Now \eqref{eq:fivebudget} gives
+\(A\ge.428/.3016>1.419\), so \(d=2\).
+Assign every ordinary nonrepresentative which uses a main
+label to one such label, including those in the main groups
+or the inactive color. Its cost per unit is at most \(v\).
+Again write \(C_i\) for the cost left in the main group,
+plus the assignments to it, minus \(H_i\). Then \(C_i\le p_1\)
+as before. A color with remaining outside mass \(Y_i>0\)
+has \(h_i\le2\) and \(a_i>.419\). Thus \(x_i\ge a_i/2\)
+and \eqref{eq:mainfour} gives \(H_i\ge2v d_i\), so
+\(C_i\le v+(p_1-v)a_i\).
+
+Including its remaining outside cost, each multiple color
+costs at most \(p_1+v\). This follows from \(Y_i\le2-a_i\)
+if \(h_i=1\), and holds directly if \(Y_i\le1\).
+For \(h_i=2,\ Y_i>1\) there must be at least three center
+blocks in this color. The proof of \textbf{Lemma~\ref{lem:two}} still
+applies with \(\xi=0\), so each remaining outside atom has
+index at least three. Use
+\(v+(p_1-v)a_i+w(2-a_i/2)\le p_1+v\).
+
+The unassigned cost in the inactive color is at most
+\(2v+.172/2=.610\). To verify this, we need only consider
+mass greater than two. There are then three groups, and
+the argument of \eqref{eq:bipair} gives masses \(a,b\)
+with \(a\le1,\ b>1,\ a+2b\le4\). In the last two groups all
+use the two specified labels. If mass at most one there has
+index two, use \(va+v+w(b-1)\). Otherwise two such atoms are
+in different groups. Equality in the union argument of
+\sref{sec:identities} forces both labels to be pure blocks
+of mass two. Hence the cost is at most \(va+.172 b\), by
+\sref{sec:five-model}. Both bounds increase with \(a\) after setting \(b=(4-a)/2\),
+so they are at most their values for \(a=1,\ b=3/2\).
+
+If there is at most one multiple color, we get a contradiction
+from \(2p_1+v+.610=1.9992<2\). If both active colors are
+multiple and one targets the other, the target \(j\) has
+\(h_j=1\) and \(Y_i+Y_j\le2-a_j\) just as above. The saving
+in \(C_j\) again gives the same bound. Otherwise both use
+a representative label in the inactive color. For either
+active color \(i\), every unassigned atom centered in the
+inactive color which uses a label in \(i\) must be a center
+at this representative label to meet the representative.
+Two different groups cannot then use a common label in \(i\).
+By \textbf{Lemma~\ref{lem:anchorproperties}} there is at most one unassigned
+group in the inactive color, giving \(2(p_1+v)+v<2\).
+
+This proves \textbf{Theorem~\ref{thm:classification}}. For a strict model one
+could scale to mass eight, with strict slack in every charge
+row, contradicting \textbf{Lemma~\ref{lem:extension}} and \textbf{Theorem~\ref{thm:classification}}.
+This proves \textbf{Theorem~\ref{thm:fixed}} for five colors. The numerical comparisons for
+five colors are reproduced in \texttt{verify/five.py}.

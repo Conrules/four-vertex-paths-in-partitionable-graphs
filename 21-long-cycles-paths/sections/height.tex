@@ -1,0 +1,194 @@
+\section{Using the sizes of the center blocks in the trace bound}
+\label{sec:height}
+
+We consider \(q=k-1\ge9\). In the proof of \textbf{Lemma~\ref{lem:trace}},
+the arithmetic--geometric mean inequality gives \(v+zb/v\ge2\sqrt{zb}\).
+If the row sum \(v\) is larger than \(\sqrt{zb}\), we can improve this
+bound by keeping a lower bound on \(v\). We obtain such a bound from
+the locations of the anchors. It is particularly useful when an atom
+has many \(Q\) positions. In Sections~\ref{sec:cross} and~\ref{sec:finite}
+we use it to bound the excess. In \sref{sec:refined} we combine it
+with a variance estimate to exclude every positive excess in a finite
+range of \(q\).
+
+Take a strict model in the maximum-first order of
+\sref{sec:identities}, \(q\ge9,\ r\ge3\). Every atom has a
+center. By \eqref{eq:budget} and \eqref{eq:anchorloss},
+\begin{equation}\label{eq:heightdelta}
+ (2q-4)\delta\le N(1-\xi),\qquad
+                 \delta+\xi/2\le q/(q-2).
+\end{equation}
+Use \(0<\tau\le1/\sqrt2,\ z=\tau^2,\ l_0=\tau-z\),
+and \(t_*=1/2\) in \sref{sec:color}. Define
+\[
+ \mathcal F(b,H)=\min_{\substack{v\ge H\\v>0}}(v+zb/v)
+   =\begin{cases}
+       2\tau\sqrt b & H\le\tau\sqrt b,\\
+       H+zb/H & H>\tau\sqrt b
+     \end{cases}
+       \quad (b>0,\ H\ge0),
+ \qquad \mathcal F(0,H)=H .
+\]
+For each atom \(x\), let \(k'=k'_x\) be the number of its \(Q\)
+positions in selected nonanchor blocks, including selected pure
+blocks, and let \(l=l_x\) be the number of its residual positions. For \(m=m_x\)
+put
+\begin{align}
+ H(k')&=\left(k'+(1-q-f)/2-q/(q-2)\right)_+,\label{eq:height}\\
+ b_0&=m-1+15k'/16-l/4,\notag\\
+ G(m,k',l)&=(1-z)m-2-2l_0-zk'/2\notag\\
+ &\qquad+\max\{3l/2+H(k'),\ l/2+\mathcal F((b_0)_+,H(k'))\}.
+ \label{eq:heightcost}
+\end{align}
+
+\begin{prop}\label{prop:height}
+In the above setting we have
+\begin{equation}\label{eq:heightresult}
+ B(q,f)+(2q+2l_0+\xi)\xi+(2q-4)\delta+
+                \sum_{x\in R}G(m_x,k'_x,l_x)u_x\le0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+For a nonanchor center block \(B\) with \(h_B\ge2\), we use the high
+row of \textbf{Lemma~\ref{lem:blockpayment}} with \(h_*=2\). For the other nonanchor
+center blocks we use the ordinary row. We may take
+\(\theta=1/2\) and \(\omega=1/4\) at each residual position.
+Indeed, if all selected blocks of its color are ordinary center
+blocks, there must be at least four of them, since
+\(3\cdot4+1/2<2q<N\). Thus \eqref{eq:uniformtheta} applies.
+
+\pp{A row bound before restricting coordinates}
+Let \(\bar u\) be \(u\) with each anchor mass increased to one.
+Write \(D^+\) for \(D\) plus the increments \eqref{eq:increments}
+on the nonanchor center blocks. We assign a nonnegative
+quantity \(a_x\) to each row as follows, adding over positions.
+In a selected pure block assign \((2-t_B)/2\) per member.
+In each nonanchor center block, writing \(d=1-s\),
+assign \((d-2\alpha t)_+\) to each leaf. Nothing else
+is assigned. Put
+\[
+                         h_x^+=(D^+\bar u)_x+a_x .
+\]
+This local use of \(a_x\) is independent of the cluster
+sizes in \sref{sec:integer}.
+
+We first bound the cost of replacing \(u\) by \(\bar u\) in order
+to include \(\sum_x\bar u_x h_x^+\) in \eqref{eq:budget}. Increasing the
+anchors in \(u^\T Du\) costs at most
+\(2\sum_i\delta_i\rho_{U_i}+\delta^2-\sum_i\delta_i^2\).
+In a nonanchor center block with its original leaf mass \(i\),
+\textbf{Lemma~\ref{lem:blockpayment}} gives
+\begin{equation}\label{eq:leafreserve}
+ J_B\ge 2\alpha t i+2(\alpha-\beta)st
+             +zd-zt/2+t\one_{\{h_B\ge2\}}+(d-2\alpha t)_+i .
+\end{equation}
+To see this, take \(i_B^0=i\) in the algebra of that lemma if \(d>2\alpha t\)
+and \(i_B^0=0\) otherwise. The coefficient of \(i\) in the first
+and last terms is \(\max\{2\alpha t,d\}\le2d\). Thus replacing
+\(i\) by the enlarged leaf mass costs at most \(2d\) per additional unit.
+Summing over all blocks, the cost is at most
+\(2\sum_i\delta_i\eta_{U_i}\).
+Both linear costs are available in \eqref{eq:anchorloss}.
+In a selected pure block use
+\(t(2-t)\ge z(1-t/2)+t(2-t)/2\), since \(t\ge1/2\ge z\).
+
+Consequently, with \(B_0\) as in \sref{sec:color},
+\eqref{eq:budget} implies
+\begin{align}
+ 2N-N\xi\ge {}&r-\delta+(2q-1)\delta-2\sum_i\delta_i^2-\delta^2
+             +zB_0+\sum_x\bar u_x h_x^+ \notag\\
+ &+\sum_{x\in R}u_x\big((1-z)m_x-zk'_x/2+
+                                e'_x+3l_x/2\big) .
+ \label{eq:heightbefore}
+\end{align}
+Here \(e'_x\) counts high \(Q\) positions. We used the
+center charges to complete \(zd\) to \(z\) per selected
+nonanchor block, and dropped \(2\xi\delta\).
+
+\pp{Anchor locations}
+At a leaf position in a nonanchor block, the increment in
+the row sum and the assignment give at least
+\(\alpha t+(d-2\alpha t)_+=\max\{\alpha t,d-\alpha t\}\ge d/2\).
+At a selected nonanchor \(Q\) position we have at least
+\((2-s-t)/2\). For ordinary blocks this follows from
+\(i\ge2-s-t\), and for high blocks from \(i\ge2(2-s-t)\).
+Pure blocks were handled by the assignment.
+An omitted anchor therefore satisfies
+\[
+             h_{U_i}^+\ge(e_{U_i}-\delta)/2
+                           \ge(q-1/2-\delta)/2\ge z.
+\]
+For a nonanchor \(x\), let \(a\in\{0,1\}\) record use of an
+anchor block as \(Q\). We have \(j=m-1+k'+l+a\).
+The lost shortfall at that position, when it occurs in
+\(P_i\), is at most \(1+\delta_i\). Together with all
+anchor leaf positions the loss is at most \(a+\delta\).
+Residual positions lose at most \(2l\). Hence
+\[
+                 2h_x^+\ge ju_x+e_x-a-\delta-2l .
+\]
+Of the \(j+1\) positive positions at most \(f\) are in free
+colors. For at least \(j+1-f-a\) distinct anchors, the
+atom is positive outside the corresponding anchor block.
+Each such anchor must lie in a center block of \(x\) to
+meet it. Thus \(\sum_{B:\,x\in S_B}h_B
+\ge j+1-f-a-\delta-2m\). By \eqref{eq:point},
+\[
+ 2h_x^+\ge 2j+3-f-q-2m-2a-2\delta-2l-\xi .
+\]
+Substituting \(j=m-1+k'+l+a\), we obtain
+\(h_x^+\ge k'+(1-f-q)/2-\delta-\xi/2\).
+Since \(h_x^+\ge0\), \eqref{eq:heightdelta} gives \(h_x^+\ge H(k')\).
+
+\pp{Use of the trace}
+Let \(Y\subset R\) and \(v=u|_Y\). We apply \textbf{Lemma~\ref{lem:codim}} to \(Y\). The extended column
+\(Tv\) is at most \(\bar u\) entrywise. We can increase the
+diagonal majorant \((Uv)_x/v_x\) of \textbf{Lemma~\ref{lem:trace}} to
+\(h'_x/v_x\) with
+\[
+ h'_x=(Uv)_x+h_x^+-(D^+Tv)_x\ge h_x^+ .
+\]
+Here \(h'_x\ge (Uv)_x\) since \(D^+Tv\le D^+\bar u\le h^+\).
+The inequality \(h'_x\ge h_x^+\) uses the identity part of \(T\) on
+\(Y\) and nonnegativity of the additional entries. Moreover
+\[
+ \sum_{x\in Y}v_x h'_x\le
+       \sum_x\bar u_x h_x^+
+       -\sum_{x\in R\setminus Y}u_x h_x^+
+       -\sum_{i\ {\rm omitted}}h_{U_i}^+
+       +\sum_{x\in Y}v_x l_x .
+\]
+Indeed the additional coordinates in \(Tv\) use at most
+the rows of nonomitted anchors at their enlarged masses.
+Each residual correction costs at most one per unit by
+\eqref{eq:theta}. On \(Y\) the retained diagonal is at
+least \(b_0-e'_x/2\). If \(b_0-e'_x/2>0\) for every \(x\in Y\), the proof of
+\textbf{Lemma~\ref{lem:trace}} gives
+\[
+ \sum_{x\in Y}v_x h'_x+z(B_0-|\mathcal G|+1)
+    \ge\sum_{x\in Y}v_x\mathcal F(b_0-e'_x/2,H(k'_x)).
+\]
+To compare the two choices in \eqref{eq:heightcost}, observe that
+\(\mathcal F(b,H)-\mathcal F(b-v',H)\le2\tau\sqrt{v'}\)
+for \(0\le v'\le b\). Indeed, if \(v\) minimizes the second
+expression, then \(v+\tau\sqrt{v'}\) is admissible for the first.
+Increasing the denominator of \(z(b-v')/v\) can only decrease
+this term, and \(zv'/(v+\tau\sqrt{v'})\le\tau\sqrt{v'}\).
+The case \(b-v'=H=0\) follows directly from the formula.
+
+For \(x\in Y\), the residual correction leaves \(l_x/2\) of
+the term \(3l_x/2\) in \eqref{eq:heightbefore}. The term \(e'_x\)
+covers the loss in \(\mathcal F\), since \(2\tau\sqrt{e'_x/2}\le e'_x\)
+for every nonnegative integer \(e'_x\). For \(x\notin Y\) we retain
+\(3l_x/2+h_x^+\ge3l_x/2+H(k'_x)\). If \(b_0-e'_x/2\le0\), then
+\(\mathcal F((b_0)_+,H(k'_x))\le H(k'_x)+e'_x\), so leaving \(x\)
+outside \(Y\) also gives the second bound. We may therefore take
+\(Y\) to consist of the atoms with \(b_0-e'_x/2>0\) for which the
+second expression in the maximum is larger.
+
+Each omitted anchor supplied at least \(z\), completing
+\(z(|\mathcal G|-1)\) to \(zq\). Thus \eqref{eq:heightbefore}
+gives \eqref{eq:heightresult} by the same substitution
+as in \textbf{Proposition~\ref{prop:partition}}, using
+\(2\sum_i\delta_i^2+\delta^2\le4\delta\).
+\end{proof}

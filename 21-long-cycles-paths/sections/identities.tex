@@ -1,0 +1,191 @@
+\section{Repeated contacts and tight rows}\label{sec:identities}
+
+We now take \(k=q+1\), \(q\ge4\), and write \(N=2q+\xi\).
+A \emph{strict} model has \(\xi>0\). An \emph{equality} model
+has \(\xi=0\). Our finite problem for the leading term is to exclude
+strict models. The proof of the integer terms will require additional
+information about equality models.
+
+\subsection{Choice of model}
+When arguing by contradiction from a strict model, first minimize the
+number \(p\) of positive atoms among strict models. Then minimize the
+number of center roles and then the number of leaves in blocks without
+a center. On the resulting template maximize \(N\) and take a vertex
+of the feasible polytope. In an argument requiring a global maximum
+one may instead first maximize \(N\), then perform the three
+minimizations and take an optimal vertex. We shall specify when this
+second order is used. Existence follows from \textbf{Lemma~\ref{lem:support}} and
+the finiteness of the templates on a bounded support.
+
+We refer to these two orders of choice as \emph{support first}
+and \emph{maximum first}. The first is useful for excluding any
+positive excess, however small. The second preserves a specified
+lower bound on \(N\). In either case the following properties hold.
+\begin{enumerate}
+\item The positive columns of the charge matrix are independent on the tight rows by the vertex argument in \textbf{Lemma~\ref{lem:support}}. No column is coordinatewise at most another one. Otherwise transferring all the mass from the latter atom to the former would preserve feasibility and total mass and reduce the support.
+\item If a block contains no center, its leaves have no contacts in this color. Moving each of them to a singleton $Q$ block preserves every contact and reduces the last quantity minimized. Thus every such block consists entirely of $Q$ roles. We call it a \emph{pure block}. A block containing a center, called a \emph{center block}, has mass $2+h_B>2$. Otherwise making every role in the block a $Q$ role would preserve feasibility and all contacts while reducing the number of center roles. In the support-first order \(h_B\ge\xi\).
+Indeed, if $h_B<\xi$, multiply all masses in $B$ by $2/(2+h_B)$. The other charge sums do not increase, the new total is $2q+\xi-h_B>2q$, and we can now replace $B$ by a pure block.
+\item We may merge pure blocks of the same color and mass less
+than \(1/2\) in pairs until there is at most one such block per
+color. This preserves all contacts, roles and tight rows.
+If column incomparability is needed after merging, a transfer on
+the new template would still contradict minimal support.
+\end{enumerate}
+
+\subsection{Two counting identities}
+Let \(m_x,\ell_x\) count the center and \(Q\) roles of \(x\), and
+put \(j_x=m_x+\ell_x-1\). Define a symmetric matrix \(D\) by
+\[
+  D_{xy}=\#\{\text{colors in which \(x\) and \(y\) meet}\}-1 .
+\]
+Thus \(D\) is entrywise nonnegative and \(D_{xx}=j_x\).
+The use of self-pairs is important here. Within the cluster
+replacing \(x\) in a blow-up, each positive role gives a possible
+color for every edge. Put
+\begin{align*}
+ \rho_x&=\sum_{y\ne x}D_{xy}u_y,\qquad
+ \eta_x=\sum_{B:\,x\in I_B}(1-s_B)
+           +\sum_{B:\,x\in Q_B}(2-s_B-t_B),\\
+ e_x&=\rho_x+\eta_x,\qquad
+ \mathcal D=\sum_x u_x\rho_x .
+\end{align*}
+Here \(\eta_x\) is the shortfall from the individual bounds one
+and two for the masses met as a leaf and as a \(Q\), respectively.
+Count the mass met by \(x\), with multiplicities. The count by
+partners is \(N+j_xu_x+\rho_x\). In its own roles the same atom
+meets \(2+h_B\) as a center, \(s_B+t_B\) as a middle vertex and
+\(s_B\) as a leaf. Thus its count by colors is
+\(q+2+j_x+\sum_{B:\,x\in S_B}h_B-\eta_x\). Equating the counts gives
+\begin{equation}\label{eq:point}
+ \sum_{B:\,x\in S_B}h_B=q-2-j_x+j_xu_x+\xi+e_x .
+\end{equation}
+In particular, when \(\xi\ge0\) a centerless atom has either
+\(q+1\) or \(q\) middle roles. With two or more leaves the
+available mass is at most \(2q\), and equality would require
+both exactly two leaves and no diagonal repetition. The two
+possible kinds of centerless atoms satisfy
+\begin{equation}\label{eq:weakcap}
+ \begin{aligned}
+ \text{all \(Q\)}&\qquad q u_x+e_x=2-\xi ,\\
+ \text{one leaf}&\qquad (q-1)u_x+e_x=1-\xi .
+ \end{aligned}
+\end{equation}
+Consequently every atom has mass at most one.
+
+For a center block suppress the subscript and write
+\[
+ d_B=1-s,\qquad \zeta_B=2d_B-t,\qquad
+ J_B=3s d_B+2d_Bh_B+4d_B^2-t^2 .
+\]
+For a pure block put \(J_B=t(2-t)\). All these quantities are
+nonnegative. For a center block,
+\begin{equation}\label{eq:blockloss}
+ J_B=d_B i_B+t(2-s-t)+d_B h_B+\zeta_B .
+\end{equation}
+In either kind of block the ordered mass of contacts is
+\(2sn_B-s^2+t^2=2n_B-s-J_B\). Summing over colors yields
+\begin{equation}\label{eq:budget}
+ 2N-N\xi=\sum_xm_xu_x+u^\T Du+\sum_B J_B,\qquad
+ u^\T Du=\sum_x j_xu_x^2+\mathcal D .
+\end{equation}
+Indeed the ordered contact mass counted by blocks is
+\(2kN-\sum_xm_xu_x-\sum_BJ_B\), whereas counting by pairs gives
+\(N^2+u^\T Du\). Equating these expressions and substituting
+\(k=q+1\) and \(N=2q+\xi\) gives \eqref{eq:budget}. These identities hold for every
+model with the indicated block types, independently of extremality.
+
+\subsection{Anchors and single centers}
+An \emph{anchor} is an atom with \(m=1,\ell=0\). Two anchors in
+the same color would have to be in the same center block, contrary
+to column incomparability. No other atom is a center in an anchor's
+block, for the same reason. Denote the anchor in color \(i\) by
+\(U_i\), its block by \(P_i\), and its mass by \(1-\delta_i\).
+We write
+\[
+ r=\#\{\text{anchors}\},\qquad f=q+1-r,\qquad
+ \delta=\sum_i\delta_i .
+\]
+The other \(f\) colors are \emph{free}. The set \(R\) of nonanchors
+has mass \(q+f-1+\delta+\xi\). In the maximum on a fixed template
+each anchor block is tight, since increasing the anchor's mass
+affects no other charge. In general \(t_{P_i}\le2\delta_i\) and
+\begin{equation}\label{eq:anchorloss}
+ h_{P_i}=q-2+\xi+e_{U_i},\qquad
+ J_{P_i}\ge(2q-1+2\xi+2e_{U_i})\delta_i-3\delta_i^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:anchorproperties}
+In a model chosen as above the following statements hold.
+\begin{enumerate}
+\item No atom is a \(Q\) in two anchor blocks. If \(r\ge3\)
+there is no centerless atom. If \(r=2\) every centerless atom
+is a \(Q\) in an anchor block.
+\item A nonanchor with one center role has that role in a free
+color. An atom with two center roles has at least one in a
+free color.
+\item Call a nonanchor with \(m=1\) \emph{ordinary} if it has
+no \(Q\) role in an anchor block. Group the ordinary atoms of
+a given center color by their center block. Two atoms in
+different groups of that color share a \(Q\) label in a free
+color.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+An atom in two anchor blocks as a \(Q\) could be removed by
+giving half its mass to each anchor. A centerless atom must
+be in every anchor block and has at most one leaf role.
+A single center in an anchor color outside the anchor block
+would miss the anchor. If both center colors of a double
+center were anchor colors, each of those anchors would have
+to be in the other's color outside the anchor block. Then the
+anchors would miss each other.
+
+Finally, two ordinary atoms in different groups can only meet at
+a common \(Q\) label. If this were in an anchor color, the anchor
+would have to be a leaf in both their center blocks in order to
+meet them, an impossibility.
+\end{proof}
+
+A \emph{representative} is an ordinary atom with \(j=1\). Its
+center color is called active. In a strict model all representatives
+of an active color lie in a single group, whose block we call the
+\emph{main block}. In fact, two single centers of the same color
+cannot have identical sets of \(Q\) labels. In the same group their
+charge columns would be equal. In different groups let the common
+set have size \(j\). The union of the positive roles in these labels
+has mass at most \(2j\). Outside the union each atom sees at most one
+of the two through their center color, and must be a center at one
+of their leaf positions in the other \(q-j\) colors. These positions
+carry at most \(2(q-j)\) mass of centers. This contradicts strictness.
+For representatives in different groups the one label would
+necessarily be common. Within the main block their labels are
+distinct. The possibility of equality in this argument will be
+important in five colors.
+
+\subsection{Two ways of using the rank}
+Let \(C\) denote the number of center blocks plus the number of
+tight pure blocks. Let \(Y_0\) be the total mass of slack pure
+blocks, counted with multiplicity over colors. At a vertex with
+independent columns on the tight rows, \(C\ge p\). Total charge
+gives
+\begin{equation}\label{eq:charge}
+ \sum_x(j_x+1+m_x)u_x=2C+Y_0-\sum_{B\ {\rm center}}\zeta_B .
+\end{equation}
+For real \(b,\lambda\) put
+\(g=1-b\), \(K_j=1+\lambda+(j+2)b\). Combining
+\eqref{eq:charge} and \eqref{eq:budget} gives
+\begin{equation}\label{eq:secondrank}
+ \begin{aligned}
+ N(\lambda+\xi)+2b(C-p)
+   &=\sum_x\big[(K_{j_x}+(1-m_x)g)u_x-j_xu_x^2-2b-u_x e_x\big]\\
+   &\quad-\sum_{B\ {\rm center}}(d_Bh_B+g\zeta_B)-bY_0 .
+ \end{aligned}
+\end{equation}
+Alternatively, rearranging \eqref{eq:budget} alone gives
+\begin{equation}\label{eq:sectionrank}
+ \frac4q(q^2-p)+(2+N)\xi+\mathcal D+\sum_B J_B
+   =\sum_x\left((4-m_x)u_x-\frac4q-j_xu_x^2\right).
+\end{equation}
+In particular \eqref{eq:sectionrank} applies also at a vertex
+on the section \(N=2q\), where the row of ones may be needed to
+obtain full rank. We shall use~\eqref{eq:sectionrank} on this section, where the number of linearly independent tight charge rows alone may be smaller than the support size.

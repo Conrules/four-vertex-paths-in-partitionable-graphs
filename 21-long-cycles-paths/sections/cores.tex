@@ -1,0 +1,185 @@
+\section{Equality models and their cores}\label{sec:cores}
+
+A set of atoms is a \emph{star core} if it has \(2q\) elements
+and the graph of distinct contacts in each color on the set is
+a star forest, allowing isolated vertices. An \emph{affine core}
+consists of \(q^2\) atoms with the unique contact color of any
+distinct pair given by an affine plane as in \textbf{Example~\ref{ex:affine}}.
+In the following arguments the roles of a core in a larger model
+are initially unknown.
+
+\begin{lemma}[Star forests]\label{lem:stars}
+A cover of \(K_{2q}\), \(q\ge4\), by \(q+1\) star forests has
+no overlaps and is the decomposition in \textbf{Example~\ref{ex:stars}}, up to
+the independent choices of matchings there.
+\end{lemma}
+\begin{proof}
+The structure for decompositions is due to Anti\'c, Gli\v{s}i\'c
+and Milivoj\v{c}evi\'c \cite{agm}. We give the short counting
+argument, including the passage from covers. Select one color
+for each edge and direct the edges of each star out of its center,
+arbitrarily for a single edge. Let \(D_v\) be the set of colors
+of arcs leaving \(v\). Each incoming color has at most one arc
+and is absent from $D_v$. Since $2q-1>q+1$, not all incident edges can be directed towards $v$. Thus $D_v\neq\varnothing$. Summing $|D_v|+d^-(v)\leq q+1$ over all $v$ gives
+\[
+ \sum_v |D_v|\le 2q(q+1)-\binom{2q}{2}=3q.
+\]
+If $a$ vertices have just one outgoing color, the left side is at least $a+2(2q-a)$, so $a\geq q$. Two such vertices cannot have the same outgoing color, since their common edge would enter one in its outgoing color. Write \(u_a\) for the vertex of singleton
+color \(a\).
+
+If \(u_a,u_b\) both exist, no \(v\) has \(D_v=\{a,b\}\).
+Indeed, the only possible orientations towards the two singleton
+vertices are \(v\to u_a\) in color \(b\) and \(v\to u_b\) in
+color \(a\). Neither can point to \(v\) in its own color.
+The edge \(u_a u_b\) would then give two incoming arcs of the
+same color at one end. If there were \(q+1\) singleton vertices,
+the sum bound would force a two-color set among the remaining
+vertices, a contradiction. Hence there are precisely \(q\)
+singletons, and each of the other \(q\) vertices has outgoing
+colors \(\{a,c\}\), where \(c\) is the unused singleton color.
+It points to \(u_a\) in color \(c\), so there is exactly one
+such vertex \(v_a\) for each \(a\).
+
+The edges \(u_av_a\) exhaust color \(c\). Between the pairs
+indexed by \(a,b\) the four edges use \(a,b\), and each vertex
+receives exactly one of the four arcs. This gives the two
+matchings. Each index color now consists of two spanning stars
+in the sense that their union spans all vertices, both stars
+having \(q-1\) leaves. An extra edge in this color would produce
+a triangle or a path on four vertices. An extra edge in the
+perfect matching color would also produce such a path.
+Thus discarding overlaps could not have removed any edge.
+\end{proof}
+
+\begin{lemma}[Extension]\label{lem:extension}
+Suppose \(N\ge2q\). If a model contains a star core or an affine
+core, then \(N=2q\). In the first case the atoms split into
+\(2q\) clusters of mass one, with the unique colors between
+different clusters as in \textbf{Example~\ref{ex:stars}}. In the second case the
+clusters have mass \(2/q\), with the unique colors between them
+as in \textbf{Example~\ref{ex:affine}}. All the star blocks in the first case
+and all the line blocks in the second are tight.
+\end{lemma}
+\begin{proof}
+Two disjoint contact edges of the same color with no cross
+contact in that color must lie in different blocks. Indeed,
+in a common block one could take a positive endpoint of each.
+This separates the components of a fixed color of either core.
+
+\pp{Star core}
+By \textbf{Lemma~\ref{lem:stars}} there are \(2q\) star blocks and \(q\) matching
+blocks in the respective colors. A core star center has role
+\(S\), since otherwise two of its leaves would meet. None of
+its core leaves is a center, and at most one is a \(Q\).
+Count only the charges of an atom in the \(2q\) star blocks.
+If their sum were at most one, the atom could meet at most
+\(q\) old centers, one additional old leaf and two matching
+endpoints. This is less than \(2q\). Thus every atom pays at
+least two and \(2N\le4q\). Equality holds throughout. Every
+old center spends its charge in its own star, so all the old
+leaves in the star colors have role \(I\). An atom with no
+center role in a star block could now meet at most \(q+2\)
+core atoms. Hence every atom is a center in exactly one such
+block and has no other positive role in a star block.
+
+Suppose an atom has the star of \(u\) in pair \(i\). The other
+member of pair \(i\) must meet it in the matching color.
+For each other pair \(j\), the member outside the star of \(u\)
+must meet it in that member's own star. This determines all
+its blocks. Thus the center sets of the stars give precisely
+the claimed clusters. The matching edge between opposite
+clusters is forced, and all other cross-contacts follow the
+two matchings.
+
+\pp{Affine core}
+The core points on each line belong to one block, and distinct
+parallel lines have different blocks. To meet every core point
+an atom must use a line in each direction. Indeed, the first
+line covers \(q\) points and each subsequent one adds at most
+\(q-1\). Equality in this count forces all the lines to pass
+through one point. Assign the atom to the cluster of this
+point. Distinct clusters can meet only in the direction of their
+joining line.
+
+Let \(a\) be the largest cluster mass. On a line through that
+cluster, if some cluster contains a leaf, all the other clusters
+on the line consist of centers and have total mass at most one.
+Removing a largest cluster leaves at most this much. A line
+without leaves has mass at most two. Consequently
+\[
+ 2q\le N\le a+(q+1)\max\{1,2-a\}.
+\]
+If \(a>1\), then \(a\ge q-1>2\). On every line through this
+cluster there must be a leaf in the cluster and every other
+cluster on that line consists of centers. The total charge of
+the largest cluster is then at most
+\(2(q+1)-2(N-a)\le2a-2q+2\). Atoms of total charge one in it
+have a single \(Q\) and must all use the same \(Q\) label, so
+their mass is at most two. The charge is at least \(2a-2\),
+a contradiction. Hence \(a\le1\), which gives \(a\le2/q\).
+All \(q^2\) masses are \(2/q\). Since the other \(q-1\) clusters
+on a line already have mass greater than one, there are no
+leaves. Capacity now forces every role to be \(Q\).
+\end{proof}
+
+\subsection{Compression on the equality section}
+Fix a model of mass \(2q\). On a nonempty subset of its atoms we may
+change masses, blocks and roles, requiring total mass \(2q\) and
+retaining \emph{every} original contact color of each surviving
+distinct pair. We always require at least one self-contact. On
+occasion we also retain all original self-contacts, in which case
+we call the requirement strong. A core in a resulting model
+forces the original equality description by \textbf{Lemma~\ref{lem:extension}}.
+Indeed, taking subgraphs preserves star forests, and on an affine
+core a nonempty subset of the unique color must be the same color.
+
+First minimize support and then minimize center roles and leaves
+in centerless blocks. Take a vertex on the section of total
+mass \(2q\) in this template. The column arguments and the
+block replacements used in \sref{sec:identities} apply throughout
+this section. In particular all masses stay positive and all
+center blocks have mass strictly greater than two. Both observations
+also apply with strong retention. The matrix of tight rows augmented
+by the total-mass row has full column rank.
+
+A color is \emph{full} if it consists of \(q\) pure blocks of
+mass two. Each such color contributes at most \(q-1\) independent
+rows modulo the row of ones. A nonfull color has at most \(q-1\)
+tight rows. If \(t_i^*\) counts its tight rows, put
+\(c_B^*=\lceil h_B/2\rceil-1\) for each center block. Then
+\begin{equation}\label{eq:rankdrop}
+ q^2-p\ \ge\sum_{i\ {\rm nonfull}}(q-1-t_i^*)\
+       \ge\sum_{B\ {\rm center}}c_B^* .
+\end{equation}
+The first inequality counts ranks. In a color having a center
+block the inequality \(2q\ge2t_i^*+\sum h_B\), together with
+\(h_B>2c_B^*\), gives the second. In the other colors it is
+immediate.
+
+\begin{lemma}\label{lem:q2}
+If \(p=q^2\) at this vertex, the chosen atoms form an affine core.
+\end{lemma}
+\begin{proof}
+Every nonfull color then has \(q-1\) tight rows. Suppose a
+center block exists. In its color all center blocks must be
+tight, since a slack one has mass greater than two. Select a
+basis consisting of the total row, \(q-1\) rows from each full
+color and all tight rows from nonfull colors. Move so as to
+decrease the charge in one center block and fix all the other
+basis values. Omitted rows in full colors stay fixed as well.
+At the other end of the resulting feasible segment a new row
+must become tight, since no mass can vanish. It cannot arise
+in the chosen color, where it would coexist with \(q-2\)
+unchanged tight rows and the center block of mass greater than
+two. In another nonfull color the \(q\) tight rows would require
+exactly \(q\) pure blocks, in which case that color was full
+throughout the section. This is impossible.
+
+All roles are therefore \(Q\). By \eqref{eq:weakcap} every
+atom has mass at most \(2/q\), so all masses equal \(2/q\).
+Equality in the row bounds forces tight pure blocks and exactly
+one meeting between any two distinct atoms. Every line contains
+\(q\) points. Lines in different colors meet in at most one
+point and hence in exactly one, as each color partitions the
+points into \(q\) lines. This is the required affine plane.
+\end{proof}

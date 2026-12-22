@@ -1,0 +1,306 @@
+\section{Groups of single centers}\label{sec:groups}
+
+We give the structural estimates needed when \(r\ge2\).
+Fix a free color \(i\). Take any subset of the ordinary atoms
+centered in \(i\), and put two of these atoms in the same group
+if and only if they have the same center block.
+
+\begin{lemma}[Mass of a group]\label{lem:group}
+Let \(x_a\) be the mass of group \(a\) and \(v_a\) the number
+of anchors in its center block \(B_a\). Let \(w_a\) be the vector
+of masses in this group using each \(Q\) label. If this group
+uses labels in at most \(b_a\) other free colors, then
+\begin{equation}\label{eq:group}
+             n_{B_a}\ge q-b_a-v_a+\xi+\|w_a\|^2/x_a .
+\end{equation}
+If the members all use the same \(h\) specified labels, the
+last term is at least \(hx_a\). With \(g\) groups of total
+mass \(X_0\) we have
+\begin{equation}\label{eq:groupnumber}
+ (g-1)(r+\xi)<2q,\qquad
+ X_0>2\ \Longrightarrow\ X_0+(g-1)(r+\xi)\le2q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A group member using a label of an anchor color must meet the
+corresponding anchor in the center block. Hence \(j\le b_a+v_a\).
+Every pair in the group already meets in the center color.
+Consequently a label used by mass \(w\) contributes \(w^2\)
+to the weighted sum of repeated contacts within the group,
+including self-pairs. Averaging \eqref{eq:point} over the group
+with weights \(u_x/x_a\) gives \eqref{eq:group}. Each label
+shared by the entire group contributes \(x_a^2/x_a=x_a\). By \textbf{Lemma~\ref{lem:anchorproperties}},
+\(\langle w_a,w_b\rangle\ge x_ax_b\) for different groups.
+Thus \(z_a=\|w_a\|/x_a\) satisfy \(z_a z_b\ge1\).
+If all are at least one then \(\sum x_a z_a^2\ge X_0\).
+If \(z_1<1\) and \(X_0>2\), the same bound follows from
+\(x_1z_1^2+(X_0-x_1)/z_1^2\ge X_0\), since \(x_1\le1\).
+Summing over the groups with \(b_a=f-1\) and \(\sum v_a\le r\)
+gives \(2q+\xi\ge g(r+\xi)-r+\sum_a x_a z_a^2\).
+The last sum is positive since every ordinary atom uses at least
+one label. This gives both bounds in \eqref{eq:groupnumber}.
+\end{proof}
+
+\begin{lemma}[Two representatives]\label{lem:two}
+Suppose two representatives in a main block \(M\) and an
+ordinary atom with \(j=2\) in another group \(C\) have center
+color \(i\). Then \(n_M\ge q+2\xi\) and there is no third
+center block of color \(i\).
+\end{lemma}
+\begin{proof}
+Use \(x_1,x_2,y\) for the three atoms and also for their masses.
+Since \(y\) must share a label with each representative, its
+two labels are precisely the distinct labels of \(x_1,x_2\).
+Put \(p_M=q+\xi-n_M,\ p_C=q+\xi-n_C\). The mass outside
+\(M\cup C\) is \(O=p_M+p_C-\xi\). We claim that
+\[
+        4-x_1-x_2-2y\le e_{x_1}+e_{x_2}+e_y+O .
+\]
+At each of the two labels write \(2-x_a-y\) as \(2-t\)
+plus the mass of the remaining users. The two shortfalls at
+that label sum to \(2(2-s-t)\ge2-t\). Each remaining user
+in \(M\) gives a repetition with \(x_a\), and each in \(C\)
+gives a repetition with \(y\). A remaining user outside the two
+blocks counts against \(O\) once and gives a repetition with \(y\)
+if it uses both labels. This proves the claim. By \eqref{eq:point},
+\(e_{x_a}=1-x_a-p_M\) and \(e_y=2-2y-p_C\), so \(p_M\le-\xi\).
+Thus \(n_M\ge q+2\xi\). Since \(n_C>q-2+\xi\) by the point
+identity, less than two units of mass remain in this color.
+Every center block has mass greater than two, so there is no third
+one.
+\end{proof}
+
+\subsection{Two available colors}
+Suppose that every label shared by members of different groups
+has one of two specified colors. Retain just the labels in these
+two colors for each member. We claim that if three groups have
+total mass exceeding two, then two of them have a common pair
+of labels. We may apply the claim to any subset of the counted
+atoms.
+
+If all projected sets intersect pairwise, then they have a
+common label. This holds immediately if one of them is a singleton.
+Otherwise the projected sets are pairwise intersecting edges
+of a bipartite graph. Two distinct such edges have a common
+end, and an edge meeting both must contain that end, since a
+bipartite graph contains no triangle. A common label is
+impossible, as its capacity is two. Thus one
+group contains two disjoint sets. Every member of each of the other two groups must use one
+label from each of these disjoint sets. As a member can use
+only one label of each color, it has at most two choices,
+and the two choices, when both exist, are disjoint. Intersection between the other two groups forces
+them all to use a single pair of labels \(D,E\).
+
+Write \(a\) for the mass of the first group and \(b\) for that
+of the other two together. Then \(b>1\) and
+\begin{equation}\label{eq:bipair}
+                         a+2b\le4 ,
+\end{equation}
+since every member of the first group uses \(D\) or \(E\).
+In the other two groups together at most one atom has \(j=2\),
+by the distinctness of label sets in \sref{sec:identities}.
+If the mass with \(j\ge3\) and \(\psi_j>w\) is at most \(s\),
+the total cost is therefore at most
+\begin{equation}\label{eq:twoavailable}
+        va+v+w(b-1)+vs\le J+vs,\qquad J=2v+w/2 .
+\end{equation}
+Indeed \(b\le2-a/2\), so \(va+v+w(b-1)\le v+w+(v-w/2)a\),
+which is at most \(J\) since \(a\le1\) and \(w\le v\). With just one available
+color all members of two or more groups use the same label.
+
+\begin{lemma}[Three free colors]\label{lem:threefree}
+For \(q\ge6,\ f=3\), if each free color has an ordinary
+atom, then \(X+D_0\le17/2\).
+\end{lemma}
+\begin{proof}
+Use all ordinary atoms. By \eqref{eq:groupnumber} there are
+at most three groups in each free color. Choose a heaviest
+group of mass \(M_i\) in each such color \(i\) and let the
+other groups have total mass \(Y_i\). Double centers with no
+\(Q\) and with a center in at least one of the chosen blocks
+have total mass at most \(\sum_i(1-M_i)\).
+
+A double center with no \(Q\) and with center colors \(i\)
+free and \(\alpha\) anchored must share its center block in
+\(i\) with every ordinary atom centered in \(i\). Indeed,
+\(U_\alpha\) must lie in this block to meet the double center.
+An ordinary atom in another group would have to be in
+\(P_\alpha\) to meet \(U_\alpha\), and would miss the double
+center. This argument is valid for any \(f\).
+
+For the remaining double centers with no \(Q\) let \(z_{ij}\)
+be the mass with free center colors \(i,j\). All of these
+must meet a fixed member of the chosen \(i\)-group in color
+\(j\), in a single block even if the fixed member is a leaf.
+Thus \(l_{ij}=1-z_{ij}\ge0\). We show that
+\[
+                    Y_i-\frac12\sum_{j\ne i}l_{ij}\le5/6 .
+\]
+It is immediate for one group. With two groups let \(a_{ij}\)
+be the mass in the chosen group using a label in color \(j\).
+If \(z_{ij}>0\) all these uses occur in the single block
+just found, so \(l_{ij}\ge a_{ij}/2\), also true when \(z_{ij}=0\).
+Each member of the chosen group must share a free label with a
+member of the second group. Hence \(\sum a_{ij}\ge M_i\), and
+\(Y_i\le M_i\) by maximality. The left side is therefore at most
+\(Y_i-M_i/4\le3M_i/4\le3/4\).
+
+With three groups and a common label in color \(j\), put
+\(X_i=M_i+Y_i\le2\). We have \(l_{ij}\ge X_i/2\), giving
+\((2/3-1/4)X_i\le5/6\). If there is no common label, the
+disjoint-set argument above gives two groups using the same
+pair. This argument needs only the absence of a common label.
+Use \(a,b\) as in \eqref{eq:bipair}. A double center in the
+remaining \(ij\) class misses at least one of these two groups
+in color \(i\), so it must be a center at their common label
+in color \(j\). Both \(l_{ij}\) are therefore at least \(b/2\).
+As \(M_i\ge\max(a,b/2)\), the desired expression is at most
+\(a+b/2-M_i\le\min(a,b/2)\le4/5\), where the last inequality
+uses \(a+2b\le4\). Summing over \(i\) gives
+\(X+D_0\le6+\sum_iY_i-\sum_{i<j}l_{ij}\le17/2\).
+\end{proof}
+
+\subsection{Bounds for one color}
+For an active color let \(a_i\) be the total mass of its
+representatives, \(h_i\) their number and \(x_i\) their largest
+mass. From now on, let \(Y_i\) denote the mass of counted atoms centered
+in \(i\) outside its main group.
+Call an active color \emph{multiple} if \(Y_i>0\).
+We have
+\begin{equation}\label{eq:main}
+ B_i\le v+(p_1-v)a_i+vY_i\le p_1+vY_i .
+\end{equation}
+In a multiple color every counted atom outside the main group
+uses all \(h_i\) representative labels. Since this atom can use only one label of each color, these
+\(h_i\) labels have distinct free colors other than \(i\).
+None is a main label, by the definition of a counted atom. In particular
+\begin{equation}\label{eq:outside}
+             h_i\le f-1,\quad x_i\ge a_i/h_i,\quad Y_i\le2-x_i .
+\end{equation}
+
+\begin{lemma}\label{lem:onecolor}
+For the indicated ranges the costs of a multiple color and
+an inactive color are at most \(P+v\delta\) and \(U+v\delta\),
+respectively, with the following constants.
+\begin{center}
+\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+\(q\)&\(f\)&\(P\)&\(U\)\\
+\midrule
+\(5,6,7,8\)&2&\(3v\)&\(2v\)\\
+\(5,6,7,8\)&3&\(3v\)&\(J\)\\
+5&4&\(3v\)&\(3v\)\\
+\(6,7,8\)&4&\(3v\)&\(2v+w\)\\
+7&5&\(3v\)&\(3v\)\\
+8&5&1.01&.92\\
+8&6&1.1045&1.051\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all \(f\), a multiple color also has the simple bound
+\(p_1+2v\).
+\end{lemma}
+\begin{proof}
+The simple bound follows from \eqref{eq:main} and \eqref{eq:outside}.
+
+\pp{Multiple colors}
+When \(Y_i\le1\) we can use \(p_1+v<3v\). If \(h_i=1\),
+then \(B_i\le3v+(p_1-2v)a_i\le3v\). Otherwise suppose
+\(Y_i>1,\ h_i\ge2\). Each center block contains at most one unit of center mass.
+Hence \(Y_i>1\) requires at least two outside groups. Since
+\(h_i\ge2\), \textbf{Lemma~\ref{lem:two}} excludes \(j=2\) in all of them. If all outside
+atoms have \(j\le6\), the bound is
+\(p_1+w(2-1/h_i)\le3v\), using \(h_i\le4\) for \(q\le7\)
+and \(h_i\le5\) for \(q=8\). Here and in the next estimates
+the linear bound obtained from \eqref{eq:main} after replacing
+\(x_i\) by \(a_i/h_i\) is increasing in \(a_i\).
+
+Suppose an outside group contains an atom of index \(j\ge7\).
+For \(q=7\) all anchors are in its center block. For \(q=8\)
+at least \(r-1\) are in it. Since \(r\ge3\) in the rows
+under consideration, this group is unique. Write \(b_1\) for
+its mass and \(b_2>0\) for the remaining outside mass.
+For \(q=7\) the main block has mass at least \(q-1+\xi+x_i\),
+the exceptional block at least \(r-\delta+b_1\), and by
+\eqref{eq:group} the remaining blocks together at least
+\(r+\xi+h_i b_2\). Thus
+\[
+              b_1+h_i b_2\le q+1-2r-x_i+\delta .
+\]
+As \(r\ge3\), the total cost is at most
+\(p_1+.24985+w(1-1/h_i)/h_i+v\delta<3v+v\delta\).
+Indeed the coefficient of \(b_1\) in the cost after bounding
+\(b_2\) is positive and \(b_1\le1\).
+
+For \(q=8\) at least \(r-1\) anchors occur in the exceptional
+block and at most one occurs in the remaining blocks. Thus we
+may replace both occurrences of \(r\) by \(r-1\), giving
+\(b_1+h_i b_2\le11-2r-x_i+\delta\). If some outside atom has
+\(j=8\), use \(r\) in both places, replacing \(11\) by \(9\).
+This gives \(Y_i\le1+\delta\) for \(f\le4\) and also for \(f=5\)
+with \(j=8\) outside. For \(f=5\) without \(j=8\) outside,
+use \(b_1\le1\) and \eqref{eq:outside} to bound the cost by
+\(p_1+.23076+3w/4<1.01\). For \(f=6,\ h_i\le4\) the same
+argument gives \(p_1+v+3w/4<1.1045\). For \(h_i=5\) without
+\(j=8\) the bound is \(p_1+.23076+4w/5\). With \(j=8\)
+every other outside atom uses exactly the five representative
+labels, as no anchor is in its block. The bound is then
+\(p_1+v+4(.12255)/5\). Both are less than \(1.1045\).
+
+\pp{Inactive colors}
+When the total mass is at most two we may use \(2v\).
+This handles \(f=2\) by the one-color intersection observation.
+For \(f=3\), \eqref{eq:groupnumber} leaves at most three groups
+if their mass exceeds two. We use \eqref{eq:twoavailable}.
+For \(q\le6\) take \(s=0\). For \(q=7\) a group containing an
+atom with \(j=7\) has all five anchors in its block, leaving
+two other blocks each of mass greater than \(5+\xi\). The exceptional block has mass less than four, while the five
+anchors alone have mass at least \(5-\delta\). In particular the
+exceptional group has mass at most \(\delta\). For \(q=8\)
+a group with \(j\ge7\) has at least five of the six anchors.
+The two other blocks have total mass greater than
+\(12+2\xi-1\), so again take \(s\le\delta\).
+
+For \(f=4,\ q=5\), \eqref{eq:groupnumber} permits at most four
+groups when the mass exceeds two. With four groups at most one
+contains a \(j=2\) atom, since two such blocks have masses greater
+than \(3+\xi\) each and all center blocks have mass greater
+than two. Use \(v+3w<3v\). For \(f=4,\ q\ge6\), the total mass
+is at most three by \eqref{eq:groupnumber}. At most two groups
+contain an atom of index two since each of their blocks has
+mass greater than \(q-2+\xi\). Hence \(2v+w\) suffices unless
+a further group has an atom of index at least seven. That group
+then has at least four anchors in its block and the other two
+blocks have masses greater than \(q-2+\xi\), so its mass is
+less than \(\delta\). There is at most one such group.
+
+For \(q=7,\ f=5\), a total mass exceeding three is possible
+only with four groups. At most one of them can have an atom
+of index two, and at most one can have an atom of index seven.
+If these groups are distinct, the latter has mass \(b_1\)
+satisfying \(3-\delta+b_1+5+\xi+2(3+\xi)<14+\xi\), by
+\eqref{eq:group}. Thus \(v+3w+v\delta\) suffices in all
+four-group cases.
+
+For \(q=8,\ f=5\), there are at most four groups. With three
+groups use \(2v+.23076\), unless two groups contain atoms
+of index two and the third an atom of index eight. The four
+anchors in the third block then force that group's mass below
+\(\delta\). With four groups there is at most one group with
+index two and at most one with index at least seven. A group
+containing an atom of index eight has mass at most \(\delta\),
+since each other block has mass greater than \(4+\xi\).
+Thus \(v+.23076+2w+v\delta<.92+v\delta\) suffices.
+
+Finally, for \(q=8,\ f=6\), when the mass exceeds two there
+are at most five groups. Use \(3v\) for three groups,
+\(2v+2w\) for four and \(v+4w\) for five without index two,
+by the same bounds on the numbers of groups with index two
+or at least seven. With five groups and an atom of index two,
+its block has mass greater than \(6+\xi\). If the other four
+groups had mass greater than two, \eqref{eq:group} and its
+square-sum argument would give their blocks mass greater than
+\(4\cdot3-3+2=11\). Thus \(3v\) suffices. All these bounds are
+below \(1.051\).
+\end{proof}

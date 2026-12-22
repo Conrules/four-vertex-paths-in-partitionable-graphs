@@ -1,0 +1,269 @@
+\section{A necessary condition in the remaining colors}\label{sec:nine}
+
+We apply \textbf{Lemma~\ref{lem:rounded}} to groups of double centers with no
+\(Q\) positions. This gives a restriction on the number of \(Q\)
+positions at other atoms in any strict model. Throughout this
+section we use the support-first order and the original charge
+bound two.
+
+\begin{theorem}\label{thm:nine}
+Let \(q\ge19\). In a strict model chosen as above merge pure
+blocks of mass below \(.430592\) in pairs in each color until
+at most one remains. Some nonanchor atom must have at least
+nine \(Q\) roles in nonanchor center blocks or pure blocks of
+mass at least \(.430592\), counted together.
+\end{theorem}
+\begin{proof}
+Take the notation of \sref{sec:pooled} with \(t_*=z/2\) and
+\[
+ \tau=.928,\quad z=.861184,\quad
+ b=(1-\tau)^2=.005184,\quad L=1+2\tau-2z=1.133632,\quad\sigma=.33 .
+\]
+Thus \(B(q,f)=L(f-1)-qb\). Suppose every nonanchor has
+\(k'\le8\). Write \(f_1\) for the number of free colors with
+at least one ordinary atom. We keep the mass notation \(X,D_0\)
+of \sref{sec:prices}.
+
+\pp{Two sets of scalar bounds}
+The following table gives lower bounds on the contribution
+\(G_x\). Column I uses \textbf{Proposition~\ref{prop:pooled}} with \(h_*=2\).
+Column II is used after a further reduction in the proof, when
+all atoms have centers. It includes the cost of the perturbation
+in \textbf{Lemma~\ref{lem:rounded}}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Conditions & I & II\\
+\midrule
+\(m=1,\ k'+l=0\)&\(-2\)&\(-2\)\\
+\(m=1,\ k'+l=1\)&\(-.599\)&\(-.700\)\\
+\(m=1,\ k'=l=1\)&\(-.273\)&\(-.358\)\\
+\(m=1,\ k'+l\ge2\), all other cases&\(-.273\)&\(-.273\)\\
+\(m=2,\ k'+l=0\)&\(0\)&separate estimate\\
+\(m=2,\ k'+l\ge1\)&\(.18\)&\(.0055\)\\
+\(m\ge3\)&\(.18\)&\(.049\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same calculation verifies both columns. In I let \(e\) count high
+\(Q\) positions. Set \(i=h=0,\ P=e,\ E=(k'-e)/32\).
+In II let \(e\) count special \(Q\) positions, of which \(i\)
+are marked, as specified below. Take
+\[
+ h=\begin{cases}0&m=1,\\1&m=2,\\m&m\ge3,\end{cases}\qquad
+ P=.8i+.498(e-i),\quad
+ E=\min(2,k'-e)/32+(k'-e-2)_+/48 .
+\]
+For both columns use \(\omega\) of \textbf{Lemma~\ref{lem:rounded}},
+with \(\omega<.205557\), and compute
+\begin{align}
+ A&=m-1+k'-9e/16-E-.67^2 l-\omega(h+i/16),\notag\\
+ C&=(1-z)(m-h)-2-2l_0-zk'/2+P,\notag\\
+ G&=C+\max\{(2-z/2)l,\ (1.34-z/2)l+2\tau\sqrt{A_+}\}.
+ \label{eq:nineprice}
+\end{align}
+The first option suffices when \(A\le0\), since the second
+then has the smaller coefficient of \(l\). It also gives the
+claimed bounds directly for \(l\ge4\). For \(m\ge3\), both
+\(A\) and \(C\) are nondecreasing in \(m\) in each column,
+so it suffices to take \(m=3\). For \(1\le m\le3\),
+\(0\le k'\le8,\ 0\le l\le3,\ 0\le e\le k'\), and
+\(0\le i\le e\) in II, moving the radical to one side and
+squaring verifies the indicated bounds. There are \(540\)
+and \(1979\) choices respectively, checked in
+\texttt{verify/rounding.py}. For column I the variance estimate
+uses shift zero. A centerless atom in I has \(l\ge q-1-8\ge10\),
+so also contributes at least \(.18\).
+
+\pp{First reduction}
+By \eqref{eq:point}, an ordinary atom lies in a center block
+of mass at least
+\begin{equation}\label{eq:nineblock}
+                q+\xi-k'+(1-z/2)l\ge q+\xi-8 ,
+\end{equation}
+since each residual role has shortfall at least \(2-z/2\).
+Each free color therefore has at most three ordinary groups.
+If a representative is present, its own block has mass at least
+\(q-1+\xi\). The color then has at most two groups, since
+\(q-1+2(q-8)>2q\). Its total cost in I is at most
+\(.599+.273=.872\), and the inactive bound \(3\cdot.273\)
+is smaller. As before \(\delta<2\) and
+\(\Delta+E_0\ge(2q-4)\delta\). Users of anchor labels have
+mass at most \(2\delta\). Paying two per unit and losing a
+possible \(.18\) on them costs less than \(5\delta\) when
+\(\delta>0\). Thus
+\begin{equation}\label{eq:ninefirst}
+ 0>L(f-1)-qb+(2q-9)\delta+2q\xi-.872 f_1+
+                      .18(q+f-1-X-D_0)_+ .
+\end{equation}
+This rules out \(f=0\), since then \(X=D_0=0\).
+
+Suppose \(f_1=f\ge1\). The argument for external double
+centers in \sref{sec:lists} applies to all anchor counts.
+Each external pair has mass at most one. The two center blocks
+of such an atom have combined mass at least \(q+1+\xi\) by
+\eqref{eq:point}, so one has mass at least \((q+1+\xi)/2\).
+Each free color has at most three such blocks. Hence
+\[
+                   X+D_0\le3f+\min\{\tbinom f2,3f\}.
+\]
+For \(1\le f\le4\) substitution into \eqref{eq:ninefirst}
+already gives a positive lower bound at \(q=19\), increasing
+thereafter. For \(f\ge5\), use \(X+D_0\le6f\). The terms depending on \(q\)
+in the resulting lower bound are \(-qb+.18(q-5f-1)_+\).
+Their sum decreases up to \(5f+1\) and increases thereafter since
+\(.18>b\). Substituting \(q=5f+1\) gives
+\(f(L-.872-5b)-L-b\ge621/15625>0\). Thus
+\[
+ f_1\le f-1,\qquad (L-.872)(f-1)+(2q-9)\delta<qb .
+\]
+It follows that \(r\ge3,\ \delta<.004\), since \(r\le2\)
+would imply \(f-1\ge q-2\). All atoms now have centers.
+
+\pp{The number of ordinary positions with only two squares}
+Suppose a color \(i\) with \(K_i=2\) contains an ordinary center
+block as in I. Since a center block is available as a reference,
+there are exactly two selected blocks. The ordinary block has mass
+less than four, and the residual mass is less than \(z/2\). Thus
+the other selected block has mass greater than \(N-4-z/2\).
+It must be a center block, possibly an anchor block. There are
+at most two blocks this large in all colors together. To see
+this, \eqref{eq:budget} and \eqref{eq:blockloss} give
+\[
+ 2q\ge N(1-\xi)\ge
+    \sum_x u_x(j_xu_x+e_x)+\sum_{B\ {\rm center}}d_B h_B .
+\]
+For each such large block \(B\) one can count
+\(s_B(h_B-q+2-\xi)\) in the first term by \eqref{eq:point}.
+Indeed, for an atom \(x\) centered in one or more such blocks,
+\eqref{eq:point} gives
+\(\sum_{B:\,x\in S_B}h_B-(q-2+\xi)=j_xu_x+e_x-j_x\).
+Omitting the other blocks and subtracting \(q-2+\xi\) once
+for each large block can only decrease this expression. The
+second term supplies \(d_B h_B\). Thus each large block contributes
+at least \(h_B-s_B(q-2+\xi)>q-4-z/2>q-4.5\).
+Since \(3(q-4.5)>2q\), there are at most two such blocks.
+Thus at most two ordinary positions need the variance bound
+\(1/32\). Every other ordinary position admits \(1/48\).
+
+\pp{Small center blocks}
+Call a center block of a free color small here if its mass
+is less than \((q-8+\xi)/2\). There are at most six other
+center blocks per free color by \(4q/(q-8)<7\).
+No ordinary atom is centered in a small block by
+\eqref{eq:nineblock}. A double center is centered in at most
+one small block, since by \eqref{eq:point} its two center
+blocks have combined mass at least
+\(q+1+\xi-k'-1+(1-z/2)l\ge q-8+\xi\), allowing one anchor label.
+
+Call a double center with no \(Q\) paired if it has an anchored
+center color \(\alpha\) and a free center color. Its free
+center block contains \(U_\alpha\) and every ordinary atom of
+that free center color as in \textbf{Lemma~\ref{lem:threefree}}. Thus small
+blocks with paired centers occur in at most \(f-f_1\) colors.
+We use the high-block matrix with \(\alpha=\beta=1/4\) of
+\sref{sec:color} on all these small blocks. We refer to them
+and all other high blocks of column I as special.
+\begin{enumerate}
+\item Mark the small blocks with paired centers and \(s\ge.9\).
+We may use \(h_*=1.6\), retaining at least \(.2d_B\) in
+\eqref{eq:blockpayment}, enough to cover \((1-z)d_B\).
+\item On a small block with paired centers and \(s<.9\), use
+\(h_*=.996\), retaining \(b\) times the center mass of double
+centers without \(Q\). Indeed if \(I\) is its leaf mass then
+\(I\ge1-\delta>.996\). With \(d=1-s,\ \zeta=2d-t\),
+\begin{align*}
+ J_B-dI-zd&=d(h_B+2s-z)+\zeta(d+t)\\
+          &\ge d(I+s-z)\ge (.996-z)t/2+sd .
+\end{align*}
+Here \(h_B=I-s-\zeta\), \(d>.1>b\), and \(dI\) covers both
+the increment and the reserve for omitted anchor leaves.
+\end{enumerate}
+Other high blocks retain \(h_*=2\), so using the smaller
+coefficient \(.498\) in \(P\) is allowed. Ordinary blocks
+still satisfy the variance estimate just proved, using shift
+zero. Thus \(E+.67^2 l\) suffices for the variance in II.
+
+\pp{Application of the integer estimate}
+In each marked block \(F\) group all its centers that are double
+centers without \(Q\). These groups are disjoint since each double center is centered in
+at most one small block. Include all
+double centers without \(Q\) in the trace set \(Y\), and omit
+all users of anchor labels. For the other atoms use the better
+option in \eqref{eq:nineprice}, entering \(Y\) only for the
+second option with \(A>0\).
+Use \textbf{Lemma~\ref{lem:rounded}} for the matrices \(A_0,U\) of
+\textbf{Proposition~\ref{prop:pooled}}, with \(h=U(u|_Y)\). The columns for its
+groups are \(c_S=(R_F+Q_F/4)|_Y\). Their differences in one
+color are in the span of the equations defining the subspace
+in the proof of \textbf{Proposition~\ref{prop:pooled}}. On the union of the groups
+they are the required indicator columns, since a double center
+has at most one small center block. On those coordinates the
+anchor extensions have entries zero or one, and all increments
+and subtractions involving \(Q\) positions vanish on the
+principal submatrix. Thus \(A_0,U\) agree there with integer
+entries and diagonal at least one. We use \(b_x=1\) there.
+
+For a group \(S\) in a marked block \(F\), the additional term in
+\eqref{eq:rounded} is at least \(b s_S-(1-z)(1-s_S)\), with a
+further loss of at most \(2b\) per color containing a marked block.
+Write \(1-s_S=d_F+(s_F-s_S)\). The term \((1-z)d_F\) was covered
+in (i). The other term is exactly \(1-z\) per unit of mass of
+centers in \(F\) outside \(S\).
+
+At an atom outside the groups with \(h'\) marked center positions
+and \(i\) marked \(Q\) positions, \(c_S(x)\) equals \(1\) at each
+of the former and \(1/4\) at each of the latter. Thus the diagonal
+correction in \eqref{eq:rounded} is \(\omega(h'+i/16)\).
+For atoms using column II, \(h'\le h\) in \eqref{eq:nineprice},
+since no ordinary atom is centered in a small block and a double
+center is centered in at most one. Double centers without \(Q\)
+outside all groups have no marked positions and receive the base
+value zero.
+The usual arithmetic--geometric mean bound
+in \eqref{eq:rounded} now gives exactly the second option in
+\eqref{eq:nineprice}, or a stronger one. Users of anchor
+labels omitted from \(Y\) can pay for all their marked centers
+from \((1-z)m\) and retain at least \(-2-2l_0-4z>-6\).
+
+\pp{Summation}
+The cost of ordinary atoms per color in II is at most
+\(R_1=.700+.358=1.058\). If there is a representative
+or an atom with \(k'=l=1\), its block has mass at least
+\(q-1+\xi\) by \eqref{eq:nineblock}, so there are at most two
+groups. Otherwise use \(3\cdot.273\).
+A double center without \(Q\) centered in a small block with
+paired centers has received \(b\) per unit. Every other double center without \(Q\) has a free center block
+that is not small. Indeed, a paired center has this property by
+the exclusion just made, and a double center with two free center
+colors is centered in at most one small block. Ordinary atoms are
+also centered in free blocks that are not small. Since each of the
+at most \(6f\) such blocks has center mass at most one, these
+exceptions to the gain \(b\) have total mass at most \(6f\).
+Let \(Z'\) be the mass with at least three centers using no
+anchor label. These atoms receive a further \(.049-b\).
+Adding \(b u(R)\) cancels \(qb\) in \eqref{eq:ninefirst}.
+Using column II in the partition estimate gives
+\begin{equation}\label{eq:nineend}
+ \begin{aligned}
+ 0>{}&(L+b)(f-1)-R_1 f_1-6bf-2b(f-f_1)+(.049-b)Z'\\
+      &+(2q-4-2(6+b))\delta+2q\xi .
+ \end{aligned}
+\end{equation}
+If \(f\ge2\), the coefficient of \(f_1\) is \(2b-R_1<0\), so the
+first four terms are smallest at \(f_1=f-1\). Their sum is then
+\((L+b-R_1)(f-1)-(6f+2)b>0\), since \(L+b-R_1>14b\) and
+\(6f+2\le14(f-1)\). This contradicts \eqref{eq:nineend}.
+For \(f=1\) we have \(f_1=0\). All double centers have a center
+in the unique free color with at most \(q-1\) center blocks.
+Thus \(Z'\ge q+\delta+\xi-2\delta-(q-1)\ge1-\delta\).
+Now \(.049-b>8b\), with the remaining deficit covered by the
+coefficient of \(\delta\). This contradicts \eqref{eq:nineend}
+and proves the theorem.
+\end{proof}
+
+The bound on \(k'\) was used both in the local estimates and
+in controlling the number and sizes of the center blocks. The
+argument leaves open the case of arbitrarily many selected
+nonanchor \(Q\) roles.

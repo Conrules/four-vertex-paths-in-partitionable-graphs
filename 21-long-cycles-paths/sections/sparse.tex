@@ -1,0 +1,258 @@
+\section{At most one anchor}\label{sec:sparse}
+
+Suppose that \(5\le q\le8\) and \(r\le1\). We use the notation of
+\sref{sec:prices}. To show that \(T>3\), we count the contacts
+between centerless atoms and representatives in two ways.
+This lower bound on \(T\) will allow us to apply
+\eqref{eq:secondrank} when \(r=1\) and \eqref{eq:coupled}
+when \(r=0\).
+
+\subsection{Centerless mass}
+Let \(\mathcal T\) be the set of centerless atoms using no anchor
+label. For each \(Q\) label \(B\), let \(x_B\) and \(y_B\) be the
+masses of the members of \(\mathcal T\) and of the representatives
+using \(B\), respectively.
+Let \(E\) be the sum, over one-leaf members of \(\mathcal T\),
+of their mass times the mass of representatives centered in their
+leaf block. We have \(E\le T-F\). For \(r=1\), every member
+of \(\mathcal T\) is a leaf in the anchor block, so \(E=F=0\).
+
+\begin{lemma}\label{lem:label}
+For \(0\le t\le2\), put \(c=6-4\sqrt2+2(\sqrt2-1)t\). Then
+\begin{equation}\label{eq:labelsquare}
+ (T-c)A\le T^2+(1-\xi)T+F+E-2t(qT+F)
+                              +f(q+\xi/2)t^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Members of \(\mathcal T\) meet each representative through
+the latter's center block or by sharing its label. The former
+contacts use either the leaf term \(E\) or the shortfall
+\(2-s_B-t_B\ge s_B\) of a \(Q\) position. The total repetition
+within \(\mathcal T\), including self-pairs, is
+\(\sum_B x_B^2-T^2\). A pure label's shortfall cannot be
+used to meet a center. Hence \eqref{eq:weakcap} gives
+\[
+ TA\le T^2+(1-\xi)T+F+E+
+ \sum_B\big(x_By_B-x_B^2-\one_{\{B\ {\rm pure}\}}(2-t_B)x_B\big).
+\]
+For \(x,y\ge0,\ x+y\le2\) we have
+\(xy-(x-t)^2\le cy\). Indeed, both sides are affine in \(y\), and the inequality holds
+at \(y=0\). At \(y=2-x=v>0\), we have
+\[
+ \frac{xy-(x-t)^2}{y}
+   =6-2t-2v-\frac{(2-t)^2}{v}
+   \le 6-2t-2\sqrt2(2-t)=c .
+\]
+Thus adding \(2tx_B\) to a summand
+for a center block gives at most \(cy_B+t^2 n_B/2\).
+For a pure block of mass \(a\), we need
+\[
+       xy-(x-t)^2-(2-a)(x-t^2/2)\le cy,\qquad x+y\le a\le2 .
+\]
+At \(a=2\) this was just proved. At \(a=x+y\) it becomes
+\(2xy-(2-t)^2x/2-(c+t^2/2)y\le0\), which holds at \(y=0\) and reduces to the case \(a=2\)
+at \(y=2-x\). Linearity in \(y\) and then in \(a\) gives the
+desired bound. Each one-leaf member of \(\mathcal T\) uses
+\(q\) labels and each all-\(Q\) member uses \(q+1\). All these
+labels are in free colors. Hence \(\sum x_B=qT+F\), whereas
+\(\sum y_B\le A\) since each representative uses only one label.
+Summing over the \(f\) free colors, each of total mass
+\(2q+\xi\), proves the lemma.
+\end{proof}
+
+By \eqref{eq:ordinarybudget} we have \(A>a_r-b_0T-b_1F\)
+with the following rational constants.
+\[
+\begin{array}{c|rrrr}
+ q&a_0&a_1&b_0&b_1\\ \hline
+ 5&7.950&5.334&1.301&.006\\
+ 6&9.540&6.924&1.306&.138\\
+ 7&11.131&8.514&1.444&.237\\
+ 8&12.671&10.029&1.621&.289
+\end{array}
+\]
+Using \(A\le f\) and \(F\le T\) gives \(T>1.42\) when
+\(r=0\) and \(T>.55\) for \(r=1,\ q\ge6\).
+
+\pp{One anchor, \(q=5,\ T\le.55\)}
+The bound on \(A\) gives \(A>4.61\), so all five free colors
+are active. For a multiple color \(B_i\le3v\). Indeed,
+the proof of \textbf{Lemma~\ref{lem:onecolor}} for \(j\le6\) applies with
+\(h_i\le4\) and only one anchor. With at most three multiple
+colors the total bound
+\(5p_1+3(3v-p_1)+.55\alpha_0<B(5,5)\) contradicts
+\eqref{eq:ordinarybudget}. Hence \(m\ge4\).
+
+Write \(\sigma\) as in \textbf{Lemma~\ref{lem:allactive}}.
+If \(\sigma\ge2\), then \eqref{eq:twousers} gives
+\(\sum_i Y_i\le3\). But \(5p_1+3v+.55\alpha_0<B(5,5)\).
+Thus \(\sigma\le1\), so \(E=\sigma\) in \eqref{eq:paircharge},
+where \(E\) refers to the count of equal-label pairs.
+We refine that estimate by counting the mass of \(\mathcal T\)
+using the distinct labels \(D_i\). For a fixed representative the
+members of \(\mathcal T\) cannot meet it by a leaf in \(M_i\).
+The \(Q\) mass there is at most \(2-2a_i\). Hence their use
+of \(D_i\) is at least \(T-2+2a_i\). Summing this last bound
+and removing multiple counts of the same label costs at most
+\(\sigma T\). Since \(T\le.55\), this loss is at most \(\sigma\) and is
+covered by the term \(E-2\sigma=-\sigma\) in \eqref{eq:paircharge}. Thus
+\[
+       \sum_i Y_i\le6-4T+\delta+Z+2(5-A)-\sum_i x_i .
+\]
+Since \(\sum_{i\ {\rm multiple}}h_i\le m(5-m)+\binom m2\),
+Cauchy's inequality gives
+\(\sum_i x_i\ge\sum_{i\ {\rm multiple}}1/h_i-(5-A)
+                    \ge1.6-(5-A)\).
+Combining with \eqref{eq:ordinarybudget} and \eqref{eq:main} gives
+\[
+ B(5,5)<5p_1+v(4.4-4T)+(4v-p_1)(5-A)+\alpha_0T .
+\]
+On replacing \(A\) by \(5.334-1.301T\), the right side is
+increasing and at \(T=.55\) it is below \(B(5,5)\).
+
+\pp{All remaining intervals}
+Use the following rational choices in \eqref{eq:labelsquare}.
+The last column is an upper bound for \(c\).
+\[
+\begin{array}{c|c|cc}
+ r&T&t&c^*\\ \hline
+ 0&[1.42,3]&.3&.592\\
+ 1&[.55,1.5]&0&.344\\
+ 1&[1.5,2.5]&.3&.592\\
+ 1&[2.5,3]&.575&.820
+\end{array}
+\]
+In each interval \(T\ge ft^2/2\) and \(T>c^*\).
+Hence with \(E+F\le(1-r)T\) it is necessary that
+\[
+ (T-c^*)(a_r-b_0T-b_1F)
+               \le T^2+(2-r)T-2t(qT+F)+fqt^2 .
+\]
+The difference of the left and right sides is linear in \(F\).
+At \(F=0\) and, when \(r=0\), \(F=T\), it is concave in \(T\).
+For each applicable choice of \(F\), its value at each endpoint
+of the corresponding interval is greater than \(.09\). By concavity
+in \(T\) and then linearity in \(F\), the difference is positive
+throughout, a contradiction. Hence \(T>3\).
+
+\subsection{One anchor}
+In \eqref{eq:secondrank} take \(\lambda=0\), and take
+\(b=.45,.40,.40,.36\) for \(q=5,6,7,8\) respectively.
+Call \(L_{mj}u-ju^2-2b\) the score. We may discard the
+nonpositive terms \(-ue\). In the centerless cases the
+score per unit mass is at most
+\[
+         b\quad\text{for all \(Q\)},\qquad
+           1-(q-2)b\quad\text{for one leaf}.
+\]
+Indeed, \(-ju-2b/u\) is increasing up to the upper bounds in
+\eqref{eq:weakcap}, since \(b\ge2/q\). Multi-center scores
+are nonpositive because \(L_{2j}^2\le8bj\) for \(1\le j\le q\).
+Single-center scores are nonpositive for \(3\le j\le q\) by
+the same test with \(L_{1j}\). Only the endpoints of each
+range need checking by convexity.
+
+For a representative of mass \(x\), its main block and label
+can receive at most \(2-2x\) and \(2-x\), respectively, of
+the \(Q\) mass of \(\mathcal T\). This gives \(T\le4-3x\).
+Thus \(x<1/3\), giving nonpositive score. For an ordinary atom with \(j=2\), the score is
+\(2(u-1/2)(2b-u)\). Since \(2b>1/2\), a positive score
+requires \(u>1/2\). Thus each center block contains at most
+one such atom of positive score. The two labels
+can receive at most \(4-2u\) of \(\mathcal T\), so the center
+block \(B\) has \(2d_B\ge t_B\ge T-4+2u>2u-1\).
+As \(h_B\ge q-4+2u>2\), its term \(d_B h_B\) exceeds this
+positive score.
+
+The anchor contributes at most one. The remaining users of
+the anchor label have mass at most \(2\delta\) and score per
+unit mass at most one, covered by \(d_{P_i}h_{P_i}\ge(q-2)\delta\).
+All of \(\mathcal T\) has one leaf. We obtain
+\(0<1+(1-(q-2)b)T\le1-.35T<0\), a contradiction.
+
+\subsection{No anchor}
+We now use \textbf{Proposition~\ref{prop:couple}}, with the same values of \(b\).
+Since \(C\ge p\), the following are upper bounds on the right
+of \eqref{eq:coupled} per unit mass. Use \(P_0\) for representatives,
+\(V_0\) for all other atoms with centers, and \(W_0,F_0\) for
+one-leaf and all-\(Q\) atoms, respectively.
+\[
+\begin{array}{c|r|rrrr|r}
+ q& b&P_0&V_0&W_0&F_0&B(q,q+1)\\ \hline
+ 5&.45&.799&.293&.403&.794&5.665625\\
+ 6&.40&.778&.269&.269&.802&6.798750\\
+ 7&.40&.778&.269&.102&.867&7.931875\\
+ 8&.36&.776&.265&.082&.925&9.222144
+\end{array}
+\]
+For centerless atoms add half the preceding per-unit score to
+\(\Psi_0\). For atoms with a center use
+\(\Psi_m(\ell)+L_{mj}/2-\sqrt{2bj}\) for \(1\le m\le j+1\),
+\(1\le j\le q\). Thus, suppressing the indices in \(B(q,q+1)\),
+\begin{equation}\label{eq:zeroanchors}
+ B+2q\xi<
+ V_0(2q+\xi-T)+(P_0-V_0)d+W_0(T-F)+F_0F-H/2 .
+\end{equation}
+
+\pp{Some color active}
+A representative's label receives mass at most two, so at
+least \(T-2\) of \(\mathcal T\) must be in its main block.
+The leaves of \(\mathcal T\) in these blocks have total mass
+at most \(T-F\), as the blocks have distinct colors. Therefore
+\[
+ H\ge\frac{q-3}{2}\big(d(T-2)-(T-F)\big)_+ .
+\]
+Use \(c'=\min(F_0-W_0,(q-3)/4)\). Since every atom has mass
+at least \(\xi\) by minimality, \(T\le2q\). By \eqref{eq:zeroanchors}
+we need
+\[
+ B<V_0(2q-T)+(P_0-V_0)d+F_0T-c'd(T-2).
+\]
+The right side is affine in each of \(T,d\) separately, so its
+maximum over \(3\le T\le2q,\ 1\le d\le q+1\) is attained at a
+corner. At all four corners it is less than \(B\), a contradiction.
+
+\pp{No color active}
+Take the atom of \textbf{Lemma~\ref{lem:few}}, of mass \(x\), with \(m\ge1\)
+and \(j\le2\). An all-\(Q\) member of \(\mathcal T\) must share
+one of its positive positions. The available mass per center
+position is at most \(2-2x\), and per \(Q\) position at most
+\(2-x\). There are at most three positive positions, of which at least
+one is a center. Hence \(F\le (2-2x)+2(2-x)=6-4x\).
+For each center block the other positions account for at most
+\(4-2x\), so this block receives \(Q\) mass at least
+\((F-4+2x)_+\). By
+\eqref{eq:point},
+\[
+                  H\ge(q-4+2x)(F-4+2x)_+/2 .
+\]
+For \(6\le q\le8\), put \(V'=\max\{V_0,W_0\}\) and use
+\[
+             2q V'+(F_0-V')F-(q-4)(F-4)_+/4<B
+\]
+at \(F=0,4,6\). The left side is affine on each of
+\([0,4]\) and \([4,6]\), contradicting \eqref{eq:zeroanchors}.
+
+For \(q=5\), if \(j=1\) then \(F\le4\) and
+\(10W_0+4(F_0-W_0)<B\). If \(j=2\), instead of the bound
+\(V_0x\) for the chosen atom, we can use
+\(1.634x-x^2-.45\). Indeed \(m=1\) maximizes the contribution
+at fixed \(j\), with \(\Psi_1(2)<.234,\ L_{12}=2.8\).
+The saving \(D(x)=.45-1.341x+x^2\) is positive since
+\(1.341^2<4(.45)\).
+Since \(T\le N-x\), the right side after absorbing \(\xi\)
+is at most
+\[
+ 4.03-.11x-D(x)+.391F-\frac14(1+2x)(F-4+2x)_+ .
+\]
+Up to \(F=4-2x\) this is at most \(4.03+4(.391)<B\).
+On the remaining interval check the other endpoint \(F=6-4x\),
+where the expression is \(5.426-.833x<B\).
+This gives the last contradiction.
+
+The file \texttt{verify/sparse.py} verifies the scalar tests
+in this section. Together with \sref{sec:anchored} we have
+excluded all strict models for \(5\le q\le8\). By
+\textbf{Theorem~\ref{thm:coefficient}} and \textbf{Example~\ref{ex:stars}} this proves
+\textbf{Theorem~\ref{thm:fixed}} for six to nine colors.

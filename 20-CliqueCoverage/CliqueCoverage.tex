@@ -1,0 +1,334 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\one}[1]{\mathbf{1}_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\begin{document}
+
+\paperheading{Su's Clique Conjecture for Eight and Nine Colors}{Su's Clique Conjecture for Eight and Nine Colors}
+
+\paperabstract{Su conjectured that every noncomplete $k$-critical graph has an edge contained in at most one $(k-1)$-clique. We prove this conjecture for $k=8$ and $k=9$. More generally, we show that some edge belongs to at most $\max\{1,\lfloor\frac{k-3}{3}\rfloor\}$ such cliques. In a hypothetical counterexample for $k=9$, we determine a cyclic order of the seven cliques through a vertex attaining a local lower bound. This order allows us to extend the linearly independent family of clique incidence vectors.}{critical graph, clique, incidence vector, graph coloring}
+
+\section{Introduction}
+All graphs considered in this paper are finite and simple. A graph $G$ is \emph{$k$-critical} if $\chi(G)=k$ and every proper subgraph is $(k-1)$-colorable. Let $G$ be a noncomplete $k$-critical graph of order $n$ and put $q=k-1$. Then $n>k$ and $G$ contains no $K_k$, since such a clique would be a proper subgraph. Let $\QQ$ be the family of $q$-cliques in $G$. For each $v\in V(G)$ and $e\in E(G)$, let $h(v)$ and $m(e)$ denote the numbers of members of $\QQ$ containing $v$ and $e$, respectively.
+
+Su~\cite{Su} proposed the following conjecture and proved it for $4\leq k\leq7$. See also Jensen and Toft~\cite[Section~5.9]{JT} and Gao and Ma~\cite[p.~6]{GM}.
+
+\begin{conjecture}[Su~\cite{Su}]
+Every noncomplete $k$-critical graph with $k\geq4$ has an edge contained in at most one $(k-1)$-clique.
+\end{conjecture}
+
+Gao and Ma~\cite{GM} proved that $|\QQ|\leq n-k+3$. To use a bound on $|\QQ|$ to prove Su's conjecture, we ask how many members of $\QQ$ must contain a given vertex if every incident edge lies in at least two of them. We prove the following more general result.
+
+\begin{theorem}\label{quant}
+Let $G$ be a noncomplete $k$-critical graph with $k\geq4$. If $v$ is a nonuniversal vertex and $m(vu)\geq d\geq2$ for every $u\in N(v)$, where $d$ is an integer, then $h(v)\geq3d+1$. Consequently,
+\[
+ \min_{e\in E(G)}m(e)\leq\max\left\{1,\left\lfloor\frac{k-3}{3}\right\rfloor\right\}.
+\]
+\end{theorem}
+
+For $4\leq k\leq8$, \textbf{Theorem~\ref{quant}} implies Su's conjecture. For $k=9$, we obtain the same conclusion by considering the vertices with $h(v)=7$.
+
+\begin{theorem}\label{main}
+Every noncomplete $k$-critical graph with $4\leq k\leq9$ has an edge contained in at most one $(k-1)$-clique.
+\end{theorem}
+
+Suppose that $k=9$ and every edge lies in at least two $8$-cliques. Put $t=|\QQ|$ and $L=\{v:h(v)=7\}$. We shall show that at each $v\in L$ the graph on the seven cliques through $v$, with two cliques adjacent when they share five vertices, is a $7$-cycle. This gives an independent set $I$ in $G[L]$ of size greater than $\frac{|L|}{8}$. We then extend the family of $t$ clique incidence vectors to a linearly independent family in $\mathbb Q^{V(G)}$ by adding one vector for each $v\in I$. As $8t=\sum_v h(v)\geq8n-|L|$, this gives $n\geq t+|I|>t+\frac{|L|}{8}\geq n$, a contradiction.
+
+\section{The Incidence Vectors of Cliques}
+We recall the edge-deletion identity of Gao and Ma~\cite{GM} and the rational version of the incidence argument in Wang~\cite[Lemma~2.2]{W}. Write $t=|\QQ|$ and let $\one S$ denote the incidence vector of $S\subseteq V(G)$.
+
+For $xy\in E(G)$, fix a $q$-coloring of $G-xy$. Since $G$ is not $q$-colorable, $x$ and $y$ belong to the same color class $C_{xy}$. A $q$-clique containing both ends meets $C_{xy}$ in exactly these two vertices. Every other $q$-clique uses all $q$ colors. Hence
+\begin{equation}\label{inc}
+ |Q\cap C_{xy}|=1+\mathbf 1_{\{x,y\in Q\}}\qquad(Q\in\QQ).
+\end{equation}
+\begin{lemma}\label{ind}
+The vectors $\one Q$, $Q\in\QQ$, are linearly independent over $\mathbb Q$. If $m(e)\geq2$ for every edge $e$, then $t<n$.
+\end{lemma}
+
+\begin{proof}
+Write $z=\sum_{Q\in\QQ}a_Q\one Q$. Since each clique has size $q$, if the entries of $z$ sum to zero then $\sum_Q a_Q=0$. By \eqref{inc} we have
+\begin{equation}\label{lambda}
+       \sum_{u\in C_{xy}} z_u
+           =\sum_{Q\supseteq\{x,y\}} a_Q =:\Lambda(xy).
+\end{equation}
+If $z=0$, restrict the sum defining $z$ to the cliques containing a fixed vertex $x$. The new $x$-coordinate is still zero. The coordinate of every neighbor $y$ is $\Lambda(xy)=0$, and every other coordinate is zero as well. Repeating this restriction for every vertex of a chosen $Q$ leaves just $a_Q\one Q=0$. This proves independence.
+
+Suppose that every edge lies in at least two $q$-cliques and $t=n$. Take any $Q_0\in\QQ$, two of its vertices $x,w$, and write the vector $z=\one{\{x\}}-\one{\{w\}}$ in the clique basis. For each neighbor $y$ of $x$, \eqref{lambda} is 1 unless $y=w$, when it is zero. Indeed $C_{xy}$ contains $x$ and cannot contain $w$ while $xw$ is present. Hence
+\[
+ d_G(x)-1=\sum_{y\sim x}\Lambda(xy)=(q-1)\sum_{Q\ni x} a_Q=q-1.
+\]
+The neighborhood of $x$ therefore has $q$ vertices. They cannot form a clique since $G$ has no $K_{q+1}$ as a proper subgraph. Choose a nonedge $ab$ among them. A $(q-1)$-clique in this neighborhood containing $a$ has to omit $b$, so there is at most one. The edge $xa$ contradicts our supposition.
+\end{proof}
+
+\section{Partitions of the Cliques through a Vertex}
+Fix a nonuniversal vertex $v$ as in \textbf{Theorem~\ref{quant}}. Since $\delta(G)\geq q$ by criticality, $v$ has a neighbor. Put $X=\{Q\in\QQ:v\in Q\}$ and $h=|X|$. For each $u\in N(v)$, let $B_u=\{Q\in X:u\in Q\}$. We call the elements of $X$ \emph{points} and the sets $B_u$ \emph{blocks}. Different neighbors may give the same block. Every block has size at least $d$. The blocks separate the points of $X$, since two distinct cliques through $v$ differ on some neighbor of $v$.
+
+\begin{lemma}\label{tile}
+The blocks have the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Counting multiplicities, the blocks can be grouped into $q-1$ partitions of $X$.
+\item If two blocks $B,B'$ intersect, then $X\setminus(B\cup B')$ is a disjoint union of blocks, possibly empty.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $v$ is not universal, $G[N[v]]$ is a proper subgraph of $G$ and thus has a $q$-coloring. Each clique through $v$ uses every color exactly once. For each color other than that of $v$, the blocks corresponding to neighbors of this color therefore partition $X$.
+
+For \textup{(ii)}, the case $B=B'$ follows from \textup{(i)}. Suppose $B=B_u$ and $B'=B_w$ are distinct. A clique in their intersection contains the edge $uw$. Since $v$ is adjacent to $u$ and $w$, $v\notin C_{uw}$. By~\eqref{inc}, every clique outside $B_u\cup B_w$ contains exactly one vertex of $C_{uw}$, while a clique in the union contains no vertex of $C_{uw}\setminus\{u,w\}$. Thus the blocks of the vertices in $N(v)\cap C_{uw}\setminus\{u,w\}$ give the required disjoint union.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{quant}}]
+Suppose that $h\leq3d$. We use \textbf{Lemma~\ref{tile}} throughout the proof. No block $S$ can leave exactly $d$ points outside it. Indeed, a block separating two of those points has size at least $d$ and hence meets $S$. The complement of their union would have between $1$ and $d-1$ points, contrary to \textup{(ii)}.
+
+Call a partition into two blocks a \emph{split}. Both sides of a split have more than $d$ points. Two splits cannot cross, that is, all four intersections of their sides cannot be nonempty. Otherwise each intersection is the complement of the union of the two opposite sides and hence has size at least $d$ by \textup{(ii)}. This would give $h\geq4d$.
+
+If all nontrivial partitions are splits, choose a smallest side $S$ of any split. Such a split exists since $h\geq d\geq2$ and the blocks separate the points. A split separating two points of $S$ has both sides meeting $S$ and, by minimality, both sides meeting $X\setminus S$. This is impossible. Thus some partition has at least three parts. Since each part has size at least $d$, we have $h=3d$ and every partition with three parts has all parts of size $d$.
+
+We claim that any two three-part partitions share a part. Let $A,B$ be distinct intersecting parts of two such partitions. Both $A\cup B$ and its complement have size strictly between $d$ and $2d$. By \textup{(ii)} the complement is a single block. In a partition containing this block, the remaining points must also form a single block. Hence $A\cup B$ is a side of a split.
+
+A part $B$ cannot meet all three parts $A_1,A_2,A_3$ of another partition. Otherwise $A_1\cup B$ is a block meeting $A_2$, and the complement of their union is $A_3\setminus B$, of size between $1$ and $d-1$. If two three-part partitions share no part, each part of either meets exactly two parts of the other. Their bipartite intersection graph is therefore a $6$-cycle. Its edges correspond to the six nonempty intersections. The union of any three consecutive intersections is the union of the two parts corresponding to the ends of the middle edge, and hence is a side of a split. Two such unions starting at consecutive edges give crossing splits, proving the claim.
+
+If there are two distinct three-part partitions, let $E$ be their common part. Each of the other two parts of one meets both other parts of the second. A third partition omitting $E$ would have to contain two of these intersecting parts by the claim. Thus all three-part partitions contain $E$.
+
+For any part $E$ of size $d$, consider a split separating two points of $E$. By \textup{(ii)} applied to $E$ and each side of the split, the portion of either side outside $E$ is a disjoint union of blocks. Both portions are nonempty, since each side has more than $d$ points. As $|X\setminus E|=2d$, each portion is a block of size $d$.
+
+Now suppose there are two distinct three-part partitions with common part $E$. Choose two intersecting parts outside $E$, one from each partition. Their union $S$ is a side of a split and has more than $d$ points. A split separating points of $E$ would meet $S$ on both sides, since each side contains only $d$ points outside $E$. The two splits would cross. Thus no partition separates the points of $E$.
+
+It remains to consider a unique three-part partition $A,B,C$. Every block of size $d$ belongs to this partition. Hence a split separating points of $A$ has sides $A'\cup B,A''\cup C$, where $A',A''$ partition $A$ into nonempty sets. Similarly a split separating points of $B$ has sides $B'\cup A,B''\cup C$. The four intersections contain $A',B'',A'',C$, respectively, so the splits cross. This contradiction proves $h(v)\geq3d+1$.
+
+Finally, suppose $d=\min_e m(e)\geq2$. Since $G$ is noncomplete, it has a nonuniversal vertex. Every universal vertex lies in every $q$-clique, for otherwise $G$ contains a $K_k$. Thus $h(v)\geq3d+1$ for all $v$. By \textbf{Lemma~\ref{ind}}, $n(3d+1)\leq\sum_v h(v)=qt<qn$, which gives $3d\leq k-3$.
+\end{proof}
+
+\section{The Seven Cliques through a Vertex}
+
+Suppose that $k=9$ and $m(e)\geq2$ for every $e\in E(G)$. By \textbf{Theorem~\ref{quant}} and its proof, $h(v)\geq7$ for every vertex $v$. Since $\sum_v h(v)=8t<8n$ by \textbf{Lemma~\ref{ind}}, the set $L=\{v:h(v)=7\}$ is nonempty. No vertex of $L$ is universal, for otherwise $t=7$ and every vertex would lie in all seven cliques.
+
+\begin{lemma}\label{circle}
+For each $v\in L$, the cliques through $v$ admit a cyclic order $Q_0,\ldots,Q_6$ in which the blocks are precisely two copies of each consecutive pair and one copy of each consecutive triple.
+\end{lemma}
+
+\begin{proof}
+Fix $v\in L$ and use the notation of \textbf{Lemma~\ref{tile}}. As in the proof of \textbf{Theorem~\ref{quant}}, a proper block leaves at least three points outside it. Each nontrivial partition therefore has part sizes $3,4$ or $3,2,2$. Let $\TT$ be the family of distinct three-element blocks. Since there are seven partitions and the blocks separate the points, $1\leq|\TT|\leq7$.
+
+Consider the graph $J$ on $\TT$ in which two triples are adjacent if they are disjoint. We use two consequences of \textbf{Lemma~\ref{tile}}\textup{(ii)}. If two triples meet in two points, or if a pair block meets a triple in one point, the complement of their union is a triple disjoint from both blocks. Indeed, three points can only be covered by a single block.
+
+First, $J$ has an edge. Otherwise no pair block meets a triple in exactly one point. Any two distinct triples then meet in one point, so the two points outside their union form a pair block by \textbf{Lemma~\ref{tile}}\textup{(ii)}. No triple separates these two points, and neither does a four-element block, whose complement is a triple. A pair block separating them would meet one of the two original triples in exactly one point. This is impossible. If there is only one triple, every pair block is disjoint from it by the partition containing that pair, so its three points cannot be separated either.
+
+We next show that $J$ has no vertex of degree one. Suppose that $A$ has the unique neighbor $B$, and write $X=A\cup B\cup\{z\}$. No pair block joins $A$ to $B$, since together with $A$ it would give a triple disjoint from $A$ other than $B$. Similarly, a triple meeting $A$ in two points must be $(A\setminus\{a\})\cup\{z\}$ for some $a\in A$. For every $a\in A$, the set $B\cup\{a\}$ cannot be partitioned into two pair blocks, since the pair containing $a$ would join $A$ to $B$. Nor can it be a block, since its union with $A$ would leave just $z$. Thus no triple meets $A$ in two points. A triple containing one point of $A$ and two of $B$ is also impossible, since together with $B$ it would give a triple meeting $A$ in two points.
+
+Every block splitting $A$ induces a partition of $A$ into $\{a\}$ and $A\setminus\{a\}$ for some $a\in A$. We claim that $A\setminus\{a\}$ is itself a block. A four-element block has a complementary triple, so it suffices to consider pairs and triples. A triple splitting $A$ must be $\{a,z,b\}$ with $b\in B$. Applying \textbf{Lemma~\ref{tile}}\textup{(ii)} to this triple and $B$ gives the claim. A pair splitting $A$ is either $A\setminus\{a\}$ or $\{a,z\}$. In the latter case, the other pair in its partition must be $A\setminus\{a\}$, since no pair joins $A$ to $B$ and no triple meets $A$ in two points.
+
+Separation now gives two different pair blocks $A\setminus\{a\}$ and $A\setminus\{a'\}$. In the partition containing the first, the block containing $a$ is either $\{a,z\}$ or $\{a,z,b\}$ with $b\in B$. Its union with the second pair leaves $B\cup\{a'\}$ or $(B\setminus\{b\})\cup\{a'\}$, respectively. We have seen that the former is neither a block nor a union of two pair blocks, and the latter is not a triple. This contradicts \textbf{Lemma~\ref{tile}}\textup{(ii)}.
+
+It follows that $J$ contains a cycle. It has no triangle since $|X|=7$. Two distinct triples have at most one common neighbor, namely the complement of their union when they meet in two points. Hence $J$ has no $4$-cycle. On a $5$-cycle each point occurs in at most two triples, giving at most $14$ incidences instead of $15$. Since $|\TT|\leq7$, it remains to consider cycles of lengths six and seven.
+
+Suppose that $J$ contains a $6$-cycle. Each two of its three alternate triples meet in two points. Three such triples either share a pair or lie in a common four-element set. Indeed, if the first two are $\{a,b,c\}$ and $\{a,b,d\}$, the third either contains $a,b$ or contains $c,d$ and one of $a,b$. The second possibility would give the same common neighbor for each pair of alternate triples. Hence the six triples are
+\[
+ U\cup\{j\},\quad V\cup\{j\}\qquad(j\in W),
+\]
+where $U,V,W$ partition $X$ into sets of sizes $2,2,3$. Here the triples containing $V$ are the complements of the unions of two triples containing $U$.
+
+Some triple must separate the points of $U$. Indeed, a four-element block separating them has a complementary triple doing so. If a pair block separates them, choose a triple $V\cup\{j\}$ containing its point outside $U$. The complement of the union is a triple separating $U$. Similarly some triple separates $V$. None of the six displayed triples separates either pair, so the only possible additional triple contains one point from each of $U,V,W$. If its point in $W$ is $j$, it meets $U\cup\{j\}$ in two points. The complement of their union is yet another triple, containing two points of $W$. This contradicts $|\TT|\leq7$.
+
+Thus $J$ is a $7$-cycle. Each point occurs in at most three of its triples, and equality holds for every point since there are $21$ incidences. Index the triples cyclically modulo seven. The three indices of a given point form an independent set, so they are $j,j+2,j+4$ for some $j$. Let $m_j$ count the points with these indices. Since $m_j+m_{j-2}+m_{j-4}=3$ for each $j$, subtracting the equation at $j-2$ gives $m_j=m_{j-6}$. Thus all $m_j=1$. Ordering the points by their starting indices in steps of two makes the seven triples consecutive.
+
+Each consecutive pair is the complement of the union of two triples meeting in one point, and hence is a block. Conversely, up to rotation and reversal a nonconsecutive pair is $\{0,2\}$ or $\{0,3\}$. Its union with $\{2,3,4\}$ leaves $\{1,5,6\}$, which is not a consecutive triple. No four-element block occurs, since its complementary triple meets another triple in two points and the union of the four-element block with that other triple would leave a singleton. The seven triples use all seven partitions. The four points outside each triple form a path in the cyclic order and have a unique perfect matching along that path. By rotation, each consecutive pair occurs twice.
+\end{proof}
+
+\subsection{The neighbors of a vertex in \texorpdfstring{$L$}{L}}
+Fix $v\in L$. Write $p_i$ for the set of two neighbors whose block is $\{Q_i,Q_{i+1}\}$ and $b_i$ for the single vertex whose block is $\{Q_{i-1},Q_i,Q_{i+1}\}$. Indices are modulo seven.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.57cm]
+\foreach \i in {0,...,6}{
+ \fill[water] (\i-.445,-4.55) rectangle (\i+.445,.45);
+ \node[txt] at (\i,1.08){$Q_{\i}$};
+ \fill[teal] (\i,0) circle (1.8pt);}
+\foreach \h/\t in {0/v,-1/p_2,-2/p_3,-3/b_2,-4/b_3}{
+ \node[lab,anchor=east] at (-.66,\h){$\t$};}
+\foreach \i/\j/\h in {2/3/-1,3/4/-2,1/3/-3,2/4/-4}{
+ \draw[line width=2.3pt,color=ember,line cap=round] (\i,\h)--(\j,\h);
+ \foreach \r in {\i,...,\j}{\fill[ember] (\r,\h) circle (2.2pt);}}
+\draw[line width=1pt,teal] (0,0)--(6,0);
+\node[lab,anchor=west,align=left] at (6.91,-2.12){\textbf{Block multiplicity}\\[4pt]Two per pair\\One per triple};
+\end{tikzpicture}
+\caption{A few rows of the incidence table at $v$. Each clique contains $v$, four vertices from pair blocks and three vertices from triple blocks.}
+\end{figure}
+
+\smallskip
+For $Q=Q_i$ the only other cliques through $v$ meeting $Q$ in five points are $Q_{i-1}$ and $Q_{i+1}$. Indeed the six intersection sizes are $5,2,1,1,2,5$ in cyclic order starting after $Q$. Moreover
+\begin{equation}\label{union}
+ (Q_{i-1}\cap Q)\cup(Q_{i+1}\cap Q)=Q .
+\end{equation}
+In particular, the two three-element complements in $Q$ are disjoint.
+
+\begin{lemma}\label{star}
+If $Q\in\QQ$ meets $L$, some other clique meeting $Q$ in five vertices contains every member of $Q\cap L$.
+\end{lemma}
+\begin{proof}
+For each $w\in Q\cap L$, take the two other cliques just described at $w$ and regard them as a pair. Any two such pairs intersect by \eqref{union}, since one of the two cliques for $w$ also contains $w'$ and hence belongs to the pair for $w'$. Pairwise intersecting two-element sets have a common member unless they form a triangle. In the latter case the three corresponding three-element complements in $Q$ would be pairwise disjoint by \eqref{union}, requiring nine vertices in $Q$.
+\end{proof}
+
+\section{Proof of the Main Theorem}
+
+\begin{lemma}\label{degree}
+The induced graph $G[L]$ has maximum degree at most seven and has an independent set $I$ with $|I|>\frac{|L|}{8}$.
+\end{lemma}
+
+\begin{proof}
+Fix $v\in L$. Let $a_i$ indicate whether $p_i$ meets $L$ and let $c_i$ indicate whether $b_i$ is in $L$. At $Q_i$ the common clique of \textbf{Lemma~\ref{star}} must be $Q_{i-1}$ or $Q_{i+1}$. Hence
+\[
+       (a_{i-1}+c_{i-1})(a_i+c_{i+1})=0 \qquad (i\in\Z/7\Z).
+\]
+The support of $a$ contains no consecutive indices, and the support of $c$ has no pair at cyclic distance two. Each support therefore has size at most three. If $\sum a_i\le2$, at most $2\cdot2+3=7$ neighbors lie in $L$. Otherwise the support of $a$ is $\{0,2,4\}$ up to rotation. These three positions forbid $c$ at $6,2,1,4,3$, leaving only $0,5$, which are at cyclic distance two. Again there are at most seven neighbors in $L$.
+
+Greedy selection gives at least $\frac{|L|}{8}$ independent vertices. If a vertex has degree less than seven in $G[L]$, choose it first for a strict gain. Otherwise a connected component which is not complete contains two nonadjacent vertices with a common neighbor. Taking these first removes at most 15 vertices for two selections. The remaining case would be a disjoint union of $K_8$'s, excluded by \textbf{Lemma~\ref{star}}, as no eight-clique lies entirely in $L$.
+\end{proof}
+
+\begin{lemma}\label{extra}
+Let $I$ be as in \textbf{Lemma~\ref{degree}}. For $v\in I$ put $U_v=\{v,b_0,\ldots,b_6\}$ using the cyclic order at $v$. The $t+|I|$ vectors $\one Q$ for $Q\in\QQ$ and $\one{U_v}$ for $v\in I$ are linearly independent over $\mathbb Q$.
+\end{lemma}
+\begin{proof}
+In a relation with coefficients $s_Q$ and $z_v$, all coefficients together sum to zero since all vectors have weight eight. Fix $v\in I$, choose $u\in p_i$ and use the color class $C_{vu}$ from \eqref{inc}. For $w\in I\setminus\{v\}$ every clique through $w$ remains intact, since $w$ is nonadjacent to $v$. Each color other than that of $w$ thus partitions its seven points into blocks. Such a partition has precisely one triple, since it consists of pairs and triples covering seven points. If $w\in C_{vu}$, none of its neighbors belongs to this class. Otherwise the unique triple in the partition for this color gives the only member of $U_w$ in the class. Thus $|U_w\cap C_{vu}|=1$.
+
+Also $|U_v\cap C_{vu}|=1$, since $v$ belongs to this class and all seven triple vertices remain adjacent to $v$. Summing the relation on $C_{vu}$ now gives $s_{Q_i}+s_{Q_{i+1}}=0$ by \eqref{inc}. This holds for every $i$, so all seven coefficients vanish around the odd cycle. In the coordinate $v$ only these seven clique vectors and $\one{U_v}$ occur. Thus $z_v=0$. Applying this to every $v\in I$ and then using \textbf{Lemma~\ref{ind}} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+For $q\le7$ the claim follows from \textbf{Theorem~\ref{quant}}. For $q=8$ we have $8t=\sum_v h(v)\ge8n-|L|$. By \textbf{Lemma~\ref{degree}} and \textbf{Lemma~\ref{extra}} we also have $n\ge t+|I|>t+\frac{|L|}{8}\ge n$, as required.
+\end{proof}
+
+ The bound in \textbf{Theorem~\ref{main}} is attained by the join of a clique of size $k-3$ with an odd cycle of length at least five. Every edge belongs to a $q$-clique, and a cycle edge lies in a unique $q$-clique. Deleting any edge within either factor saves a color, and deleting a cross edge allows its endpoints to share one private color after coloring the two vertex-deleted factors.
+
+For the definition using only edge deletions, isolated vertices must be discarded before imposing $n>k$. Otherwise $K_k$ with an extra isolate is an immediate exception. With no isolated vertices, the two definitions agree since any proper subgraph misses an edge.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{GM} J.~Gao and J.~Ma, \Doi{10.1007/s00493-023-00020-z}{Tight bounds towards a conjecture of Gallai}, \emph{Combinatorica} \textbf{43} (2023), 447--453. See the \href{https://arxiv.org/pdf/2205.14556\#page=6}{preprint, p.~6}.
+\JT{5}{Section~5.9, pp.~103--104}
+\bibitem{Su} X.-Y.~Su, \Doi{10.1016/0012-365X(94)00017-D}{On complete subgraphs of color-critical graphs}, \emph{Discrete Math.} \textbf{143} (1995), 243--249.
+\bibitem{W} H.~Wang, \href{https://arxiv.org/abs/2611.26330}{Equality in the clique bound for critical graphs}, arXiv:2611.26330, 2026.
+\end{thebibliography}
+\end{document}

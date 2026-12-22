@@ -1,0 +1,12 @@
+g=3 F=21 diam=4 regular_H=96 degree=4
+  K3 X=102 regular_X=204 product=19584 degree=16 supplied=4
+  K4 X=200 regular_X=400 product=38400 degree=16 supplied=4
+  labelled <=5: no=67 yes=1032
+g=5 F=172 diam=20 regular_H=354 degree=3
+  K3 X=1065 regular_X=2130 product=754020 degree=9 supplied=3
+  K4 X=1689 regular_X=3378 product=1195812 degree=9 supplied=3
+  labelled <=5: no=67 yes=1032
+g=7 F=292 diam=26 regular_H=598 degree=3
+  K3 X=5243 regular_X=10486 product=6270628 degree=9 supplied=3
+  K4 X=7168 regular_X=14336 product=8572928 degree=9 supplied=3
+  labelled <=5: no=67 yes=1032

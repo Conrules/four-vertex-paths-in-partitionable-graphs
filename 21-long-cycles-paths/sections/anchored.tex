@@ -1,0 +1,314 @@
+\section{At least two anchors}\label{sec:anchored}
+
+Assume \(r\ge2\). Then \(f\le q-1\), and every centerless
+atom uses an anchor label, so \(T=0\). When \(f\le2\), the
+bounds on individual colors suffice. For larger \(f\), we
+shall count the labels that atoms of one color must use to
+meet representatives of another.
+
+\subsection{At most two free colors}
+With no free color, a nonanchor cannot have one or two center
+roles. It cannot be centerless either, since \(r=q+1\ge3\).
+Thus \(Z\ge q-1\). This contradicts \eqref{eq:ordinarybudget} since
+\(B(q,0)+.88(q-1)>0\). With one free color all ordinary atoms
+are in one group if present. In that case \(X+D_0\le1\) by the
+second paragraph of the proof of \textbf{Lemma~\ref{lem:threefree}}. If there
+are none, \(D_0\le q-1\) since the free color has at most
+\(q-1\) center blocks of mass at least \(2+\xi\).
+Use \eqref{eq:ordinaryboost} with
+\(B(q,1)+\gamma(q-1)>p_1\) and \(B(q,1)+\gamma>0\), respectively.
+
+Let \(f=2\). If one color has no ordinary atoms,
+\(3v+v\delta\) suffices for the other by \textbf{Lemma~\ref{lem:onecolor}},
+and \(3v<B(q,2)\). Otherwise consider \emph{all} ordinary
+atoms in the two colors \(i,j\), of masses \(X_i,X_j\).
+If each forms only one group, double centers with no \(Q\)
+meeting either group as centers have total mass at most
+\(2-X_i-X_j\). Any others have to be centers in \(i,j\)
+and lie in the same block of \(j\) to meet a fixed member of
+the \(i\)-group. The latter double centers have mass at most one. Adding the two
+bounds gives \(X+D_0\le3\), and the two ordinary groups cost
+at most \(2p_1\).
+
+If color \(i\) has two or more groups, all its ordinary atoms
+use one label in \(j\), so \(X_i\le2\). Double centers with
+no \(Q\) and center colors \(i,j\) must be centers at that
+label, hence have mass at most \(1-X_i/2\). Those with an
+anchored center color can have their free center only in a
+single group containing all the ordinary atoms of its color.
+Thus \(X+D_0\le3\) if \(j\) has a single group, and
+\(X+D_0\le4\) otherwise. Indeed in the first case we have \(X+D_0\le
+X_i+X_j+(1-X_i/2)+(1-X_j)\le3\). In the second case we
+have \(X+D_0\le X_i+X_j+1-X_i/2\le4\), since \(X_j\le2\). If both colors are
+active, their representatives cannot both use labels outside
+the other's main block, since they would miss each other. Thus
+at most one active color is multiple. The cost bound in the
+multigroup cases is \(5v+2v\delta\), by \textbf{Lemma~\ref{lem:onecolor}}
+and \(p_1<2v\). We finish using \eqref{eq:ordinaryboost} and
+\[
+ B(q,2)+\gamma(q-2)>2p_1,\qquad
+ B(q,2)+\gamma(q-3)>5v,\qquad \kappa-\gamma>2v .
+\]
+
+\subsection{Directed contacts}
+Take \(3\le f\le q-1\). If \(f=3\) and one color has no
+ordinary atoms, \(2P+2v\delta\) suffices for all costs and
+\(2P<B(q,3)\). Otherwise set
+\[
+ B'=B(q,f)+\gamma\one_{\{f=3\}}(q+2-17/2)_+ .
+\]
+The additional term is positive only for \(f=3\) and
+\(q\ge7\), when all three free colors have ordinary atoms.
+By \textbf{Lemma~\ref{lem:threefree}}
+when the extra term is positive, and by
+\eqref{eq:ordinarybudget} and \eqref{eq:ordinaryboost}, we have
+\begin{equation}\label{eq:baseline}
+ B'+(\kappa-\gamma)\delta<\sum_iB_i,\qquad
+ B'<v(q+f-1)+(p_1-v)d .
+\end{equation}
+For the second inequality, retain \(2q\xi\) on the left in
+\eqref{eq:ordinaryboost}, as its proof allows. In the upper
+bound on the total cost use \(A\le d\). The terms
+\(v(\delta+\xi)\) are covered by \((\kappa-\gamma)\delta+2q\xi\),
+since \(\kappa-\gamma>v\).
+
+Let \(m\) denote the number of multiple colors, and put
+\(t=f-m\). For each active color \(i\) fix a representative
+of maximum mass \(x_i\), with label \(D_i\) and main block
+\(M_i\). On the multiple colors draw \(i\to j\) if a
+representative of \(i\) uses a label of color \(j\). Then
+\begin{equation}\label{eq:degree}
+          h_i\le a'_i+t,\qquad a'_i=\text{outdegree of }i .
+\end{equation}
+Indeed, the \(h_i\) labels of a multiple color have distinct
+colors. At most \(t\) of these colors are not multiple, which
+gives the bound on \(h_i\). Now fix an arc \(i\to j\).
+The representative of \(i\) defining the arc uses a label outside
+\(M_j\) and cannot meet a representative of \(j\) there or
+by sharing its only label. Every representative of \(j\)
+must be in \(M_i\), as a leaf, since its own label is outside
+all main blocks. In particular there is no reverse edge.
+Every counted outside atom of \(i\) is a center only in
+color \(i\), outside \(M_i\), and in color \(j\) it
+uses the label outside \(M_j\). It must therefore use
+\(D_j\) to meet the fixed representative of \(j\).
+We shall count this additional use of \(D_j\) for every
+predecessor \(i\) of \(j\).
+
+\Needspace{4\baselineskip}
+\begin{lemma}[All colors active]\label{lem:allactive}
+If \(d=f\), then
+\begin{equation}\label{eq:secondoccupancy}
+      \sum_i Y_i\le2f-q+1+\delta+Z-\sum_i x_i .
+\end{equation}
+More generally the bound remains valid with \(T\) added on
+the right for \(r\le1\).
+\end{lemma}
+\begin{proof}
+Put \(\sigma=f-|\{D_i\}|\). Call a nonanchor external if it
+has no center in any main block. An external single center
+of color \(i\) must use \(D_i\) to meet the fixed representative.
+An external double center with center colors \(i\) and an
+anchored color \(\alpha\) must also use \(D_i\). Indeed
+\(U_\alpha\) is in its center block of color \(i\), so the
+fixed representative in \(M_i\) must enter \(P_\alpha\)
+to meet \(U_\alpha\). It cannot meet the double center in
+color \(\alpha\).
+
+An external double center in two free colors \(i,j\) using
+neither \(D_i\) nor \(D_j\) must contain the fixed representative
+of \(i\) in its \(j\)-block, and conversely. These representatives
+can then meet only at a common label, so \(D_i=D_j\).
+For a fixed pair \(i,j\) all such exceptional double centers
+have the same center block in \(j\), namely the block containing
+the fixed representative of \(i\). They have mass at most one.
+If \(b\) runs over the sizes of the classes of equal labels, the
+total exceptional mass is therefore at most
+\[
+             E=\sum_b\binom b2,\qquad \sigma=\sum_b(b-1).
+\]
+In particular we allow an exceptional double center on \(i,j\)
+to be a leaf in the main block of a third color.
+
+Main blocks have at most \(f\) mass of centers, and centerless
+atoms have mass at most \(2\delta+T\). Hence external atoms
+of mass at least \(q-1-\delta+\xi-Z-E-T\) must use at least
+one \(D_i\) of a free center color of their own. This is the
+first use. Each of the \(f-\sigma\) distinct labels has capacity at most
+two. After accounting for the representatives of total mass
+\(S=\sum_i x_i\), at most \(2(f-\sigma)-S\) remains.
+
+For an atom counted in \(Y_i\), the first use is \(D_i\),
+in some other free color \(j\), outside \(M_j\).
+The fixed representative of \(j\) must be in \(M_i\) to
+meet the fixed representative of \(i\). Thus the outside atom
+cannot meet the fixed representative of \(j\) in color \(i\)
+or \(j\). It must use \(D_j\), distinct from \(D_i\).
+Each unit counted in \(Y_i\) thus uses one more unit of the
+available capacity. Counting all first uses and these additional
+uses gives the first inequality below. Counting just the two uses
+of the outside atoms gives the second.
+\begin{align}
+ \sum_iY_i&\le 2f-q+1+\delta+Z+T-S-\xi+E-2\sigma ,
+ \label{eq:paircharge}\\
+ \sum_iY_i&\le f-\sigma-S/2 .\label{eq:twousers}
+\end{align}
+If each \(b\le4\), then \(E\le2\sigma\), so the first bound
+suffices. Otherwise \(\sigma\ge4\). Since \(q\le8\) here
+and \(S\le2(f-\sigma)\), we have
+\(q-1\le2\sigma\le f+\sigma-S/2\), so the second bound
+suffices.
+\end{proof}
+
+In the all-active case, \eqref{eq:ordinarybudget}, \eqref{eq:main}, \eqref{eq:degree}, and \eqref{eq:secondoccupancy}
+give the necessary inequality
+\begin{equation}\label{eq:alltest}
+ B(q,f)<fp_1+v(2f-q+1)
+       -\sum_{i\ {\rm multiple}}\min\{p_1-v,v/(a'_i+t)\}.
+\end{equation}
+Indeed, the main group of a multiple color contributes at most
+\(p_1-(p_1-v)(1-a_i)\), and the term \(-vx_i\) saves at least
+\(va_i/h_i\). The sum of the two savings is a convex combination
+of \(p_1-v\) and \(v/h_i\). Replacing \(h_i\) by its upper
+bound gives the minimum in the display. If the extra term of \(B'\)
+is positive we may also use \(B'\) in \eqref{eq:alltest},
+since \eqref{eq:ordinaryboost} retains an additional
+\((.88-\gamma)Z>vZ\) when \(Z>0\).
+
+\subsection{Some colors inactive}
+Assume \(d<f\). Choose some multiple colors to receive
+assignments. Assign each counted atom of an inactive color
+having a positive role at some chosen \(D_i\) to one such \(i\),
+once only, at cost \(v\) per unit. Write \(W_i\) for the mass
+assigned to \(i\), zero if unchosen. The representative,
+its outside group, the outside groups of preceding colors
+and the assigned atoms are disjoint sets of positive members
+of \(D_i\). Thus
+\begin{align}
+ x_i+Y_i+\sum_{j\to i}Y_j+W_i&\le2,\label{eq:receive}\\
+ B_i+vW_i+v\sum_{j\to i}Y_j&\le p_1+vC(h_i),&
+ C(h)&=\max\{3-p_1/v,\,2-1/h\} .\label{eq:receivecost}
+\end{align}
+Indeed, use \eqref{eq:main} and \(x_i\ge a_i/h_i\) in the
+first bound. The left side of the second is then at most
+\(3v+(p_1-v-v/h_i)a_i\). Its endpoint values on \([0,1]\)
+are \(3v\) and \(p_1+v(2-1/h_i)\), proving the second bound.
+
+First choose every multiple color. We may also omit from the
+choice any \(i\) with \(h_i=a'_i+t\), since then each of the
+\(t\) colors outside the directed graph contains a label of
+one of its representatives. Fix an inactive color \(j\).
+Consider unassigned counted atoms with center color \(j\).
+For a chosen \(i\), those using a label of color \(i\) are
+all in one group. Indeed they use no main label and are
+not positive at \(D_i\), so the fixed representative of \(i\)
+must be in their center block in \(j\), possibly as a leaf.
+For an omitted \(i\), take the representative using a label in
+color \(j\). The same atoms must all be centers at that label.
+Consequently the only possible common labels of different
+remaining groups are in the other \(t-1\) colors outside the
+directed graph. Only the arc from a multiple color to the color of the
+corresponding representative label was used.
+
+For \(t=1,2\) the remaining cost per inactive color is at most
+\(V_1=v,\ V_2=2v\), respectively. The only further case needed
+is \(t=3,\ f=4,\ d=m=1,\ q\ge6\), with every multiple color
+chosen. Here the bound per inactive color is
+\(V_3=J\) plus at most \(2v\delta\). To verify it, note that
+just one group may use a label in the multiple color.
+In \eqref{eq:group} take \(b_a=2\) except for at most one
+\(b_a=3\). Four groups would require
+\(4(q-2)-r-1+4\xi\le2q+\xi\), which fails. With three groups of
+total mass greater than two use \eqref{eq:twoavailable}.
+For \(q=6\) there is no exceptional cost. For \(q=7\) a
+group having an atom of index seven contains all four anchors
+in its block and uses the extra color. The other two blocks
+have mass greater than \(5+\xi\) each, so \(s\le\delta\).
+
+For \(q=8\) a group with an atom of index at least seven has
+at least four of the five anchors in its block. If the group
+does not use the extra color it has all five. Call its mass
+\(s\). The number of anchors in its block plus the constant
+terms \(q-b_a-v_a\) in the other two applications of
+\eqref{eq:group} is at least fifteen. Each projected label set contains at least one of the two
+fixed labels in \eqref{eq:bipair}. Thus the corresponding two
+coordinates of \(w_a\) sum to at least \(x_a\). Their squared
+sum is at least \(x_a^2/2\), so \(\|w_a\|^2/x_a\ge x_a/2\). Therefore
+\(16+\xi\ge15-\delta+s+(2-s)/2+2\xi\), giving \(s\le2\delta\).
+The exceptional group is unique in both cases.
+
+\subsection{Finite comparison}
+It remains to check the following finite ranges. Take \(3\le f\le q-1\),
+\(0\le m\le d\le f\), \(t=f-m\). First apply the second
+test in \eqref{eq:baseline} and the direct test
+\begin{equation}\label{eq:direct}
+                 B'<dp_1+m(P-p_1)+(f-d)U .
+\end{equation}
+In rows missing from \textbf{Lemma~\ref{lem:onecolor}} the mass test already
+forces \(d=f\) or rules out the row, so one can use
+\(P=p_1+2v\) there. We may omit the \(v\delta\) per color in
+the upper bounds since \(fv<\kappa-\gamma\). Even in the special
+\(t=3\) case, \((f+f-d)v<\kappa-\gamma\) when \(q=8\), and
+only \(fv\) is needed otherwise.
+
+The surviving rows have \(m\ge1\). Enumerate nondecreasing
+lists \(0\le a'_1\le\cdots\le a'_m\le m-1\) with
+\[
+       \sum_{i=m-j+1}^m a'_i\le j(2m-j-1)/2\quad(1\le j\le m).
+\]
+Indeed, the last \(j\) vertices send at most \(j(m-j)\) arcs
+outside the set and at most \(\binom{j}{2}\) arcs inside it,
+since no two opposite arcs occur. When \(d=f\)
+discard lists with any \(a'_i+t=0\) and apply \eqref{eq:alltest}
+with \(B'\). Otherwise the preceding tests leave only
+\(t=1,2\) and the stated \(t=3\) case. Put
+\[
+ y=(P-p_1)/v,\quad R'=\frac{B'-dp_1-(f-d)U}{v},\quad
+ Z'=\frac{B'-dp_1-(f-d)V_t}{v}.
+\]
+The direct and main bounds together give
+\(\sum_i\min(y,Y_i)>R'\) over the multiple colors.
+Since the outdegrees are nondecreasing, moving mass from
+a later coordinate to an earlier one cannot increase the
+weighted sum. Apply this to the masses \(\min(y,Y_i)\), never
+increasing a coordinate above \(y\). Placing the first \(R'\)
+units in this order gives the lower bound below, which is
+trivial if \(R'\le0\).
+\[
+ \sum_i a'_i Y_i\ge
+           D'=\sum_{i=1}^m a'_i\max\{0,\min(y,R'-(i-1)y)\}.
+\]
+Choose all multiple colors in \eqref{eq:receivecost}, then
+sum and use \eqref{eq:degree}. The predecessor terms sum to \(v\sum_i a'_iY_i\), since each
+\(Y_i\) occurs once for each outgoing arc. It follows that
+\begin{equation}\label{eq:dir1}
+                       Z'<\sum_i C(a'_i+t)-D' .
+\end{equation}
+When \(t\le2\), make a second choice omitting all colors for
+which \(h_i=a'_i+t\), bounding these directly by \(P+v\delta\).
+Drop the predecessor terms for the others. Hence we also need
+\begin{equation}\label{eq:dir2}
+             Z'<\sum_i\max\{y,C(a'_i+t-1)\},\qquad C(0)=y .
+\end{equation}
+
+The following table lists the numbers of lists reaching these
+last comparisons, summed over \(f\), and the smallest slack
+in a rejecting comparison, including the preliminary tests.
+The file \texttt{verify/anchors.py} implements these loops over
+integers and fractions.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(q\)&All active&Some inactive&Lists remaining&Minimum slack\\
+\midrule
+5&13&12&0&.031845\\
+6&54&12&0&.02622\\
+7&180&31&0&.036345\\
+8&172&127&0&.000643\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here each rejected list uses one of \eqref{eq:alltest}, \eqref{eq:dir1}, and \eqref{eq:dir2},
+with the tighter comparison used when two are available.
+This rules out \(r\ge2\) for \(5\le q\le8\).

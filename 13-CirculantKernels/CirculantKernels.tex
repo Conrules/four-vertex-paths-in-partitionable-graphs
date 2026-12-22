@@ -1,0 +1,458 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\Dg}{D_n}
+\newcommand{\Gs}{G_{n,s}}
+\newcommand{\gZ}{\mathbb{Z}}
+\newcommand{\win}{\mathcal W}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\RyURL}{https://ccj.pku.edu.cn/Article/DownLoad?id=235075257\string&type=ArticleFile}
+
+\begin{document}
+
+\paperheading{Kernels and Single-Arc Deletions in Directed Circulants}{Kernels and Single-Arc Deletions in Directed Circulants}
+
+\paperabstract{We prove Duchet's kernel conjecture for directed circulants with two jumps. If such a circulant has no kernel, then deleting an arc can produce a kernel for at most one of the two jumps. We determine this jump and the unique resulting kernel whenever it exists. For directed circulants with jumps $1,s,s+1$, we count all kernels and prove a conjecture of Ren and Yang. We also characterize the orders giving counterexamples to Duchet's conjecture by a finite set of congruences. For $s=7$ these orders are precisely $43$, $194$ and $299$ modulo $435$.}{directed circulant, kernel, arc deletion}
+
+\section{Introduction}
+For $\varnothing\ne S\subseteq\{1,\ldots,n-1\}$ let $\Dg(S)$ have vertex set $\gZ/n\gZ$ and arcs $x\to x+j$ for $j\in S$. We abbreviate $\Dg(\{i,j\})$ to $\Dg(i,j)$ and put $\Gs=\Dg(1,s,s+1)$ for $s\ge2$ and $n>s+1$. A \emph{kernel} is an independent vertex set $K$ such that each vertex outside it sends an arc into it. Equivalently, for $f=\ind_K$,
+\begin{equation}\label{nor}
+                 f(x)=1\quad\Longleftrightarrow\quad f(x+j)=0\quad(j\in S).
+\end{equation}
+Call a digraph \emph{locally arc-minimal kernelless} if it has no kernel but acquires one on deleting any single arc. Among connected digraphs, Duchet proposed that only directed odd cycles have this property. Apartsin, Ferapontova and Gurvich \cite{AFG} gave the counterexample $G_{43,7}$. Their Remark~1 raised the two-length case, which is also recorded by Boros and Gurvich \cite{BG}, by Gurvich \cite[Conjecture~10]{G} and by Gurvich and Naumova \cite[p.~10]{GN}.
+
+\begin{theorem}\label{two}
+No directed circulant with two distinct nonzero jumps is locally arc-minimal kernelless.
+\end{theorem}
+
+Ren and Yang~\cite[pp.~143--144]{RY} asked whether a counterexample exists for jumps $1,s$. They also asked for the number of kernels and for a characterization of the kernels and counterexamples for $\Gs$. We count all kernels in both families in \textbf{Proposition~\ref{period}} and \textbf{Theorem~\ref{all}}. The formula for three jumps implies a conjecture of Ren and Yang, for which we also give a direct construction. For arbitrary fixed jumps we give a finite criterion for single-arc deletions in \textbf{Theorem~\ref{general}}, addressing Problem~4 of Gurvich~\cite{G}. In particular, \textbf{Corollary~\ref{seven}} determines all orders for the family containing the original counterexample of Apartsin, Ferapontova and Gurvich.
+
+For two jumps $i,j$, every point of a kernel forces the point $i+j$ steps behind it into the kernel. A single arc deletion can break this implication at only one vertex. For three jumps a similar propagation acts on windows of bits. One deleted arc changes one window update, so the question becomes whether the usual updates can take that altered window back to its starting state.
+
+\section{Directed Circulants with Two Jumps}
+
+\subsection{Counting kernels}
+\begin{proposition}\label{period}
+Put $g=\gcd(n,i,j)$ and $d=\gcd(\frac{n}{g},\frac{i+j}{g})$. The number of kernels of $\Dg(i,j)$ is
+\begin{equation}\label{perrin}
+                \left(\sum_{\lceil \frac{d}{3}\rceil\le b\le\lfloor \frac{d}{2}\rfloor}
+                     \frac d b\binom{b}{d-2b}\right)^{g}.
+\end{equation}
+In particular the graph has no kernel exactly when $d=1$.
+\end{proposition}
+\begin{proof}
+There are $g$ independent copies of the connected graph with all three parameters divided by $g$. In one such component use the reduced notation $n,i,j$ and put $t=i+j$. If $x+t$ belongs to a kernel, then neither $x+i$ nor $x+j$ can belong to it. Hence $x$ must belong to it. This gives
+\[
+                          f(x)\ge f(x+t).
+\]
+Translation permutes the vertices, so equality holds everywhere. Reduce modulo $d=\gcd(n,t)$. Since the orbits of translation by $t$ are the residue classes modulo $d$, the indicator is constant on each such class. The two jumps in this quotient are opposites, each generating the quotient since $\gcd(n,i,j)=1$. For $d=1$ the required constant indicator is impossible. For $d\ge2$ a kernel is exactly the lift of a maximal independent set in the cyclic order with step $i$. This includes the single edge when $d=2$.
+
+Successive chosen points have circular gaps two or three. If there are $b$ points, exactly $d-2b$ gaps have length three. Mark one point, choose its position in $d$ ways and order the gaps. Forgetting the mark divides the count by $b$. This proves \eqref{perrin}. Every integer at least two is a sum of twos and threes.
+\end{proof}
+
+For $i=1$, the existence condition agrees with the gap decomposition in \cite[Theorem~1.1]{RY}. Formula \eqref{perrin} counts labeled subsets, so rotations that give different subsets count separately.
+
+For jumps $1,7$ the count depends only on $\gcd(n,8)$. For odd $n$ it is zero, for $n\equiv2,4,6\bmod 8$ it is two, and for $8\mid n$ it is ten. In the last case the four gaps of length two give two kernels, while the rotations of the gap pattern $(2,3,3)$ give eight.
+
+\subsection{Deleting an arc or a vertex}
+If the graph is kernelless and $g>1$, any single deletion leaves another kernelless component intact. Suppose henceforth that $g=1$ and the graph is kernelless. Then $t=i+j$ generates $\gZ/n\gZ$. Multiply vertex labels by $t^{-1}$ to normalize the sum of the jumps to $1$. The two representatives in $\{1,\ldots,n-1\}$ must add up to $n+1$. In increasing order they are
+\begin{equation}\label{ac}
+            a,\ c=n+1-a,\qquad 2\le a\le\lfloor \frac{n}{2}\rfloor .
+\end{equation}
+By translation, it suffices to consider deletions at $0$.
+
+\begin{theorem}\label{break}
+In the normalized kernelless case \eqref{ac}, deleting $0\to a$ never produces a kernel. Deleting $0\to c$ produces a kernel if and only if $n\le3a-1$, and then the only kernel is $\{c,c+1,\ldots,n-1,0\}$. Deleting vertex $0$ produces a kernel if and only if $n\le3a-2$, in which case the only kernel is $\{1,\ldots,a-1\}$.
+\end{theorem}
+\begin{proof}
+Delete $0\to u$ and denote the remaining jump at $0$ by $v$. A new kernel must contain both $0$ and $u$. Otherwise restoring the missing arc preserves independence and absorption. Thus $f(0)=f(u)=1$ and $f(v)=0$.
+
+If $x+1$ is selected, the two intermediate vertices $x+u,x+v$ must be absent unless one of their arcs to $x+1$ was deleted. The only missing such arc has tail $x+v=0$, i.e., $x=-v=u-1$. At $x=0$ the desired inequality already holds. At every other $x\ne u-1$ the argument in \textbf{Proposition~\ref{period}} still gives
+\[
+                            f(x)\ge f(x+1).
+\]
+Starting at $u$ and following the cyclic order up to $0$, the two selected endpoints force the entire interval to be selected. Since $v$ is absent, we must have $v<u$, hence $u=c$, $v=a$. No $x\in[1,a-1]$ can be selected, since $x+c$ is $0$ or lies in $[c,n-1]$ modulo $n$. Nor can $x\in[a,c-1]$ be selected by monotonicity from $a$. This leaves exactly the claimed set $K$.
+
+The predecessors of $K$ by jumps $c$ and $a$ are, respectively,
+\[
+                          [0,a-1],\qquad [n+1-2a,n-a].
+\]
+Only $0$ is a predecessor in $K$, precisely via the deleted arc. The two intervals cover the complement of $K$ if and only if $n+1-2a\le a$. This proves the arc assertion and \textbf{Theorem~\ref{two}} by translation.
+
+For vertex deletion put $f(0)=0$. No selected vertex may be $a$ or $c$, or restoring $0$ would preserve the kernel. For $x\ne0$ we have $f(x)\ge f(x+1)$, since an absent intermediate vertex has value zero. A kernel is nonempty, so it is $[1,k]$ for some $k<a$. To absorb $n-1$, it must contain $a-1$ or $c-1$. Thus $k=a-1$. This set is independent. Its predecessors are $[a,2a-2]$ and $[n+1-a,n-1]$, which cover $[a,n-1]$ exactly when $n\le3a-2$.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.13cm,y=1cm]
+\foreach \j in {0,...,6,8,9}{\draw[edge] (\j,0)--++(1,0);}
+\draw[imp,dashed] (7,0)--(8,0);
+\draw[imp,thick] (0,.2) to[bend left=13] node[above,lab,text=ember] {deleted jump $8$} (8,.2);
+\foreach \i in {0,...,10}{\node[vtx] at (\i,0){};\node[lab,below] at (\i,-.08){$\i$};}
+\foreach \i in {0,8,9,10}{\node[hot] at (\i,0){};}
+\end{tikzpicture}
+\caption{For $n=11$ and $a=4$, the indicator can increase only between $7$ and $8$. Filled orange points form the unique kernel after deleting $0\to8$. Here deleting a vertex alone does not produce a kernel. The horizontal order shows propagation of the indicator.}
+\end{figure}
+
+\section{Kernels of Directed Circulants with Jumps \texorpdfstring{$1,s,s+1$}{1, s and s+1}}\label{ordinary}
+
+\subsection{A formula for the number of kernels}
+For $s\ge2$ form the following list. Choose nonnegative integers $h,B$ and set
+\begin{equation}\label{parameters}
+  p=2h+1,\quad q=h+1,\quad 0\le B\le q,\quad
+  A=\frac{s+B}{2}\in\gZ,\quad A\ge p .
+\end{equation}
+Since $4h+2=2p\le2A=s+B\le s+h+1$, we have $0\le h\le\lfloor\frac{s-1}{3}\rfloor$. For each pair retained, calculate
+\begin{equation}\label{modulus}
+     P=4Aq-pB=2sq+B,\qquad
+     M=\frac{P}{\gcd(p,A)\gcd(q,B)}.
+\end{equation}
+
+\begin{theorem}\label{all}
+$\Gs$ has a kernel precisely when at least one listed $M$ divides $n$. For each such list entry put
+\[
+                b=\frac{npq}{P},\qquad d=\gcd(b,p),\qquad e=\gcd(b,q).
+\]
+Its contribution to the number of kernels is
+\begin{equation}\label{count}
+                    \frac{n}{b}
+                    \binom{\frac{Ad}{p}-1}{d-1}\binom{e}{\frac{Be}{q}}.
+\end{equation}
+Here $b$, $\frac{Ad}p$ and $\frac{Be}q$ are integers. The number of kernels is the sum of~\eqref{count} over all pairs $(h,B)$ for which $M\mid n$, including pairs giving the same $M$.
+\end{theorem}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{clcl}
+\toprule
+$s$ & List of $M$ & $s$ & List of $M$\\\midrule
+2 & $4$ & 6 & $12,4,13$\\
+3 & $7$ & 7 & $15,29,3$\\
+4 & $8,3$ & 8 & $16,16,17,10$\\
+5 & $11,7$ & 9 & $19,37,11,19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the two entries $16$ at $s=8$ give different kinds of kernels. For existence alone we can delete duplicates and multiples of smaller listed moduli. The list has $O(s^2)$ entries independent of $n$.
+
+The binary sequences satisfying~\eqref{nor} for $\Gs$ are obtained by successively toggling the vertices of a cycle of order $s+1$, read in reverse time as explained in \textbf{Section~\ref{symm}}. Defant, Joseph, Macauley and McDonough \cite{DJMM} studied the periods and enumeration of these sequences. In their terminology the feasible letter counts are
+\[
+       \alpha_S=B,\quad \alpha_L=q-B,\quad
+       \beta_D=p,\quad\beta_E=A-p ,
+\]
+and the scale is $P$. We give a direct proof of the counting formula in terms of the runs of a kernel. In \textbf{Section~\ref{symm}} we use their periods to bound the moduli needed to describe the effect of an arc deletion.
+
+\subsection{Runs and gaps}\label{runs}
+\begin{proof}[Proof of \textbf{Theorem~\ref{all}}]
+Lift the selected positions periodically to $\gZ$. There are no consecutive selections. They cannot alternate forever, since one of $s,s+1$ is even. Split them into maximal runs of selections spaced by two. Let run $i$ start at $x_i$, have $t_i\ge1$ selections and end at $y_i=x_i+2t_i-2$. Write the gap after it uniquely as
+\[
+                 x_{i+1}-y_i=2u_i+2-\delta_i,\qquad
+                 u_i\ge1,\quad\delta_i\in\{0,1\}.
+\]
+There are $b$ runs per turn, so $x_{i+b}=x_i+n$.
+
+Let $K$ denote the lifted set. The indicator $H$ of $K+s$ satisfies
+\[
+       H(z)=1\quad\Longleftrightarrow\quad
+       H(z+1)=0\quad\text{and}\quad z,z+1\notin K .
+\]
+Indeed, apply~\eqref{nor} at $z-s$. For $z\in K$ or $z+1\in K$ we have $H(z)=0$. Elsewhere $H(z)=1-H(z+1)$, so we can determine all remaining values by reading backwards from these forced zeros. In the gap after run $i$ it selects $x_{i+1}-2,x_{i+1}-4,\ldots,y_i+2-\delta_i$, one run of $u_i$ points. No other selections occur. The gap to the next such run is $2t_{i+1}+2-\delta_{i+1}$.
+
+Translation by $s$ preserves the order of the runs, so there is a fixed integer $h$ such that the new run after run $i$ is run $i-h$ shifted by $s$. Its end precedes $x_{i+1}$, and $s>0$, so $i-h\le i$ and $h\ge0$. Matching lengths, gaps and ends gives
+\begin{equation}\label{match}
+ u_i=t_{i-h},\qquad u_{i-h}=t_{i+1},\qquad
+ \delta_{i-h}=\delta_{i+1},\qquad x_{i+1}-x_{i-h}=s+2t_{i-h}.
+\end{equation}
+The first two identities give $t_{i-2h}=t_{i+1}$, and the third gives $\delta_{i-h}=\delta_{i+1}$. Thus $t$ and $\delta$ have periods $p=2h+1$ and $q=h+1$, respectively. Denote their sums over these periods by $A,B$. Summing
+$x_{j+1}-x_j=2t_j+2t_{j-h}-\delta_j$ from $i-h$ to $i$ and subtracting $2t_{i-h}$ gives
+\[
+       s=2\sum_{j=i-2h}^i t_j-\sum_{j=i-h}^i\delta_j=2A-B.
+\]
+Summing over a full turn gives $n=b(\frac{4A}{p}-\frac{B}{q})=\frac{bP}{pq}$.
+
+Conversely, take any such sequences also having period $b$ and define $u_i=t_{i-h}$. Starting at any $x_0$, the displayed spacing reconstructs the runs. The same sums prove the last identity in \eqref{match}, and periodicity gives the other three. The required new runs are thus exactly $K+s$, proving \eqref{nor}.
+
+A sequence with periods $p,b$ has period $d=\gcd(p,b)$, so its first $d$ terms sum to $\frac{Ad}{p}$. Similarly the first $e$ binary terms sum to $\frac{Be}{q}$. These integrality conditions amount to $b$ being a multiple of $\frac{p}{\gcd(p,A)}$ and $\frac{q}{\gcd(q,B)}$. Those two numbers are coprime, so by $n=\frac{bP}{pq}$ this is precisely $M\mid n$. The first $d$ terms of $t$ form a positive composition of $\frac{Ad}p$ into $d$ parts, and the first $e$ terms of $\delta$ form a binary word with $\frac{Be}q$ ones. These independent choices give the two binomial coefficients in~\eqref{count}. Mark a run start in $n$ possible positions and divide by $b$ to forget the mark. The order matching of the lifted runs determines $h$ uniquely, preventing double counting.
+\end{proof}
+
+\subsection{A conjecture of Ren and Yang}
+The following conjecture of Ren and Yang~\cite[Conjecture~2.1]{RY} follows from \textbf{Theorem~\ref{all}}.
+
+\begin{corollary}\label{tile}
+Let $s\ge3$ be odd, and let $k$ be a positive even integer with $k\le2\lfloor\frac{s+1}{4}\rfloor$. Whenever $ks+1$ divides $n$, the graph $\Gs$ has a kernel.
+\end{corollary}
+\begin{proof}
+Take $h=\frac k2-1$ and $B=1$ in~\eqref{parameters}. Then $p=k-1$, $q=\frac k2$ and $A=\frac{s+1}{2}\ge k$. Hence $P=2sq+B=ks+1$ and $M\mid P\mid n$. The assertion follows from \textbf{Theorem~\ref{all}}.
+\end{proof}
+
+For $n=P$, these parameters give $b=pq$, $d=p$ and $e=q$ in~\eqref{count}. Their contribution to the number of kernels is therefore
+\[
+ \frac{P}{pq}\binom{A-1}{p-1}\binom q1
+   =\frac{P}{A}\binom{A}{k-1}.
+\]
+We also give a direct construction accounting for the same number of kernels modulo $m=ks+1$. Taking their full inverse images gives kernels modulo any multiple of $m$, since the jumps are preserved by reduction modulo $m$. Multiply the labels modulo $m$ by $-k$. This is a bijection and changes the jumps $1,s,s+1$ into
+\[
+                              -k,\quad 1,\quad 1-k .
+\]
+Use $A=\frac{s+1}{2}$ consecutive tiles on the circle. Exactly $k-1$ have length $2k-1$ and the others have length $2k$, in any order. This is possible since $k\le A$ and $2kA-(k-1)=m$. For every tile starting at $x$, select
+\[
+                           x,\ x+2,\ \ldots,\ x+k-2 .
+\]
+These selected points are independent. Differences within a tile are even and at most $k-2$, and the gap to the next selected block is at least $k+1$. The block together with its predecessors of jump $1$ covers $[x-1,x+k-2]$. Its predecessors of jumps $-k,1-k$ cover $[x+k-1,x+2k-2]$. These intervals together cover the entire circle as $x$ ranges over the tile starts.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.825cm,y=1cm]
+\foreach \i in {0,...,15}{\node[lab,below] at (\i,-.15) {\scriptsize \i};\node[draw=linecolor,circle,inner sep=1.8pt] at (\i,0){};}
+\foreach \i in {0,2,7,9,15}{\node[hot] at (\i,0){};}
+\draw[col] (-.32,.43)--(6.64,.43);\draw[edge] (6.73,.43)--(14.65,.43);
+\node[txt] at (3.1,.8){Length 7};\node[lab] at (10.7,.8){Length 8};
+\draw[col] (-1,-.78)--(-1,-.95)--(6,-.95)--(6,-.78);
+\draw[edge] (6,-1.07)--(6,-1.24)--(13,-1.24)--(13,-1.07);
+\draw[col] (14,-.78)--(14,-.95)--(15.7,-.95);
+\node[lab,below] at (-1,-.15){\scriptsize $-1$};\node[draw=linecolor,circle,inner sep=1.8pt] at (-1,0){};
+\end{tikzpicture}
+\caption{The choice $k=4$. Filled points are selected. Each start $x$ covers the interval from $x-1$ through $x+6$. At the join of two tiles, the new block covers the position immediately preceding it.}
+\end{figure}
+
+For a fixed starting point these tile orders give $\binom{A}{k-1}$ distinct kernels. The starts are recovered by identifying the gaps greater than two. If all starting points are allowed and the mark is removed, the number of distinct kernels constructed modulo $m$ is $\frac mA\binom{A}{k-1}$.
+
+\section{Single-Arc Deletions}
+
+\subsection{A criterion for arbitrary jump sets}
+Fix a finite nonempty set $S$ of positive jumps and put $r=\max S$. The orders considered are all $n>r$. The following lists depend only on $S$. They describe all orders simultaneously, as sought in the circulant questions in \cite{BJ,G}.
+
+A window $Y=(y_1,\ldots,y_r)$ is \emph{legal} if two ones never lie at a distance in $S$. On the set $\win$ of legal windows define the update
+\[
+   F(Y)=(\ind_{\{y_j=0\ \forall j\in S\}},y_1,\ldots,y_{r-1}).
+\]
+It preserves legality. Let $\mathcal L$ be the multiset of cycle lengths of this map, one entry per cycle. For a jump $j\in S$ consider legal $Y$ whose only one in positions from $S$ occurs at $j$. Set
+\begin{equation}\label{alter}
+         X=(1,y_1,\ldots,y_{r-1}),\qquad Z=F^{r-1}(X).
+\end{equation}
+Use the same update formula on intermediate windows even if they are not legal. After $r-1$ such updates, only the first bit of $X$ remains. In every pair of positions of $Z$, the earlier bit was therefore inserted by an ordinary update, which prevents two ones at a distance in $S$. Thus $Z$ is legal. For each such $Y$ record
+\[
+                  \mathcal R(Y)=\{m\ge1:F^m(Z)=Y\}.
+\]
+These sets are empty, singletons or one arithmetic progression each. Iterate from $Z$ to the first repeated window to obtain them.
+
+\begin{theorem}\label{general}
+The number of kernels of $\Dg(S)$ is $\sum_{L\in\mathcal L:\, L\mid n} L$. If this is zero, the number after deleting $0\to j$ equals the number of eligible $Y$ for $j$ with $n-r\in\mathcal R(Y)$. Hence the locally arc-minimal kernelless orders are exactly those avoiding multiples of every $L$ and belonging, for each jump, to the union of its shifted lists $r+\mathcal R(Y)$.
+\end{theorem}
+\begin{proof}
+Read the unknown indicator backwards around the circle. Given entries $1,\ldots,r$, \eqref{nor} determines entry $0$ and then all earlier entries. Closing the window after $n$ steps is necessary and sufficient. On the unaltered circle the possible initial states are exactly the fixed points of $F^n$.
+
+In the kernelless case a kernel after deletion must contain both $0$ and $j$, and no other out-neighbor of $0$. The window $Y$ on $1,\ldots,r$ is legal since none of these positions is $0$. The first update is forced to give $X$. After $r$ total steps the state is $Z$, leaving exactly $n-r$ ordinary updates. A return gives a consistent assignment on the circle satisfying every equation, with the specified change at $0$. Distinct starting windows give distinct kernels. Translation handles the other tails.
+\end{proof}
+
+\subsection{Congruences for three jumps}\label{symm}
+In fact the following simplification holds whenever $H=S\setminus\{r\}$ is invariant under $j\mapsto r-j$. On $\win$ the update $F$ is then a permutation. Indeed, given an output $(x,y_1,\ldots,y_{r-1})$, suppose $y_j=1$ for some $j\in H$. Legality gives $x=0$ and forces the old last bit to be zero by symmetry. Otherwise the old last bit must be $1-x$, which is legal. This gives a unique predecessor.
+
+For $S=\{1,s,s+1\}$, the legal windows represent precisely the independent sets of the undirected cycle of length $r=s+1$. One update toggles the last position if neither neighbor is selected, then rotates the result. Thus successive updates in a stationary frame toggle one vertex after another around the cycle. This is the relation with \cite{DJMM} used in \textbf{Section~\ref{ordinary}}.
+
+\begin{theorem}\label{tripledef}
+For each $s\ge2$, construct three lists as follows. Number positions along each cycle of $F$ in the forward direction from zero. For each eligible $Y$ for jump $j$, compute $Z$ by \eqref{alter}. If $Y$ and $Z$ are in the same cycle, with positions $u,v$ and cycle length $L$, enter in list $j$ the congruence
+\begin{equation}\label{congr}
+                          n\equiv s+1+u-v\pmod L .
+\end{equation}
+Discard all other windows. Then $\Gs$ is a counterexample to Duchet's conjecture if and only if
+\begin{enumerate}[label=(\roman*)]
+\item none of the moduli $M$ of \textbf{Theorem~\ref{all}} divides $n$,
+\item $n$ satisfies at least one congruence from each of the three lists.
+\end{enumerate}
+Each modulus $L$ is at most $(2s+1)\lfloor\frac{s+2}{3}\rfloor$. The conditions have no exceptional initial interval for $n>s+1$.
+\end{theorem}
+\begin{proof}
+The return condition in \textbf{Theorem~\ref{general}} is precisely \eqref{congr} because $F$ is a permutation. The graph is connected by the unit jump. To bound $L$, read one full cycle as a periodic indicator on $\gZ$, using any multiple of $L$ larger than $r$ to apply \textbf{Section~\ref{runs}}. The sequences $t,\delta$ have a common period $pq$, so $pq$ runs advance the indicator by $P$ positions. Its minimal period is $L$, since the bits determine the windows and conversely. Hence $L\mid P$ and $P=2sq+B\le(2s+1)\lfloor\frac{s+2}{3}\rfloor$.
+\end{proof}
+
+For fixed $s$ this class is either empty or infinite. Indeed, adding a common multiple of all the moduli to any admissible order preserves every congruence and nondivisibility condition. Generating the lists can use exponentially many windows in $s$. After duplicate removal the individual congruence lists have polynomial size, by the bound on $L$.
+
+\subsection{The jumps 1, 7 and 8}
+\begin{corollary}\label{seven}
+For $n>8$, $G_{n,7}$ is locally arc-minimal kernelless if and only if
+\[
+                       n\equiv 43,\ 194,\ 299 \pmod{435}.
+\]
+In these three cases the counts after deletion of a fixed arc of jump $1,7,8$ respectively are $(1,1,3)$, $(3,1,2)$ and $(3,2,1)$.
+\end{corollary}
+\begin{proof}
+For a short verifiable calculation encode $Y$ by $\sum_{i=1}^8 y_i2^{i-1}$. The update doubles this number modulo $256$ and adds one if none of bits $0,6,7$ was set, numbering bits from zero. The legal states form the following three cycles in update order.
+\begin{center}\small
+\begin{tabular}{rl}
+\toprule
+$L$ & Window codes\\\midrule
+3 & $36,73,146$\\
+15 & $0,1,2,5,10,21,42,85,170,84,168,80,160,64,128$\\
+29 & $4,9,18,37,74,148,40,81,162,68,136,16,33,66,132,$\\
+   & $8,17,34,69,138,20,41,82,164,72,144,32,65,130$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These $47$ distinct states exhaust the possibilities. Splitting according to the first bit gives a path on seven or five vertices, with $34$ or $13$ independent sets. For each eligible state, first double modulo $256$ and add one unconditionally. Apply seven ordinary updates and compare the positions of the two states. The resulting residues in \eqref{congr} are below. A superscript in parentheses records multiplicity greater than one.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Deleted jump & Modulo $15$ & Modulo $29$\\\midrule
+1 & $14^{(3)}$ & $14,\ 15^{(4)}$\\
+7 & $13$ & $9^{(2)},\ 20$\\
+8 & $2,\ 14$ & $14^{(3)},\ 20,\ 24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No entry comes from the three-cycle. The original graph is kernelless when $3\nmid n$ and $29\nmid n$. The first two rows require different residues if using the same column. In the order (modulo $15$, modulo $29$), the third row leaves exactly $(13,14),(14,20),(14,9)$. Combining these pairs proves the assertion, including the counts.
+\end{proof}
+
+Ren and Yang \cite[Theorem~2.6]{RY} proved the progression $43+435k$, extending the original example of \cite{AFG}. The calculation gives both additional progressions and necessity. The same test gives exactly $447,753$ modulo $1360$ for $s=8$ and no counterexamples for $2\le s\le6$ or $s=10$. The latter calculations are included in the accompanying tables.
+
+\section{Finite Computations}
+The proof of \textbf{Corollary~\ref{seven}} gives the calculation for $s=7$ in full. The following commands reproduce examples of the counting and deletion formulas for two, three and arbitrary fixed jumps.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Command following \texttt{python kernels.py} & Output\\\midrule
+\texttt{two 11 4 8} & Normalization and effective deletions\\
+\texttt{count 299 7} & Ordinary kernel count via runs\\
+\texttt{tile 11 6} & A kernel of $G_{67,11}$\\
+\texttt{tables 7} & Residues with multiplicities and sample states\\
+\texttt{three 194 7} & Actual kernels after the three deletions\\
+\texttt{general 43 1 7 8} & The independent return-list implementation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A subset enumeration in \texttt{verify.py} checked all $560$ unordered two-jump inputs with $3\le n\le16$, including deletion of a vertex when there was no kernel. It separately checked all $2{,}035$ pairs $(n,S)$ with $\max S\le9$ and $\max S<n\le12$, and $105$ triples of the prescribed form through order $17$. For larger instances we compared \eqref{count} with the cycle counts in \textbf{Theorem~\ref{general}} in $3{,}760$ tests. For $n=43,194,299$ the saved deletion witnesses were checked after translation to every possible tail.
+
+The criterion in \textbf{Theorem~\ref{general}} concerns deletion of one arc at a time. Its running time depends on the largest jump, since it enumerates legal windows of that length.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{AFG} A. Apartsin, E. Ferapontova and V. Gurvich, \href{https://www.sciencedirect.com/science/article/pii/S0012365X97818304}{A circular graph --- counterexample to the Duchet kernel conjecture}, \emph{Discrete Math.} \textbf{178} (1998), 229--231, Remark~1.
+\bibitem{BG} E. Boros and V. Gurvich, \Doi{10.1016/j.disc.2008.10.020}{Vertex- and edge-minimal and locally minimal graphs}, \emph{Discrete Math.} \textbf{309} (2009), 3853--3865.
+\bibitem{G} V. Gurvich, \href{https://rutcor.rutgers.edu/~gurvich/cnj.pdf}{Open problems and conjectures}, February 10, 2010, Section~4.8.
+\bibitem{GN} V. Gurvich and M. Naumova, \href{https://arxiv.org/abs/2306.10948}{More on discrete convexity}, arXiv:2306.10948, Section~2.9.2.
+\bibitem{RY} X. Ren and W. Yang, \href{https://ccj.pku.edu.cn/Article/DownLoad?id=235075257&type=ArticleFile}{The kernel in special directed circular graphs}, \emph{Adv. Math. (China)} \textbf{48} (2019), 137--144 (Chinese). See also the \Doi{10.3868/s140-DDD-025-0010-x}{English article}, \emph{Front. Math. China} \textbf{20} (2025), 109--119.
+\bibitem{DJMM} C. Defant, M. Joseph, M. Macauley and A. McDonough, \Doi{10.5802/alco.386}{Torsors and tilings from toric toggling}, \emph{Algebr. Comb.} \textbf{7} (2024), 1695--1729, Sections~2--3.
+\bibitem{BJ} J. Bang-Jensen and G. Gutin, \emph{Digraphs: Theory, Algorithms and Applications}, second edition, Springer, 2009, Problem~3.8.5.
+\end{thebibliography}
+\end{document}

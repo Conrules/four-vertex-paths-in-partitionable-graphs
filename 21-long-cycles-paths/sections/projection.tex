@@ -1,0 +1,467 @@
+\section{Alternating paths and two projections}\label{sec:projection}
+
+We continue to use block capacity one. By \textbf{Lemma~\ref{lem:retgroups}}
+the total mass of repetitions between retained groups is small.
+We first show that, after removing atoms of total mass \(O(E)\),
+each pair from different groups has exactly one meeting
+involving a center. The resulting incidence graph contains
+long paths. These paths give a lower bound on the number of
+\(Q\) positions. For the upper bound we use two projections,
+one of rank \(O(q)\) and the other of rank \(O(E)\).
+
+\subsection{Exact numbers of visits}
+
+Call a center block large if \(s_B\ge.2\) and small otherwise.
+There are \(O(q)\) large center blocks by \textbf{Lemma~\ref{lem:fewothers}}.
+Write \(R,V\) for the center and full block incidence matrices
+on large center blocks, and \(R',I'\) for the center and leaf
+incidence matrices on small center blocks. Let \(Q\) count all
+middle positions. In a small center block add its centers to its
+\(Q\) label, and leave all other labels unchanged. Denote the
+resulting incidence matrix by \(Z\). Put
+\[
+ h_x^0=\sum_y D^0_{xy}w_y,\qquad \lambda=10^{-3}.
+\]
+Here \(D^0\) and the retained groups are as in \textbf{Lemma~\ref{lem:retgroups}}.
+Subscripts on incidence matrices restrict their rows.
+
+\begin{lemma}\label{lem:exactvisits}
+There is a subset \(T\) of the union of the retained groups such that
+\[
+ \sum_{x\notin T}(1+m_x)w_x=O(E),\qquad
+ D^0_{TT}=Q_T Q_T^\T=Z_T Z_T^\T,\qquad \dim\ker R_T=O(E).
+\]
+Every group meeting \(T\) has mass at least \(.05\) there.
+Its members in \(T\) visit the same number of center blocks
+of each other surviving group, counting visits in any role.
+No member of \(T\) is a leaf of a small center block, and
+\(h_x^0\le\lambda\) throughout \(T\).
+\end{lemma}
+\begin{proof}
+Remove from the retained groups the atoms with \(h_x^0>\lambda\)
+and the leaves of small center blocks. Drop groups of remaining
+mass less than \(.1\). The mass of atoms with \(h_x^0>\lambda\) is at most
+\(w^\T D^0w/\lambda\), and the total leaf mass in small
+center blocks is \(O(E)\). Each group we drop had mass at
+least \(.23\) and hence lost at least \(.13\) before being
+dropped. Thus only \(O(E)\) such groups are dropped. By
+\textbf{Lemma~\ref{lem:nearmasses}} and \textbf{Lemma~\ref{lem:retgroups}}, the total mass lost,
+including atoms originally outside the retained groups, is
+\(O(E)\) even when counted with center multiplicity.
+
+Write \(s_i\) for the current mass of group \(i\) and
+\(\mu_i(x)=w_x/s_i\) for its conditional distribution.
+Let \(a_{xj}\) count visits of \(x\) to the center blocks of
+group \(j\) and let \(c_{ij}\) count common center blocks.
+Write \(A_{ij},V_{ij}\) for the mean and variance of \(a_{xj}\)
+under \(\mu_i\), and \(H_i=\sum_{x\in i}w_xh_x^0\).
+Restrict the positive semidefinite matrix
+\[
+              \diag(h_x^0/w_x)-D^0+QQ^\T
+\]
+to the remaining atoms. Positivity follows by the square
+difference in \textbf{Lemma~\ref{lem:trace}}. Within a group the atoms have the same center blocks, so
+\(D^0_{xy}=(QQ^\T)_{xy}\). Thus the diagonal blocks consist
+only of the displayed diagonal terms. For \(x\in i\) and
+\(y\in j\), \(i\ne j\), there are \(a_{xj}+a_{yi}-c_{ij}\)
+meetings involving a center, since a common center block is
+counted twice. By \eqref{eq:matrixD}, the \(xy\) entry across
+distinct groups is therefore \(1+c_{ij}-a_{xj}-a_{yi}\). It follows that
+\begin{align}
+ |1+c_{ij}-A_{ij}-A_{ji}|
+   &\le\sqrt{H_iH_j}/(s_i s_j)\le10\lambda,\label{eq:visitmean}\\
+ \sum_{i\ne j}s_i V_{ij}
+   &\le\lambda H_j/s_j^2.\label{eq:visitvar}
+\end{align}
+Indeed, the compression to \(\mu_i,\mu_j\) has diagonal
+entries \(H_i/s_i^2,H_j/s_j^2\). Its determinant is
+nonnegative, and \(H_i\le\lambda s_i\), \(s_i\ge.1\), giving
+\eqref{eq:visitmean}. For \eqref{eq:visitvar}, increase the
+diagonal outside \(j\) to \(\lambda/w_x\). Use the test vector
+equal to \(\mu_j\) on \(j\) and to
+\(w_x(a_{xj}-A_{ij})/\lambda\) on each other group \(i\).
+These latter subvectors have sum zero, so their mutual cross
+terms vanish. Each contributes \(s_iV_{ij}/\lambda\) to
+the diagonal part and \(-2s_iV_{ij}/\lambda\) to the cross
+terms with \(j\). The resulting quadratic form is therefore
+\(H_j/s_j^2-\sum_{i\ne j}s_i V_{ij}/\lambda\ge0\).
+
+In particular \(V_{ij}\le100\lambda^2\). If an integer-valued variable has mean with fractional part
+\(t\), subtract the integer part of the mean and use
+\(r(r-1)\ge0\) for every integer \(r\). Its variance is at
+least \(t(1-t)\ge\min\{t,1-t\}/2\). Thus the nearest integer
+\(n_{ij}\) to \(A_{ij}\) is unique and satisfies
+\(|n_{ij}-A_{ij}|\le2V_{ij}\). By \eqref{eq:visitmean},
+the integers \(n_{ij}+n_{ji}\) and \(1+c_{ij}\) differ by
+at most \(10\lambda+400\lambda^2<1\), so they are equal. The mass in
+\(i\) with \(a_{xj}\ne n_{ij}\) is at most
+\(s_i(V_{ij}+4V_{ij}^2)\le2s_iV_{ij}\). By \eqref{eq:visitvar}
+the exceptional mass summed over all targets is at most
+\(200\lambda\sum_jH_j=O(E)\). Delete these exceptions, and
+then the groups of remaining mass below \(.05\), to obtain
+\(T\). Between distinct groups, visits now give exactly one
+meeting involving a center. Within a group the number of
+such meetings is its number of centers. This proves the matrix
+identities since the centers of retained groups are in large
+blocks.
+
+Pick one representative from each group in \(T\), and restrict
+\(R,V\) to them to get \(R_0,V_0\). Then
+\begin{equation}\label{eq:repidentity}
+ R_0V_0^\T+V_0R_0^\T-R_0R_0^\T
+       =\one\one^\T+\diag(\one_{\rm double}),
+\end{equation}
+where the diagonal marks the double-center groups. Testing on
+\(\ker R_0^\T\) shows that the coefficients of all double-center
+groups vanish there. The remaining rows of \(R_0\) are distinct coordinate
+vectors, one for each surviving single-center group. Their
+coefficients also vanish, so \(R_0\) has full row rank.
+
+Draw each double-center group as an edge joining its two
+center blocks. The graph is simple, has maximum degree two
+and uses none of the single-center columns, since the original
+masses were at least \(.23\) and \(.4\), respectively. An even
+cycle is impossible by the alternating row dependence. There
+are \(O(E)\) unused large blocks by the discarded center mass.
+There are also \(O(E)\) degree-one vertices. Each is a selected
+block of \sref{sec:near} and its one incident group had mass
+at most \(.26\). The remaining \(.24\) or more of the capacity
+\(1/2\) is accounted for by \(1/2-p_B\) and discarded double
+centers, with total \(O(E)\) by \eqref{eq:nearV}. Each nontrivial component is a path or an odd cycle. A path
+has one more vertex than edge, while an odd cycle has equally
+many vertices and edges. Including the unused columns and the
+single-center columns, we obtain
+\(\dim\ker R_T=\dim\ker R_0=O(E)\), as required.
+\end{proof}
+
+\subsection{A lower bound from paths}
+
+A color has at most one surviving single-center group.
+Two different groups centered in that color could not meet
+via a center. Call the colors without such a group exceptional. There are \(O(E)\) of them by \eqref{eq:nearU}
+and the mass removed in \textbf{Lemma~\ref{lem:exactvisits}}. For a
+nonexceptional color \(i\) write \(U_i\) for its surviving
+single-center group and \(P_i\) for its center block. The
+members of \(U_i\) need not be anchors.
+
+There are \(2q+O(E)\) edges in the graph of
+\textbf{Lemma~\ref{lem:exactvisits}}. Indeed \(\sum_Bp_B=2w(V)=q+O(E)\)
+in the notation of \sref{sec:near}, so \eqref{eq:nearV} gives
+\(2q+O(E)\) selected blocks. Only \(O(E)\) of these have no
+surviving edge, by the lower cutoff for \(p_B\) and the discarded
+mass. The degree-one bound proves the count.
+No edge can have two nonexceptional colors \(i,j\).
+Indeed, denote its blocks by \(A_i,A_j\). By the original
+group masses, \(A_i\ne P_i\) and \(A_j\ne P_j\). To meet the
+edge group via a center, each member of \(U_i\) must belong
+to \(A_j\), and similarly each member of \(U_j\) must belong
+to \(A_i\). Then no pair from \(U_i,U_j\) can meet via a
+center, contrary to \textbf{Lemma~\ref{lem:exactvisits}}.
+
+The two blocks of an edge have combined mass on \(T\) at least
+\(w(T)-(k-2)/2=q/2-O(E)\), since a member meets all of \(T\)
+via centers and each other color supplies at most \(1/2\).
+Likewise a block \(P_i\) has mass at least \(q/2-O(E)\).
+Delete all edges incident with a block of an exceptional
+color having mass at least \(q/10\). Since \(n\le k\), there
+are at most \(10k/q\) such blocks per exceptional color.
+The degree bound therefore limits the number of deleted edges
+to \(O(E)\). Each
+remaining edge joins an exceptional-color block \(F\) to a
+block \(A_i\) of a nonexceptional color of mass greater than
+\(.35q\). The latter block is unique in its color among such
+endpoints by the bound on \(P_i\). Drop also all edges at \(A_i\)
+if color \(i\) has a large center block besides \(P_i,A_i\).
+There are only \(O(E)\) such additional blocks. Each is unused
+by the surviving groups or has lost all its incident edges in
+the first deletion.
+
+Every remaining edge joins a block of an exceptional color
+to one of a nonexceptional color. Thus the remaining graph is
+bipartite, and it contains no even cycle, so its nontrivial
+components are paths. Each deleted edge creates at most two
+new endpoints. By the degree-one bound there are only \(O(E)\)
+such paths. Regard
+each internal \(F\) between \(A_i,A_j\) as a step from \(i\)
+to \(j\) along an orientation of its path. Ignoring unpaired
+end edges gives \(q+O(E)\) steps, with no repeated edge.
+For a color \(i\) on these paths, the only large center
+blocks are \(P_i,A_i\). Every member of \(T\) outside
+\(P_i\cup A_i\) must therefore be a \(Q\) in color \(i\),
+since a member of \(T\) is neither a center nor a leaf of
+a small center block.
+
+\begin{lemma}\label{lem:pathpositions}
+Suppose \(K\to\infty\), \(KE=o(q)\), and \(G\subseteq T\)
+satisfies \(w(T\setminus G)=o(q)\). Then
+\[
+                    \sum_{x\in G}w_x\ell_x=\Omega(qK).
+\]
+\end{lemma}
+\begin{proof}
+Choose representatives as in \eqref{eq:repidentity}. Use
+\(\mathbf e_g\) for a group coordinate vector and
+\(\mathbf f_B\) for a block coordinate vector. For a segment
+of \(t\) consecutive steps from \(a\) to \(b\), let \(d\) be
+the sum, over its steps \(i,F,j\), of
+\[
+ \mathbf e_{U_i}+\mathbf e_{(A_i,F)}
+             -\mathbf e_{U_j}-\mathbf e_{(A_j,F)} .
+\]
+The intermediate single-center terms cancel. Thus \(d\)
+has \(2t\) double-center and two single-center entries of
+absolute value one, all others zero. Also
+\[
+ \one^\T d=0,\qquad
+ R_0^\T d=\mathbf f_{P_a}+\mathbf f_{A_a}
+                         -\mathbf f_{P_b}-\mathbf f_{A_b}.
+\]
+Set \(L_i=\one-V_{0,P_i}-V_{0,A_i}\). Testing
+\eqref{eq:repidentity} on \(d\), the constant matrix contributes
+zero and the double-center diagonal contributes \(2t\).
+The four endpoint blocks are distinct, so
+\(\|R_0^\T d\|^2=4\). Thus \(2d^\T V_0 R_0^\T d=2t+4\), or
+\begin{equation}\label{eq:telescoping}
+                        d^\T(L_b-L_a)=t+2.
+\end{equation}
+The two single-center entries contribute at most two. Hence
+at least \(t\) of the positions of the \(2t\) double-center
+representatives in the two endpoint colors must be \(Q\)'s.
+
+Cut each path into disjoint runs of \(h=\lfloor K\rfloor\)
+steps and discard its last incomplete run. This keeps
+\(q+o(q)\) steps since \(KE=o(q)\). In each run sum the last
+bound over all subsegments to obtain
+\(\sum_{t=1}^h t(h+1-t)=h(h+1)(h+2)/6\).
+A given endpoint color can be the left or right endpoint
+of at most \(h\) subsegments in either direction. Thus a
+given double-center group and endpoint color are counted
+together at most \(2h\) times. The run therefore forces at
+least \((h+1)(h+2)/12\) distinct positions. No double-center group occurs in two runs.
+Only \(o(q)\) groups have remaining mass below \(.025\)
+in \(G\), and each can cost at most \(h+1\) positions. The total loss is \(o(qh)\), whereas the
+\((q+o(q))/h\) runs force \(\Omega(qh)\) positions. In each
+remaining group choose a representative in \(G\) with the
+fewest \(Q\) positions, and choose the other representatives
+arbitrarily. All members in \(G\) of each remaining group
+have at least as many \(Q\) positions as this representative.
+Multiplying the lower bound by \(.025\) gives
+\(\sum_{x\in G}w_x\ell_x=\Omega(qK)\).
+\end{proof}
+
+\subsection{A bound on the mass of middle positions}
+
+For a set \(A\), let \(W_A=\diag(\sqrt{w_x}:x\in A)\). A tilde
+on an incidence matrix indicates left multiplication by the
+corresponding \(W_A\). For a matrix of contacts we multiply
+on both sides by the corresponding weight matrices. We use
+\(\|\cdot\|\) for the Euclidean operator norm.
+
+Take \(G\subseteq T\) on which \(h_x^0\le\alpha=o(1)\).
+Assume that every group \(i\) meeting \(G\) has mass
+\(s_i=w(G\cap i)\ge.025\) there. We sum over these groups.
+Let \(P_0\) be the orthogonal projection onto the orthogonal
+complement of the span of the weighted group indicators
+\(W_G\one_i\) on \(G\).
+Write
+\[
+ b_{iB}=\sum_{x\in G\cap i}w_x Z_{xB},\quad
+ g_B=\sum_i b_{iB},\quad a_i=\sum_B b_{iB},\quad M=\sum_i a_i .
+\]
+By \textbf{Lemma~\ref{lem:exactvisits}} and the weighted row bound,
+\begin{equation}\label{eq:gcols}
+ \|\widetilde Z_G\|^2\le\alpha,\quad \max_B g_B\le\alpha,\quad
+ \sum_B b_{iB}^2\le\alpha s_i,\quad
+ \sum_B g_B^2\le w^\T D^0w=O(E).
+\end{equation}
+For the second inequality take a column norm, and for the
+third apply the adjoint to \(W_G\one_i\). For any partition
+of all atoms into \(X,J\), set
+\[
+ C_{GX}=Z_G Z_X^\T-D^0_{GX},\qquad
+ W=\|P_0\widetilde C_{GX}\|_{\rm F}^2,\qquad
+ L_J=\sum_B g_B\sum_{y\in J}w_y Z_{yB}.
+\]
+
+\begin{lemma}\label{lem:absorb}
+For sufficiently large \(q\), \(M=O(W+L_J+E+\alpha q)\).
+\end{lemma}
+\begin{proof}
+Put
+\[
+ Y_i=\{y\in X:\textstyle\sum_B b_{iB}Z_{yB}\ge s_i/2\},
+ \qquad y_{iB}=\sum_{y\in Y_i}w_y Z_{yB}.
+\]
+Each label has mass at most one, so
+\[
+ \frac{s_i}{2}w(Y_i)\le\sum_B b_{iB}y_{iB}\le a_i,
+ \qquad w(Y_i)\le80a_i .
+\]
+For \(y\in X\setminus Y_i\), the weighted mean \(r\) of
+\(C_{xy}\) over \(x\in G\cap i\) is at most
+\(\sum_B b_{iB}Z_{yB}/s_i<1/2\) since \(D^0\) is nonnegative.
+For an integer \(v=C_{xy}\) we have \(v\le4(v-r)^2\).
+Indeed, this is immediate for \(v\le0\), and for \(v\ge1\)
+we have \(v-r\ge v/2\). Since \(P_0\) subtracts the weighted
+group means before multiplication by the square roots of the
+weights, the sum of \(w_xw_y(v-r)^2\) is at most \(W\).
+The corresponding sum for \(D^0_{xy}\) is \(O(E)\) by
+\textbf{Lemma~\ref{lem:retgroups}}.
+Consequently the total mass of label contacts from these
+groups to their respective \(X\setminus Y_i\), counting
+multiplicity and both weights, is at most \(4W+O(E)\).
+
+By \eqref{eq:Omega}, the loss \(t_B(1-s_B-t_B)\ge s_B t_B\)
+bounds the \(Q\) mass in large center blocks by \(O(E)\).
+It also gives \(O(E)\) total \(Q\) mass where \(s_B+t_B<.5\).
+For every remaining label the total mass is at least \(.5\).
+In a small center block the label includes the centers by
+definition of \(Z\), and in a pure block all atoms are middle
+vertices. If \(y_{iB}<.25\), then at least \(.25\) of this
+mass lies in \(J\) or \(X\setminus Y_i\). Otherwise
+\(1\le16y_{iB}^2\). Multiplying these bounds by \(b_{iB}\)
+and summing gives
+\begin{equation}\label{eq:primary}
+           M\le O(E)+4(L_J+4W)+16\sum_{i,B}b_{iB}y_{iB}^2 .
+\end{equation}
+
+For each ordered pair with a common label, including self-pairs,
+fix one such label as primary, independently of \(i\). Split
+\(y_{iB}^2=t_{iB}+e_{iB}\) by whether \(B\) is primary or
+additional for the pair. We have \(0\le t_{iB}\le1\) and
+\(\sum_B t_{iB}\le w(Y_i)^2\). Thus
+\[
+ \sum_{i,B} b_{iB}t_{iB}
+ \le\sum_i\sqrt{\sum_B b_{iB}^2}\sqrt{\sum_B t_{iB}^2}
+ \le80\sqrt{\alpha}\, M .
+\]
+For each additional label the sum of its coefficients across
+groups is at most \(g_B\le\alpha\). A pair \(y,z\) has at
+most \(D_{yz}\) additional labels. We obtain
+\(\sum_{i,B} b_{iB}e_{iB}\le\alpha w^\T D w=O(\alpha q)\)
+by \textbf{Lemma~\ref{lem:retgroups}}. Substitute in \eqref{eq:primary}
+and absorb the term \(O(\sqrt{\alpha})M\).
+\end{proof}
+
+\subsection{Two projections and the choice of exponents}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:power}}]
+Suppose it fails. Choosing the proposed constant successively
+equal to \(1,1/2,1/3,\ldots\) and increasing \(q\) strictly,
+we obtain a sequence as in \sref{sec:near} with
+\(E=o(q^{10/11})\). Put
+\[
+ K=q^{1/11},\qquad \alpha=K^{-1}\sqrt{E/K^{10}}=o(K^{-1}).
+\]
+Delete from \(T\) the atoms with \(h_x^0>\alpha\) and drop
+groups of remaining mass below \(.025\). These deletions
+cost \(O(E/\alpha)=o(q)\) by \textbf{Lemma~\ref{lem:retgroups}} and \textbf{Lemma~\ref{lem:exactvisits}}.
+Indeed \(E/\alpha=K^6\sqrt E=o(K^{11})\), since \(q=K^{11}\)
+and \(E=o(K^{10})\). The resulting \(G\) satisfies the
+assumptions of \textbf{Lemma~\ref{lem:absorb}}. Since \(KE=o(q)\) and \(Z_G=Q_G\),
+\textbf{Lemma~\ref{lem:pathpositions}} gives
+\begin{equation}\label{eq:pathlower}
+                         M=\Omega(qK)=\Omega(K^{12}).
+\end{equation}
+Set
+\[
+ X=\{x:h_x^0\le K^3,\ m_x\le K^3\},\quad J=X^{\rm c},\quad
+ H=\{y\in X:h_y^0>K^2\},\quad X_0=X\setminus H .
+\]
+We have \(w(J)=O(E/K^3)=o(K^7)\) and \(w(H)=O(E/K^2)=o(K^8)\).
+The sum of squares of the label masses on \(J\) is at most
+\(w(J)^2+w_J^\T D_{JJ}w_J\) since each common label gives
+one meeting. The group terms removed from \(D\) to get \(D^0\)
+contribute at most \(w(J)\). By \eqref{eq:gcols},
+\begin{equation}\label{eq:labelJ}
+ L_J\le O(\sqrt E)\sqrt{w(J)^2+O(E)+w(J)}=o(K^{12}).
+\end{equation}
+
+Write \(B_*=D-D^0\). For any row set \(Y\subseteq X\),
+\eqref{eq:matrixD} and the absence of small-block centers
+and leaves on \(G\) give
+\begin{equation}\label{eq:GX}
+ C_{GY}=\one_G\one_Y^\T-R_GV_Y^\T-V_GR_Y^\T+
+                         R_GR_Y^\T+(B_*)_{GY}.
+\end{equation}
+The subscripts on the two constant columns indicate the
+underlying sets. Write
+\(A_Y=R_YV_Y^\T+V_YR_Y^\T-R_YR_Y^\T\). For an orthogonal
+projection \(P\) on the space indexed by \(Y\), taking a
+trace in the contact identity gives
+\begin{equation}\label{eq:labelP}
+ \begin{aligned}
+ \|P\widetilde Z_Y\|_{\rm F}^2
+  ={}&\tr(P\widetilde D_{YY})+\|PW_Y\one\|^2
+  -\tr(P\widetilde A_Y)-2\tr((\widetilde I'_Y)^\T P\widetilde R'_Y)\\
+  \le{}&\tr(P\diag(h^0|_Y))-\tr(P\widetilde A_Y)+O(E+w(Y)).
+ \end{aligned}
+\end{equation}
+Indeed the two small-block squared Frobenius norms are \(O(E)\)
+by \textbf{Lemma~\ref{lem:nearmasses}}, and
+\(\widetilde D^0_{YY}\preceq\diag(h^0|_Y)\).
+The trace of the weighted group terms is at most \(w(Y)\).
+Weighted Cauchy--Schwarz on each row gives
+\[
+ (\widetilde D^0_{GY})^\T\widetilde D^0_{GY}
+                  \preceq\alpha\diag(h^0|_Y),
+\]
+using the bounds \(\alpha\) on the weighted row sums and
+\(h_y^0\) on the weighted column sums. Thus whenever
+\(P_0\widetilde C_{GY}=P_0\widetilde C_{GY}P\), we have
+\begin{equation}\label{eq:crossnorm}
+ \|P_0\widetilde C_{GY}\|_{\rm F}^2
+ \le2\alpha\big(\|P\widetilde Z_Y\|_{\rm F}^2+
+                         \tr(P\diag(h^0|_Y))\big)
+\end{equation}
+by \eqref{eq:gcols}.
+
+\pp{Rows of height at most \(K^2\)}
+For \(Y=X_0\) project onto the span of the weighted columns of
+\(R_Y,V_Y\), the weighted constant and the weighted indicators
+of the retained double-center groups. This has rank \(O(q)\)
+and contains the row space required in \eqref{eq:crossnorm}
+by \eqref{eq:GX}. As \(P\widetilde R_Y=\widetilde R_Y\) and
+each center belongs to its block,
+\(\tr(P\widetilde A_Y)=\|\widetilde R_Y\|_{\rm F}^2\).
+Hence \eqref{eq:labelP} and \eqref{eq:crossnorm} give
+\[
+               \|P_0\widetilde C_{G X_0}\|_{\rm F}^2
+                          =O(\alpha q K^2)=o(K^{12}).
+\]
+
+\pp{The high rows}
+Take \(Y=H\). By \eqref{eq:GX},
+\(P_0\widetilde C_{GH}=-P_0\widetilde V_G\widetilde R_H^\T\).
+For two atoms of one group in \(G\) the difference of their
+rows of \(V_G\) belongs to \(\ker R_T\), by the exact visit
+counts in \textbf{Lemma~\ref{lem:exactvisits}}, including the constant count
+in their own group. Thus this matrix has rank \(O(E)\).
+Project onto its row space. Since this projection need
+not fix the center columns, we use
+the Frobenius norm to bound the absolute value of the trace.
+
+The matrix \(A_H\) counts meetings via large-block centers.
+Entrywise \(0\le (A_H)_{xy}\le1+D_{xy}\) and
+\((A_H)_{xy}\le m_x+m_y\le2K^3\). Consequently
+\begin{align*}
+ \|\widetilde A_H\|_{\rm F}^2
+   &\le w(H)^2+(1+2K^3)O(E+w(H))=o(K^{16}),\\
+ |\tr(P\widetilde A_H)|
+   &\le O(\sqrt E)\|\widetilde A_H\|_{\rm F}=o(K^{13}),\\
+ \tr(P\diag(h^0|_H))&\le O(EK^3)=o(K^{13}).
+\end{align*}
+Indeed, for an entry \(a=(A_H)_{xy}\ge1\) we have
+\(a^2-1=(a-1)(a+1)\le D_{xy}(1+2K^3)\). Summing with
+weights \(w_xw_y\) gives the first bound, since the
+contribution of \(D^0\) is \(O(E)\) and that of \(B_*\)
+is at most \(w(H)\). The second follows from
+\(\|P\|_{\rm F}=\sqrt{\rank P}=O(\sqrt E)\), and the
+third from \(h_y^0\le K^3\) on \(H\).
+By \eqref{eq:labelP}, \(\|P\widetilde Z_H\|_{\rm F}^2=o(K^{13})\).
+Equation~\eqref{eq:crossnorm} now gives
+\(\|P_0\widetilde C_{GH}\|_{\rm F}^2=o(K^{12})\).
+Combining the two estimates yields \(W=o(K^{12})\).
+By \textbf{Lemma~\ref{lem:absorb}} and \eqref{eq:labelJ} we obtain
+\(M=o(K^{12})\), contradicting \eqref{eq:pathlower}.
+\end{proof}

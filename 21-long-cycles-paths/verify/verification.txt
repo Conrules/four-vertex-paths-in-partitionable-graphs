@@ -1,0 +1,152 @@
+--- coefficients ---
+Partition coefficients 5 190 patterns
+Partition coefficients 6 295 patterns
+Partition coefficients 7 439 patterns
+Partition coefficients 8 631 patterns
+
+--- anchors ---
+5 3 full 3 partial 4 minimum margin 6369/200000
+5 4 full 10 partial 8 minimum margin 6447/100000
+6 3 full 3 partial 4 minimum margin 1311/50000
+6 4 full 10 partial 8 minimum margin 4197/100000
+6 5 full 41 partial 0 minimum margin 387/4000
+7 3 full 3 partial 3 minimum margin 189/2500
+7 4 full 10 partial 9 minimum margin 7269/200000
+7 5 full 16 partial 19 minimum margin 16641/200000
+7 6 full 151 partial 0 minimum margin 16447/80000
+8 3 full 1 partial 2 minimum margin 39341/500000
+8 4 full 10 partial 11 minimum margin 3219/1000000
+8 5 full 35 partial 31 minimum margin 1003/31250
+8 6 full 126 partial 83 minimum margin 643/1000000
+8 7 full 0 partial 0 minimum margin 3051/25000
+
+--- sparse ---
+5 label margin 989007/10000000 final margin 573/8000
+6 label margin 2129371/5000000 final margin 5491/4000
+7 label margin 1844447/2500000 final margin 14191/8000
+8 label margin 10298147/10000000 final margin 36596/15625
+
+--- five ---
+Five-colour local patterns 237
+Minimum interval endpoint margin 9163/887500
+Centreless estimates passed
+Active and inactive comparisons passed
+
+--- affine ---
+AG(2,4) has 16 points and 20 lines | six-subsets arcs 48 blocking sets 0
+Norm conic and centre [(0, 0), (0, 2), (1, 0), (1, 3), (2, 2), (2, 3)]
+Path (m-1) mod 4 = 0 R-4m = -3
+Path (m-1) mod 4 = 1 R-4m = -6
+Path (m-1) mod 4 = 2 R-4m = -5
+Path (m-1) mod 4 = 3 R-4m = -6
+Cycle L=4a+2 -> N=16a+5 | L=4a+4 -> N=16a+11 | 160 choices of two crossing lines checked
+
+--- general ---
+Through q = 37 {'all anchored': 29, 'coupled': 4, 'rank': 7892, 'height': 1181}
+Through q = 43 {'all anchored': 35, 'coupled': 4, 'rank': 12352, 'height': 1784}
+Through q = 47 {'all anchored': 39, 'coupled': 4, 'rank': 16140, 'height': 2238}
+Through q = 54 {'all anchored': 46, 'coupled': 4, 'rank': 24631, 'height': 3057}
+Through q = 60 {'all anchored': 52, 'coupled': 4, 'rank': 34025, 'height': 3775}
+Through q = 67 {'all anchored': 59, 'coupled': 4, 'rank': 47870, 'height': 4518}
+Through q = 85 {'all anchored': 77, 'coupled': 4, 'rank': 99520, 'height': 6505}
+Through q = 105 {'all anchored': 97, 'coupled': 4, 'rank': 189724, 'height': 8831}
+Through q = 130 {'all anchored': 122, 'coupled': 4, 'rank': 362469, 'height': 12311}
+Through q = 160 {'all anchored': 152, 'coupled': 4, 'rank': 679928, 'height': 15772}
+PASS: 695856 integer cases
+
+--- variance ---
+q 9 local cases 2673 r=0,1 OK
+q 10 local cases 3873 r=0,1 OK
+q 11 local cases 5473 r=0,1 OK
+q 12 local cases 7567 r=0,1 OK
+q 13 local cases 10263 r=0,1 OK
+q 14 local cases 13684 r=0,1 OK
+q 15 local cases 17969 r=0,1 OK
+q 16 local cases 23274 r=0,1 OK
+q 17 local cases 29773 r=0,1 OK
+q 18 local cases 37659 r=0,1 OK
+Total 152208
+
+--- groups ---
+ f 3 P 114/125 U 2901/5000 lists 11 35
+ f 4 P 114/125 U 2901/5000 lists 14 54
+ f 5 P 114/125 U 6307/10000 lists 18 95
+q 9 patterns 2673 rows 227 edge tests [] margin 56/625
+ f 3 P 4793/5000 U 1563/2500 lists 12 43
+ f 4 P 4793/5000 U 1563/2500 lists 15 64
+ f 5 P 4793/5000 U 1563/2500 lists 19 103
+ f 6 P 4793/5000 U 1737/2500 lists 26 171
+q 10 patterns 3873 rows 453 edge tests [] margin 607/125000
+ f 3 P 10043/10000 U 67/100 lists 13 51
+ f 4 P 10043/10000 U 67/100 lists 16 76
+ f 5 P 10043/10000 U 67/100 lists 20 110
+ f 6 P 10043/10000 U 67/100 lists 25 183
+ f 7 P 20299/20000 U 949/1250 lists 37 294
+q 11 patterns 5473 rows 825 edge tests [(4, 3)] margin 6151/62500
+ f 3 P 2607/2500 U 1771/2500 lists 14 60
+ f 4 P 2607/2500 U 1771/2500 lists 17 87
+ f 5 P 2607/2500 U 1771/2500 lists 21 120
+ f 6 P 2607/2500 U 1771/2500 lists 26 189
+ f 7 P 2607/2500 U 18/25 lists 34 300
+ f 8 P 74481/70000 U 41/50 lists 52 480
+q 12 patterns 7567 rows 1400 edge tests [(4, 2), (4, 3), (5, 4)] margin 71/5000
+Totals (19586, 2905)
+
+--- extension ---
+q 13 patterns 121647 group lists 3693 pair [(4, 3)] arrows [] least slack 4537/200000
+q 14 patterns 176476 group lists 5746 pair [(4, 3), (5, 4)] arrows [] least slack 10229735479/500000000000
+q 15 patterns 250529 group lists 8728 pair [(4, 2), (4, 3), (5, 4)] arrows [] least slack 484452575999/8000000000000
+q 16 patterns 348858 group lists 13011 pair [(4, 3), (5, 4), (6, 5)] arrows [] least slack 8191861439/320000000000
+q 17 patterns 477451 group lists 19076 pair [(5, 3), (5, 4), (6, 5), (7, 6)] arrows [(7, 6)] least slack 24131500631/500000000000
+q 18 patterns 643341 group lists 27543 pair [(5, 3), (5, 4), (6, 4), (6, 5), (7, 6), (8, 7)] arrows [(8, 7)] least slack 2538167/532000000
+Total (2018302, 77797)
+
+--- rounding ---
+Price rows (base, rounded) 540 1979
+Branch margins [Fraction(29836, 15625), Fraction(50973, 31250), Fraction(36649, 31250), Fraction(334, 625), Fraction(621, 15625)]
+Extra rounding grid 21000
+
+--- large ---
+Budget bound 8437/12800 all-Q coefficient bound 11019/62720
+Lower bounds, zero or one crossing: 1701/2480 531/800
+PASS: all 12 corner polynomials
+
+--- limits ---
+Limit constants True
+Local allocations 13041
+Projection and within-group identity instances 64
+
+--- paths ---
+Powers and rounding constants OK
+Path segments 20514
+Primary/extra splits 100
+
+--- thirteen ---
+Paired rows, exact local prices 1820
+Paired rows, colour bounds 117/100 22/25 14/25
+
+--- weighted ---
+Case I
+Local parameter rows 6072 and 24 tail checks
+Case II
+Local rows, tail checks and equalities 6624 24 [(2, 0, 0, 0), (3, 0, 0, 0), (3, 15, 0, 0), (6, 15, 0, 0)]
+Widths 1024 14 188 477/2
+Widths 1400 21 1274/5 1295/4
+Widths 1000 15 182 925/4
+Widths 1500 22 1368/5 695/2
+Marked 2 price ceiling in millionths 686292 margin in millionths 127416
+Marked 3 price ceiling in millionths 866131 margin in millionths 401609
+Marked 4 price ceiling in millionths 934490 margin in millionths 762042
+Marked 5 price ceiling in millionths 975506 margin in millionths 1122474
+Marked 6 price ceiling in millionths 1043146 margin in millionths 1241125
+Marked 7 price ceiling in millionths 1093146 margin in millionths 1347979
+Marked 8 price ceiling in millionths 1128861 margin in millionths 1469119
+Marked 9 price ceiling in millionths 1155646 margin in millionths 1599188
+Nonempty, unmarked 18057161/12500000 8394661/6250000
+
+--- intersections ---
+Scalar parameter pairs 120
+Sample row comparisons under deletion 920
+Two-colour normalisations verified for Cases I and II
+
+All 16 checks passed.

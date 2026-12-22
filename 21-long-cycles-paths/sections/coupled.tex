@@ -1,0 +1,125 @@
+\section{Combining the two matrix bounds}\label{sec:coupled}
+
+We now combine \textbf{Proposition~\ref{prop:partition}} with the rank identity
+\eqref{eq:secondrank}. Keeping the full \(Q\) diagonal on
+selected nonanchor labels introduces an extra term for each
+such label. We shall bound this term by half the corresponding
+shortfall, which explains the factor \(1/2\) in the following
+inequality. We first allow all \(q\ge4\).
+
+\begin{prop}[Full diagonal]\label{prop:couple}
+Use the assumptions of \textbf{Proposition~\ref{prop:partition}}, with \(t_*=z/2\).
+Write \(k_x^0\) for the number of \(Q\) roles outside anchor
+blocks, \emph{including} residual positions. Put
+\begin{align*}
+ \Psi_m(k')&=2+2l_0-(1-z)m+zk'/2-2\tau\sqrt{(m-1+k')_+},\\
+ \mathcal B&=B(q,f)+(2q+2l_0+\xi)\xi+\Delta+2l_0\delta+E_0,\\
+ H&=\sum_{B\ {\rm center}}d_B h_B,\qquad
+ L_{mj}=1+(j+2)b+(1-m)(1-b).
+\end{align*}
+If \(2(2\tau(\sqrt2-1)-1+z/4)_+\le b\le1\), then
+\begin{equation}\label{eq:coupled}
+ \begin{aligned}
+ \mathcal B+\frac12\big(N\xi+2b(C-p)+H\big)
+ &\le\sum_{x\in R}\Psi_{m_x}(k_x^0)u_x\\
+ &\quad+\frac12\sum_x\big(L_{m_xj_x}u_x-j_xu_x^2-2b\big).
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+In every nonanchor center block take \(\alpha=1/2,\ \beta=0\)
+in \eqref{eq:localmatrix}. Relative to the ordinary row
+of \textbf{Lemma~\ref{lem:blockpayment}} this adds \(s_Bt_B/2\) to the
+cost and raises the diagonal to one. As \(2-s_B-t_B\ge s_B\),
+the extra cost is covered by half of the \(Q\) shortfalls
+on these blocks.
+
+Take all residual \(\lambda_{Bx}=0\), hence \(\theta=\omega=0\)
+is allowed. Suppress the atom subscript and write
+\(l=l_x,\ j'=m-1+k_x^0\). If \(j'-l\le0\), take the first
+option in \eqref{eq:G}. Its excess over \(-\Psi_m(k_x^0)\) is
+\(2l-2\tau\sqrt{(j')_+}\ge0\), since \(j'\le l\),
+\(l\) is a nonnegative integer and \(\tau\le1\). If \(j'-l\ge1\), the second
+option falls short by
+\[
+          2\tau(\sqrt{j'}-\sqrt{j'-l})
+                      \le2\tau(\sqrt2-1)l .
+\]
+Indeed, the difference of the roots is a sum of \(l\)
+successive increments of the square root starting at \(j'-l\ge1\).
+Each increment is at most \(\sqrt2-1\). A residual position
+lies in a pure block of mass at most \(z/2\), so half its
+shortfall is at least \(1-z/4\).
+The remaining cost is at most \(bY_0/2\) by the assumption on
+\(b\). Thus with \(\eta_x^Q\) denoting just the \(Q\) part of
+\(\eta_x\) we obtain
+\[
+ \mathcal B\le\sum_{x\in R}\Psi_{m_x}(k_x^0)u_x
+                    +\frac12\sum_xu_x\eta_x^Q+\frac12 bY_0 .
+\]
+Add half of \eqref{eq:secondrank} with \(\lambda=0\).
+The two terms in \(Y_0\) cancel, and the remaining shortfall
+terms are nonpositive since \(e_x\ge\eta_x^Q\). Dropping
+\(-(1-b)\zeta_B/2\le0\) and moving \(H/2\) to the left gives
+the required inequality.
+\end{proof}
+
+\subsection{A small number of positive roles}
+The following lemma will control the all-\(Q\) mass even if
+there are no representatives.
+
+\begin{lemma}\label{lem:few}
+In every strict model with \(5\le q\le8\) some atom has at
+most three positive roles. In our chosen model it has a center.
+\end{lemma}
+\begin{proof}
+Suppose instead all \(j\ge3\). Scale to mass \(2q\) and use
+the strong compression of \sref{sec:cores}. Now \(j\ge3\) still
+holds. The right side of \eqref{eq:sectionrank} is a sum of
+\(\phi=(4-m)u-4/q-ju^2\). Centerless terms are nonpositive
+by \eqref{eq:weakcap}, with equality only in the all-\(Q\)
+case at \(u=2/q\). Terms with \(m\ge2\) are strictly negative.
+
+For \(m=1\) we have \(\phi/u=3-4/(qu)-ju\le3-2\sqrt{4j/q}\).
+Thus every single-center term is negative for \(q=5\), and
+for \(q=6,7\) a positive term requires \(j=3\). Its value is at
+most \((3-2\sqrt{12/q})u<4u/q\). In a block containing such
+a positive term we have \(h_B>2\), since \eqref{eq:point}
+gives \(h_B\ge q-5+3u\) and for \(q=6\) positivity requires
+\(u>1/3\). Hence the sum of positive terms per block is strictly
+less than \(4c_B^*/q\) whenever it is positive.
+
+For \(q=8\) positive terms require \(j=3,4\), \(u>1/5\)
+and \(h_B>2\). With \(a\le4\) such terms of total mass
+\(s\le1\) in a block, their sum is at most
+\[
+           3s-a/2-3s^2/a\le1/2\le c_B^*/2 .
+\]
+For \(a=1\) the maximum occurs at \(s=1/2\) and is \(1/4\).
+For \(a\ge2\) the expression is increasing on \([0,1]\) and
+its value at \(1\) is \(3-a/2-3/a\le1/2\).
+Equality there and in the first inequality requires \(j=3\)
+and either two equal masses \(1/2\) or three equal masses \(1/3\).
+
+By \eqref{eq:sectionrank} and \eqref{eq:rankdrop} all bounds must be tight.
+In particular every \(J_B\) is zero. If a center block exists,
+all such blocks have center mass one and no \(Q\). For
+\(q=6\) a zero single-center term with \(h_B\le2\) must have
+\(j=3,\ u=1/3\). For \(q=7,8\), every possible zero term with
+a center has \(h_B>2\), so equality per block requires the
+positive configuration just found for \(q=8\). Thus in every
+remaining case all centers have \(m=1,\ j=3\).
+Give each pure charge row coefficient one and each center row
+coefficient \((q-2)/2\). The sum is \((q+1)\one^\T\), since
+every atom is either all \(Q\) or a single center with three
+pure labels. Removing the contributions of full colors leaves
+a nontrivial relation on the nonfull tight rows modulo the
+total row. This contradicts equality in \eqref{eq:rankdrop}.
+
+Thus all atoms are all \(Q\), at mass \(2/q\). By \textbf{Lemma~\ref{lem:q2}}
+they form an affine core. Compression preserved the unique contact of each distinct pair
+in this core. Hence the original strict model contains the same
+affine core. This contradicts
+\textbf{Lemma~\ref{lem:extension}}. In the chosen strict model a centerless
+atom has at least \(q\) positive roles by \eqref{eq:weakcap}.
+\end{proof}

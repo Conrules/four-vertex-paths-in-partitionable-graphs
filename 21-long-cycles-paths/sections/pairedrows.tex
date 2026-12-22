@@ -1,0 +1,487 @@
+\section{Using the anchor and double-center rows together}\label{sec:pairedrows}
+
+We return to the weights \(u\) and the charge bound two of
+\sref{sec:identities}. Our aim is to bound from below the
+mass of nonanchors having many \(Q\) positions, weighted as
+in \textbf{Theorem~\ref{thm:thirteen}}. We change the threshold for pure
+blocks used in \textbf{Theorem~\ref{thm:nine}} and apply the trace bound to
+find a small block containing a double center. For the second
+application we use the rows of this atom and its corresponding
+anchor together. This gives a lower bound on the contribution
+of a double center with no \(Q\) position.
+
+\subsection{The necessary condition}
+
+Let \(q\ge128\) and choose a strict model in the support-first
+order. In each color merge pairs of pure blocks of mass less
+than \(.32\) until at most one such block remains. Select
+all center blocks and all pure blocks of mass at least \(.32\).
+The remaining blocks are residual. For a nonanchor \(x\), let
+\(k'\) and \(l\) count its \(Q\) positions in selected nonanchor
+blocks and in residual blocks, respectively. Let \(e\) count
+those of the \(k'\) positions that lie in center blocks of
+mass at least \(q/2\). Put \(m=m_x\) and
+\begin{align*}
+ A_x&=m-1+k'-9e/16-(k'-e)/32-.66^2l,\\
+ W_x&=\max\{1.68l,\ l+1.6\sqrt{(A_x)_+}\},\\
+ T_x&=\begin{cases}
+ (2.57+.32k'-e-W_x)_+ & k'\ge13,\\
+ 0 & k'\le12.
+ \end{cases}
+\end{align*}
+
+\begin{theorem}\label{thm:thirteen}
+Every strict model chosen as above satisfies
+\[
+                  \mc T:=\sum_{x\in R}u_x T_x>.01(f+1).
+\]
+In particular some nonanchor has at least thirteen selected
+nonanchor \(Q\) positions.
+\end{theorem}
+
+\subsection{Two applications of the trace bound}
+
+Take
+\[
+ \tau=.8,\quad z=.64,\quad c=1-z=.36,\quad
+ b=(1-\tau)^2=.04,\quad L=1+2\tau-2z=1.32 .
+\]
+Use the high-block matrix with \(h_*=2\) on nonanchor center
+blocks of mass at least \(q/2\), and the ordinary matrix on
+all other nonanchor center blocks. These choices are valid
+by \textbf{Lemma~\ref{lem:blockpayment}}. A color containing an ordinary
+center block has \(K_i\ge2\) in the notation of
+\sref{sec:pooled}, since such a block and at most one residual
+block cannot contain all the mass. Choose \(\sigma=.34\) and
+take shift zero in \eqref{eq:variance}. The loss there is at
+most \((k'-e)/32+.66^2l\). The proof of \textbf{Proposition~\ref{prop:pooled}}
+therefore allows
+\begin{equation}\label{eq:pairprice}
+                  G_x=cm-2.32-.32 k'+e+W_x .
+\end{equation}
+The term \(1.68l\) in \(W_x\) suffices if \(A_x\le0\). As in
+\sref{sec:prices}, \(\delta<2\) and
+\(\Delta+E_0\ge(2q-4)\delta\). Thus \eqref{eq:partition} gives
+\begin{equation}\label{eq:pairbudget}
+ 0\ge L(f-1)-bq+(2q+2(\tau-z)+\xi)\xi+
+              (2q-4)\delta+\sum_{x\in R}G_xu_x.
+\end{equation}
+
+Call an atom \emph{low} if \(k'\le12\). For \(k'\ge13\),
+the definition of \(T_x\) gives
+\(G_x+T_x\ge cm-2.32+2.57=cm+.25\). For low atoms we
+have the following bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Condition & \(G_x\) & Condition & \(G_x\)\\
+\midrule
+\(m=1,\ k'+l=0\) & \(-2\) & \(m=2,\ k'+l\ge1\) & \(.24\)\\
+\(m=1,\ k'+l=1\) & \(-.71\) & \(m=3\) & \(2c+.10\)\\
+\(m=1,\ k'+l\ge2\) & \(-.38\) & \(m=4\) & \(1.39\)\\
+\(m=2,\ k'+l=0\) & \(0\) & \(m\ge5\) & \(cm+.16\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+If \(l\ge4\), then
+\(G_x-cm\ge-2.32-.32\cdot12+1.68\cdot4=.56\).
+A low centerless atom has \(k'+l\ge q-1\) by
+\eqref{eq:weakcap} and \textbf{Lemma~\ref{lem:anchorproperties}}, so
+in particular \(G_x\ge.24\). For fixed \(k',e,l\),
+\(G_x-cm\) is nondecreasing in \(m\), since only \(A_x\)
+depends on \(m\). Thus it remains to check \(1\le m\le5\),
+\(0\le k'\le12\), \(0\le e\le k'\), \(0\le l\le3\).
+These give \(5\cdot4\sum_{k'=0}^{12}(k'+1)=1\,820\)
+choices. Whenever \(1.68l\) does not suffice, we isolate
+the radical and square if the other side is positive.
+The calculation is given in \texttt{verify/thirteen.py}.
+
+\pp{The saving on a double center}
+We record a refinement for the second use of
+\eqref{eq:pairbudget}. Write \(D^+\) for \(D\) plus the
+increments \eqref{eq:increments} in nonanchor center blocks.
+Put omitted anchors at mass zero and increase the other
+anchors to mass one, obtaining \(\bar u\). For each atom
+let \(\nu_x\) be the sum of \(\zeta_B/2\) over its leaf roles
+in ordinary center blocks. Take the extension \(T\) of
+\sref{sec:color}, let \(Y\) be the trace set, set \(v=u|_Y\)
+and write \(U_{\rm res}\) for the residual increments after
+pullback as in \textbf{Proposition~\ref{prop:pooled}}. Use the denominators
+\[
+ H=T^\T(D^+\bar u+\nu)+U_{\rm res}v
+       \ \ge\ Uv,\qquad U=T^\T D^+T+U_{\rm res},
+\]
+since \(Tv\le\bar u\). Exactly as in \textbf{Lemma~\ref{lem:trace}},
+\(\diag(H_x/v_x)\succeq U\) suffices. For a double center
+\(y\) with no \(Q\), include it in \(Y\) with \(A_y=1\).
+Its zero in the table can be increased to
+\begin{equation}\label{eq:pairgain}
+                 H_y+z/H_y-2\tau=(H_y-\tau)^2/H_y .
+\end{equation}
+Indeed, for \(A_y=1\) the arithmetic--geometric mean
+inequality used in the trace bound replaces \(H_y+z/H_y\)
+by \(2\tau\). Since \(z=\tau^2\), completing the square
+gives exactly \eqref{eq:pairgain}. For the other rows we
+still use \eqref{eq:pairprice}.
+
+To justify the expenditure, \(v^\T H\) is at most
+\(\bar u^\T(D^+\bar u+\nu)+v^\T U_{\rm res}v\).
+In an ordinary block, writing \(d=1-s\), the identity
+\[
+ J_B-ti-st/2-zd+zt/2
+  =\zeta(1/2+d+h+(1-z)/2+s/2)\ge\zeta i/2
+\]
+follows on substituting \(i=s+\zeta+h\) and
+\(\zeta=2d-t\). For the inequality use \(0\le\zeta\le2d\)
+and \(h\ge0\). Thus \(J_B\) covers the contribution
+\(\zeta i/2\) of the leaf rows as well as the increments
+in \eqref{eq:increments}. Per unit
+of omitted anchor leaf, \(t+\zeta/2\ge d\) covers the reserve
+in \eqref{eq:blockpayment}. Per unit added to another anchor
+the increments and the leaf contribution together cost
+\(t+\zeta/2\le2d\), covered as in \eqref{eq:anchorchange}
+by \eqref{eq:anchorloss}. This verifies \eqref{eq:pairbudget}
+with the stated refinement. In a row of \(D^+\bar u+\nu\)
+every ordinary-block leaf receives at least
+\(t/2+\zeta/2=d\), since no anchor is a \(Q\).
+
+\subsection{Locating small free blocks}
+
+Suppose now that \(\mc T\le.01(f+1)\). Let \(X\) be the mass
+of low ordinary atoms as defined in \textbf{Lemma~\ref{lem:anchorproperties}}.
+Call a free color \emph{empty} if no low ordinary atom has
+its center in that color. Let \(p\) and \(a\) count the empty
+and nonempty free colors, respectively, so \(a+p=f\). Write \(D_0\) for the mass of double
+centers with no \(Q\). Call such an atom \emph{paired} if
+one of its center colors \(\alpha\) has an anchor. Its other
+center is in a free block \(F\) containing \(U_\alpha\) as a leaf.
+
+For a nonanchor \(x\) with \(m\ge1\), let \(a'\le1\) count
+its \(Q\) positions in anchor blocks. Then
+\(\ell_x=k'+l+a'\). Adding \(2m\) to \eqref{eq:point}
+gives the sum of the masses \(n_B\) of the center blocks of
+\(x\) as \(q+m-1+\xi-\ell_x+j_xu_x+e_x\). Each residual
+position contributes at least \(2-.32=1.68\) to \(e_x\).
+Consequently
+\begin{equation}\label{eq:pairwidth}
+  \sum_{B:\,x\in S_B} n_B
+           \ge q+m-1+\xi-k'-a'+.68l .
+\end{equation}
+In particular the block of each low ordinary group has mass
+at least \(q-12+\xi\). Since \(3(q-12+\xi)>2q+\xi\),
+there are at most two such groups per color. By
+\sref{sec:identities}, all representatives in a color
+belong to the same group. Each group has center mass at
+most one, so the total cost in the table for the low
+ordinary atoms of a color is at most \(.71+.38=1.09\). In a nonempty color the free block
+of a paired atom contains every low ordinary atom centered
+in that color. Indeed, suppose that such an ordinary atom
+lies outside \(F\), the free center block of the paired atom.
+It must then lie in \(P_\alpha\) to meet \(U_\alpha\), since
+\(U_\alpha\) is a leaf in \(F\). The paired atom is centered
+outside \(P_\alpha\) in color \(\alpha\), and in \(F\) in
+the free color. It has no \(Q\) role, so the two atoms
+cannot meet.
+
+The mass of atoms using anchor labels is at most
+\(\sum_i t_{P_i}\le2\delta\). Outside this set, the low
+ordinary atoms and the double centers without \(Q\), each
+unit of mass contributes at least \(.24\) to \(G_x+T_x\).
+Allowing \(-2\) in place of \(.24\) for the users of anchor
+labels costs at most \(2(2+.24)\delta\le5\delta\).
+Since \(u(R)\ge q+f-1\), \eqref{eq:pairbudget} gives,
+on dropping the positive term \((2(\tau-z)+\xi)\xi\),
+\begin{equation}\label{eq:pairfirst}
+ \begin{aligned}
+ 0>{}& L(f-1)-bq-1.09a+.24(q+f-1-X-D_0)_+\\
+     &+(2q-9)\delta+2q\xi-\mc T .
+ \end{aligned}
+\end{equation}
+This implies \(r\ge3\), since otherwise
+\(.22(q-1)-1.33-.04q>0\) already contradicts it.
+All atoms now have centers, so \(\xi\le1\) by \eqref{eq:budget}.
+
+Put \(D_*=(q-12)/4\) and
+\[
+ M_*=\begin{cases}
+ q/2-12 & p=1,\\
+ D_* & 2\le p\le5,\\
+ D_*-12 & p=0\text{ or }p\ge6 .
+ \end{cases}
+\]
+In empty colors mark each block of mass below \(M_*\) with
+a paired center. At least one block is marked. Otherwise
+\(X+D_0\le3a+15p\). Indeed every double center with two free
+center colors and no \(Q\) has a center block of mass at
+least \((q+1+\xi)/2\) by \eqref{eq:pairwidth}. A nonempty
+color has at most three blocks this large, including the low
+ordinary group blocks. An empty color has at most fifteen
+blocks of mass at least \(M_*\), since \(16(D_*-12)>2q+1\).
+Each block accounts for at most one unit of center mass.
+The right side of \eqref{eq:pairfirst} is then at least
+\begin{align*}
+ &.22a+1.31p-1.33-.04q+.24(q-1-2a-14p)_+\\
+ &\hspace{25mm}\ge .08(q-1)-1.33-.04q>0 .
+\end{align*}
+Indeed \(.22\ge2\cdot.08\), \(1.31\ge14\cdot.08\)
+and \(.24\ge.08\), so the three nonnegative terms together
+are at least \(.08(q-1)\). This contradicts
+\eqref{eq:pairfirst}. Hence a marked block exists and
+\(p\ge1\).
+
+\subsection{A bound using both rows}
+
+For a marked block \(F\) let \(V_F\) consist of all low double
+centers in \(F\) whose other center color \(\alpha\) has an
+anchor. Allow them to use \(Q\) positions. Put \(v_F=u(V_F)\).
+Each meets \(U_\alpha\) in \(F\). By \eqref{eq:pairwidth}
+its other center block \(A_\alpha\) has mass greater than
+\(q/2\), as \(M_*\le q/2-12\). The mass outside \(P_\alpha\)
+is at most \(q\) by \eqref{eq:anchorloss}, so \(A_\alpha\)
+is unique even across marked blocks. Choose it as reference
+in its color. Each such anchor is therefore retained in
+the extension. Call any center block \(C\) in that color
+other than \(P_\alpha,A_\alpha\) a third block. We have
+\begin{equation}\label{eq:thirdwidth}
+            n_C\le q-n_{A_\alpha}<n_F+12-\xi .
+\end{equation}
+Strictness uses the discarded \(j_xu_x>0\) in \eqref{eq:point}
+for a double center. When a paired atom gives \(A_\alpha\) and \(F\), the stronger
+bound \(n_C\le n_F-1-\xi\) follows from \eqref{eq:pairwidth}.
+In particular third blocks are ordinary center blocks.
+
+Let \(d_{\alpha F}\) be the mass in \(V_F\) centered in
+\(A_\alpha\). For fixed \(\alpha\), \(\sum_F d_{\alpha F}\le1\).
+In each empty color at most one \(F\) has \(d_{\alpha F}>0\)
+since \(U_\alpha\) lies in it. For a paired atom \(y\in V_F\)
+with anchor color \(\beta\), \(d_{\beta F}=u_y\).
+Indeed, another such atom would have the same two centers
+as \(y\). Since \(y\) has no \(Q\) role, its charge column
+would be coordinatewise at most that of the other atom.
+
+Both the \(y\) and \(U_\beta\) rows occur in \(H_y\), since the
+chosen reference contains \(y\) as a center. The second row
+gives \(1-s_F\) from its leaf position. The first contributes
+\(u_y\) on the diagonal. For every other \(\alpha\) with
+\(d_{\alpha F}>0\), consider the following mutually exclusive
+cases.
+\begin{enumerate}
+\item If \(y\in A_\alpha\), it meets the corresponding members
+of \(V_F\) in both \(A_\alpha\) and \(F\), giving \(d_{\alpha F}\).
+\item If \(y\in P_\alpha\), it meets \(U_\alpha\) twice, giving
+one at the increased anchor mass.
+\item Otherwise \(y\) is a leaf in a third block \(C\) in that
+color, giving \(1-s_C\).
+\end{enumerate}
+The repetitions have distinct partners and the leaf increments
+use distinct positions. In the first two cases the contribution
+is at least \(d_{\alpha F}\), and in the third case the deficit
+from this value is at most \((d_{\alpha F}+s_C-1)_+\).
+Using \(\sum_\alpha d_{\alpha F}=v_F\), we obtain
+\begin{equation}\label{eq:pairrows}
+ H_y\ge 1-(s_F-v_F)-
+       \sum_{\alpha:\, y\ \text{a leaf in a third block }C,\
+                         d_{\alpha F}>0}
+                  (d_{\alpha F}+s_C-1)_+ .
+\end{equation}
+For \(h>0\) we have
+\[
+ h+z/h-2\tau=b-c(1-h)+z(1-h)^2/h\ge b-c(1-h).
+\]
+In particular \eqref{eq:pairgain} gives a gain of at least
+\(b\) less \(c\) times the sum of the deductions in
+\eqref{eq:pairrows}. Since the gain is nonnegative, we
+can bound the cost of a deduction of size \(t\) by
+\(\min\{b,ct\}\) before multiplying by \(u_y\). This
+can be done separately for each deduction, since
+\(t\mapsto\min\{b,ct\}\) is subadditive on \([0,\infty)\).
+
+\pp{Marked blocks}
+For \(F\) this costs at most \(\min\{b,c(s_F-v_F)\}\), since
+the mass receiving the gain there is at most one. Charge \(c\)
+per unit of center mass outside \(V_F\). For any subset of
+these centers one may instead pay \(b\) once for the whole
+subset in this block, by subadditivity of the capped cost.
+
+\pp{Third blocks}
+For each \(C\) the cost is at most
+\begin{equation}\label{eq:thirdprice}
+                           \min(c,pb)s_C .
+\end{equation}
+Indeed \((d_{\alpha F}+s_C-1)_+\le d_{\alpha F}s_C\)
+since both factors are at most one. The paired atoms at
+\(F\) have total mass at most one. Summing first over these
+atoms and then over \(F\) gives a cost of at most
+\(cs_C\sum_F d_{\alpha F}\le cs_C\). Alternatively, the
+affected atoms at \(F\) are disjoint from those counted
+by \(d_{\alpha F}\), so have total mass at most
+\(1-d_{\alpha F}<s_C\) whenever the deduction is positive.
+The cap \(b\) gives a cost of at most \(bs_C\) at each of
+at most \(p\) choices of \(F\). This proves
+\eqref{eq:thirdprice}, which we distribute over the
+centers of \(C\).
+
+\subsection{Allocating the remaining costs}
+
+In \eqref{eq:pairbudget} write \(G_x=(G_x+T_x)-T_x\).
+Set aside \(b\) from each \(G_x+T_x\), using
+\eqref{eq:pairgain} and \eqref{eq:pairrows} to provide it
+at paired atoms in marked blocks. We must then pay the two
+costs just estimated. Since
+\(b\,u(R)-bq=b(f-1+\delta+\xi)\), the initial term becomes
+\((L+b)(f-1)\) after discarding \(b(\delta+\xi)\), with
+\(L+b=1.36\).
+
+\pp{Atoms with many centers or high counts}
+When \(k'\ge13\), \(G_x+T_x\ge cm+.25\) covers \(c\) at
+each center and leaves at least \(b+.20\). Low single and
+double centers using an anchor label cost at most
+\(2+b+2c<3\) per unit, absorbed by \(6\delta\) in
+\eqref{eq:pairbudget}. For every low atom with \(m\ge3\),
+the table covers the two costs and \(b\), leaving a further
+\(.20\) if \(p=1\). Here are the details.
+\begin{itemize}
+\item For \(p=1\) at most one center can be marked. The cost
+is at most \(c+(m-1)b\) before setting aside \(b\).
+\item For \(2\le p\le5\) a marked block has mass below \(D_*\)
+and a third block below \(D_*+12\) by \eqref{eq:thirdwidth}.
+If all three centers of a triple center incurred costs and
+one were marked, their blocks would have combined mass below
+\(3D_*+24<q-11\), contradicting \eqref{eq:pairwidth}. Three
+third blocks cost at most \(3\cdot.20\). Four centers cannot
+all be marked by \eqref{eq:pairwidth}, and \(3c+.20+b<1.39\).
+\item For \(p\ge6\) both types of block have mass below \(D_*\).
+At least one of three or four centers incurs no cost by
+\eqref{eq:pairwidth}. For \(m\ge5\) the bound \(cm+.16\)
+suffices in every case with \(p\ge2\).
+\end{itemize}
+
+\pp{Single and double centers}
+The remaining single centers are low ordinary atoms. Their
+costs, including \(b\), are at most \(.75\) for representatives
+and \(.42\) for the others, assigned to their free center
+block. Consider low double centers using no anchor label.
+Those with a \(Q\) have \(.20\) left after setting aside
+\(b\). Those without a \(Q\) still cost \(b\), except for
+the paired atoms in marked blocks already treated. Use the
+following rules to assign the costs.
+\begin{enumerate}
+\item At a center in a third block, the other center is free.
+When \(p\le5\), an atom with a \(Q\) pays \eqref{eq:thirdprice}
+itself. In the other cases, for \(p\ge2\) the free center
+block has mass at least \(3D_*\). For an atom without \(Q\)
+subtract \(D_*+12\) from \(q+1+\xi\), and for \(p\ge6\)
+subtract \(D_*\) from \(q-12+\xi\), using \eqref{eq:pairwidth}.
+When \(p=1\) the free block of an atom without \(Q\) has mass
+greater than \(q/2+\xi\). It cannot be in the empty color,
+since the anchor of the third block's color is already in
+a marked block there and must meet this atom in its free block.
+The same exclusion holds for such atoms whenever only one
+empty color contains marked blocks. Assign the outstanding
+cost including any required \(b\) to the free center block.
+\item For a center in \(F\) outside \(V_F\), the other center
+is also free. Its block has mass greater than \(q/2+\xi\),
+and at least \(3D_*\) if \(p\ge2\), by \eqref{eq:pairwidth}.
+Assign \(c\) to that block, adding \(b\) if the atom has no
+\(Q\) and using the available \(.20\) otherwise. When using
+the cap \(b\) for a subset of centers of \(F\), account
+separately for this cap and keep the original cost \(b\) for
+each unit without \(Q\). The two types of charged center
+in (i) and (ii) cannot occur on the same low double center.
+\item For any atom without \(Q\) still requiring \(b\), use
+its free center block if its other center color is anchored.
+In a nonempty color this is a low ordinary group block.
+In an empty color it has mass at least \(M_*\). If both
+centers are free, use the larger block, of mass at least
+\((q+1+\xi)/2\).
+\end{enumerate}
+In (i) and (ii) the total cost per unit including any
+additional charge is at most \(c+b=.40\). Apart from
+separately recorded caps, each atom incurs its cost at just
+one block. Since its center mass is at most one, a block
+can be charged the maximum of its per-unit costs.
+
+\subsection{Summing over free colors}
+
+\pp{Nonempty colors}
+Each costs at most \(1.17\). With two low ordinary groups there
+is no other block of mass at least \(q/2\). Use
+\(.75+.42=1.17\), since the double-center costs per unit
+are at most \(.40\). With one group there are at most two
+additional blocks receiving charges. If \(p\ge2\) and one
+such block receives an additional charge under (i) or (ii),
+it has mass at least \(3D_*\). This excludes a second block,
+as \(q-12+3D_*+q/2>2q+1\). The cost is at most \(.75+.40\),
+or \(.75+2b\) without additional charges.
+
+For \(p=1\), fix an atom in the single low ordinary group.
+Any double center in (ii) without \(Q\) centered outside the
+group block in this color must meet this fixed atom in
+the marked block of the unique empty color. These charges
+therefore involve just one marked block and can be capped
+together at \(b\). Each extra block costs at most
+\(\max(2b,c-.20)=.16\) per unit, allowing \(2b\) for (i)
+without \(Q\) and \(c-.20\) for (ii) with \(Q\). The total
+is at most \(.75+2\cdot.16+b<1.17\).
+
+\pp{Empty colors}
+For \(p=1\) neither (i) nor (ii) assigns additional costs to
+the empty color. At most four blocks have mass at least
+\(M_*=q/2-12\), giving at most \(4b=.16\).
+
+For \(p\ge2\) let \(j\) blocks in this color receive
+additional charges. Each has mass at least \(3D_*\), so
+\(j\le2\). When \(2\le p\le5\), all charged blocks have mass
+at least \(D_*\). Since \(9D_*>2q+1\), at most \(8-2j\)
+blocks are charged. The cost is at most
+\((8-2j)b+jc\le.88\). When \(p\ge6\), the minimum mass is
+\(D_*-12\). For \(j=0,1,2\) at most \(15,11,6\) blocks
+respectively can be charged, since
+\[
+ \min\{16(D_*-12),\ 3D_*+11(D_*-12),\ 6D_*+5(D_*-12)\}>2q+1 .
+\]
+This costs at most \(\max(15b,11b+c,6b+2c)=.96\).
+
+\pp{Two empty colors}
+Suppose \(p=2\). In an empty color \(j\) containing a marked
+block, fix such a block, a paired atom \(x\) in it and its
+anchor \(U_\alpha\). An atom \(y\) assigning a cost to \(j\)
+under (ii) has its center in \(j\) in a different block of
+mass at least \(3D_*\). Its other center is in a marked block
+of the other empty color. This last block must contain at
+least one of \(x,U_\alpha\). Indeed \(y\) cannot be in both
+\(A_\alpha\) and \(P_\alpha\), and \(x,U_\alpha\) have only
+leaf roles in all other colors apart from \(j,\alpha\).
+Hence all additional charges under (ii) can be capped at
+\(2b\) in total. The additional charge in (i) is at most
+\(2b\) per unit for atoms without \(Q\), on at most two
+blocks of mass at least \(3D_*\). With the original \(b\)
+on at most eight blocks this gives \(8b+2b+4b=.56\).
+If only \(j\) has marked blocks, neither kind of additional
+charge reaches it and the cost drops to \(8b=.32\). Thus
+the two colors together cost at most
+\(\max(2\cdot.56,.32+.88)=1.20\).
+
+\pp{Conclusion of the proof of \textbf{Theorem~\ref{thm:thirteen}}}
+Write \(B_p\) for the combined empty-color bound just obtained,
+and \(Z\) for the mass of atoms with at least three centers.
+By the second application of \eqref{eq:pairbudget}, using
+\(\xi>0\), we have
+\[
+ \mc T>.19a+1.36(p-1)-B_p+.20\one_{\{p=1\}}Z .
+\]
+For \(p\ge3\) use \(B_p=.88p\) up to five and \(B_p=.96p\)
+thereafter. The right side is at least \(.01(a+p+1)\).
+For \(p=2\) use \(1.36-1.20=.16\), and for \(p=1,\ a\ge1\)
+use \(.19a-.16\ge.01(a+2)\). Finally if \(p=1,\ a=0\),
+every single or double center in \(R\) is centered in the
+unique free color. Each center block has mass at least \(2+\xi\).
+Since \(q(2+\xi)>2q+\xi\), there are at most \(q-1\)
+such blocks. Each contains at most one unit of center
+mass, so \(Z\ge u(R)-(q-1)\ge1\). Now
+\(.20-.16>.02\).
+All cases contradict \(\mc T\le.01(f+1)\). \proofend
+
+To deduce \(c_k=k-1\) in general, it remains to exclude
+strict models satisfying the lower bound on \(\mc T\).

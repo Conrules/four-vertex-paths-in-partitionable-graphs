@@ -1,0 +1,9 @@
+Two oriented five-hole witnesses and reconstructed roots checked.
+Antiholes on four supports, oriented listings from 012: {3: 26, 4: 230, 5: 250, 6: 300, 8: 16}
+All 4096 labeled digraphs on four vertices {('C', 'perfect'): 4096, ('T', 'perfect'): 4003, ('T', 'imperfect'): 93}
+Target order 1 nonisomorphic graphs 1 accepted {('C', 'digraph'): 1, ('C', 'oriented'): 1, ('T', 'digraph'): 1, ('T', 'oriented'): 1}
+Target order 2 nonisomorphic graphs 2 accepted {('C', 'digraph'): 2, ('C', 'oriented'): 2, ('T', 'digraph'): 2, ('T', 'oriented'): 2}
+Target order 3 nonisomorphic graphs 4 accepted {('C', 'digraph'): 4, ('C', 'oriented'): 4, ('T', 'digraph'): 4, ('T', 'oriented'): 4}
+Target order 4 nonisomorphic graphs 11 accepted {('C', 'digraph'): 10, ('C', 'oriented'): 10, ('T', 'digraph'): 11, ('T', 'oriented'): 11}
+Target order 5 nonisomorphic graphs 34 accepted {('C', 'digraph'): 23, ('C', 'oriented'): 23, ('T', 'digraph'): 31, ('T', 'oriented'): 29}
+PASS

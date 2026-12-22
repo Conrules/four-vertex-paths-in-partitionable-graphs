@@ -1,0 +1,232 @@
+\section{Five colors at equality}\label{sec:five-model}
+Throughout this and the next two sections, let \(q=4\).
+We classify the five-color models of mass eight. This also
+determines the leading term for five colors. Indeed, scaling
+a model of mass greater than eight down to mass eight would
+make every charge inequality strict, contrary to the last
+assertion of the following theorem. The two configurations
+are shown in \textbf{Figure~\ref{fig:cores}}.
+
+\begin{theorem}\label{thm:classification}
+Up to a permutation of the colors, every five-color model of
+mass eight admits one of the following partitions.
+\begin{enumerate}
+\item Eight clusters of mass one have the unique colors of
+paired stars between distinct clusters.
+\item Sixteen clusters of mass \(1/2\) have the unique colors
+of an affine plane of order four between distinct clusters.
+\end{enumerate}
+In each case at least one charge row is tight.
+\end{theorem}
+
+\subsection{Choice of vertex}
+Suppose to the contrary that there is a counterexample.
+Apply the compression of \sref{sec:cores}, retaining all original
+contacts between distinct atoms. By \textbf{Lemma~\ref{lem:extension}}, the
+resulting model contains neither core. As before, we merge small
+pure blocks in pairs. This preserves the minimality of the support
+and of the number of centers on the entire section of mass eight.
+If there is no anchor, take a vertex on the section of mass
+eight and put \(\xi=0\). Then \(p\le15\) by \textbf{Lemma~\ref{lem:q2}}.
+If there is an anchor, fix the template and take a vertex
+maximizing total mass \(8+\xi\), \(\xi\ge0\). Each mass exceeds
+\(\xi\), and every center block has \(h_B>\xi\). Indeed,
+removing \(\xi\) from a single atom or a single block whenever
+possible would otherwise contradict one of the minimizations
+on the original section.
+
+In this latter case every color has a center block and thus at
+most three center blocks and tight pure blocks combined. Each
+anchor block is tight and has mass at least \(4+\xi\). If
+its color has three tight rows the other two must be pure
+blocks of mass two each. Then \(e_{U_i}=0\) and the four
+center sets of the blocks in which \(U_i\) is a leaf have
+mass one each and partition the complement of its anchor
+block. Since the four center sets each have mass one, their blocks
+have no \(Q\) users. Hence the sum of their charge rows is twice
+the indicator of the complement of the anchor block, as is twice
+the sum of the two pure rows. The resulting relations are
+independent, since the two pure rows in each relation occur in
+no other relation. Thus each anchored color either has at most
+two tight rows or accounts for a loss of one in the rank. In
+both choices of vertex we obtain
+\begin{equation}\label{eq:fiverank}
+                        p\le15-r .
+\end{equation}
+The transfer arguments for column incomparability and
+\textbf{Lemma~\ref{lem:anchorproperties}} apply on the section and therefore
+to the template used here. In particular no \(Q\) user of an
+anchor block can use a second anchor block.
+
+At this vertex put \(\phi_x=(4-m_x)u_x-1-j_xu_x^2\).
+By \eqref{eq:sectionrank} and \eqref{eq:fiverank},
+\begin{equation}\label{eq:fivephi}
+ 1+r+(10+\xi)\xi+\mathcal D+\sum_B J_B\le\sum_x\phi_x .
+\end{equation}
+An anchor contributes \(2-3\delta_i\). A single center with
+\(j=1\) contributes \(u-(1-u)^2\), and one with \(j=2\)
+contributes \((1-u)(2u-1)\le.172u\). All other terms are
+nonpositive. For a centerless atom with one leaf the term is
+\(-(1-u)(1-3u)\), and for an all-\(Q\) atom it is
+\(-(1-2u)^2\). Among the single centers with \(j=1\), those using an anchor
+label are excluded from the representatives. We will bound
+their contribution by the available \(Q\) mass in the anchor
+blocks.
+
+We use the notation of \sref{sec:prices}. In particular
+\(\mathcal T\) is the set of centerless atoms using no anchor
+label, \(T=u(\mathcal T)\), and \(F\) is its all-\(Q\) mass.
+The bound of one main group per active color was proved there
+under strictness. We first examine how it could fail at equality.
+
+\subsection{Two main groups}
+Call a color \emph{paired} here if it has representatives
+in two distinct groups. Suppose two such representatives of
+color \(i\) are in blocks \(M,M'\). They use an identical
+label \(P\) in a free color \(j\), by
+\textbf{Lemma~\ref{lem:anchorproperties}}. We apply the union argument of
+\sref{sec:identities} to these representatives. The mass in
+positive roles of \(P\) is at most two. Outside it every atom
+must be a center at one of the six leaf positions of the two
+representatives in the remaining three colors. Each position allows mass at most one. It follows that
+\(8+\xi\le2+6=8\), so \(\xi=0\) and all six sets of
+centers have mass one and partition the complement of the
+positive roles of \(P\). These positive roles have mass two.
+By \(2s_P+t_P\le2\), we have \(s_P=0\), and \(P\) is pure. Outside \(P\) each atom meets just
+one of the representatives this way and must use \(M\) or
+\(M'\) to meet the other. In particular every centerless atom
+belongs to \(P\).
+
+There are no single centers in color \(j\), since outside
+\(P\) another center is required. The only single centers in
+color \(i\) are these two representatives. Indeed a single
+center in \(i\) belongs to \(P\), and the two blocks \(M,M'\)
+already have total mass greater than six by \eqref{eq:point}.
+Thus there is no third center block in \(i\). Another center
+in either \(M\) or \(M'\) using \(P\) would have a charge
+column dominating that of the representative in that block. Each anchor is
+outside \(P\), hence occupies one of the six sets alone and
+has mass one. For each anchored color the second specified
+center set in it consists of atoms with at least two centers.
+These sets are disjoint and of total mass \(r\).
+
+\subsection{A small residual color}
+We give bounds that apply whether or not a paired color exists.
+On an unpaired template the mass of single centers having \(j=1\)
+is at most \(f+2\delta\), since there is at most one main
+group per free color and the anchor labels have total \(Q\)
+mass at most \(2\delta\). Bounding the remaining nonanchors by
+\(.172\) per unit and using \(J_{P_i}\ge4\delta_i\) gives
+\[
+ 1+r+10\xi+4\delta\le
+     2r-3\delta+f+2\delta+.172(3-\delta+\xi).
+\]
+Hence \(\delta<1\), also true for a paired template where
+\(\delta=0\).
+
+Suppose a free color has just three center blocks and one
+pure block of mass \(t<1/2\). The sum \(S\) of its center
+masses is greater than \(.56\). For a paired template this
+follows at once from the description of \(i,j\) and the
+remaining three colors above. Otherwise, if \(S\le.56\),
+the contribution to \(\sum\phi_x\) from the centers in these
+three blocks is at most \(3S-3\), since at least three atoms
+are involved and none is an anchor. In the remaining colors
+there are at most \(4-r\) main groups. Thus
+\[
+ \sum_x\phi_x\le 3S-3+2r-3\delta+4-r+2\delta
+                         +.172(4-\delta+\xi).
+\]
+The loss \(J\) in the given color alone is at least
+\[
+     3S(1-S)+2(1-S)(2-t)+t(2-t)\ \ge\ 2.4992
+\]
+since the expression is concave in each variable separately
+and its minimum on \([0,.56]\times[0,1/2]\) is attained at
+\((.56,0)\).
+This contradicts \eqref{eq:fivephi}.
+
+\subsection{Specializing the partition estimate}
+In \textbf{Proposition~\ref{prop:partition}} take \(\tau=1,\ t_*=1/2,\ h_*=1.48\).
+Use the high row for all nonanchor center blocks with
+\(h_B+2s_B\ge1.48\), the ordinary row for the rest.
+For residual positions take
+\[
+          (\theta,\omega)=(.68,.68^2)\quad\text{or}\quad
+                              (.592,1/3).
+\]
+Use the first choice when a block with \(c_B=H_B\) is
+available, also allowing it for omitted colors. Otherwise
+the color has exactly three ordinary center blocks, as two
+such blocks and the residual block do not have enough mass.
+Then \eqref{eq:uniformtheta} gives the second choice by
+\((1+S/3)/2>.592\).
+
+The computation in \sref{sec:prices}, with \(1.48\) replacing
+\(1.19\) and the two residual choices above, gives
+\begin{equation}\label{eq:fivecost}
+         p_1=.5636,\qquad v=.262,\qquad w=.146,\qquad
+                           \psi_4=.128 .
+\end{equation}
+Here \(\psi_1=p_1,\ \psi_2=v,\ \psi_3=w\).
+Representatives using a pure label cost at most \(.5\) per
+unit, by retaining its diagonal one. Ordinary atoms with
+\(j=2\) and both labels pure cost at most
+\(3-2\sqrt2<.172\) per unit if both labels are selected.
+For the one-leaf and all-\(Q\) parts of \(\mathcal T\)
+we may take \(\alpha_0=.684,\ \alpha_1=.660\). The former
+cost is at most \(.260\) if at least one label is high.
+All other bounds of \sref{sec:prices} hold with \(.88\)
+replaced by \(.82\), still taking \(\gamma=.28\).
+To check these bounds in \eqref{eq:G}, it suffices to fix the
+number of residual positions of each kind, since permuting
+positions of the same kind does not change the expression.
+
+We have \(\Delta+E_0\ge(6-\delta)\delta\), leaving at least
+\(\delta\) after allowing \(4\delta\) for the users of
+anchor labels. Write \(K\) for the sum of the stated costs of
+all ordinary atoms. Thus
+\begin{equation}\label{eq:fivebudget}
+ \begin{aligned}
+ f-1+\delta+8\xi+.82Z+H_*&\le K+.684(T-F)+.660F,\\
+ K&\le v(3+f+\delta+\xi-T)+(p_1-v)A .
+ \end{aligned}
+\end{equation}
+A saving in a stated cost may always be retained. For \(r\ge2\)
+we can also add \(\gamma(3+f-\delta-X-D_0)\) to the left of
+the first inequality after changing \(.82Z\) to \(.54Z\),
+by the proof of \eqref{eq:ordinaryboost}.
+
+\pp{Paired colors are impossible}
+Suppose there are \(b\ge1\) paired colors. Their representative
+mass is at most \(b(2-T)\) since each corresponding common
+label contains all of \(\mathcal T\). At least one free color
+contains no single center, so the other representatives have
+mass at most \(f-1-b\). Every member of \(\mathcal T\)
+uses at least one selected pure label, so retaining its full
+diagonal in \eqref{eq:G} gives cost at most \(.646\) for both
+types. Also the specified center sets in the
+anchor colors show that at most \(8-2r-T\) mass can be ordinary.
+It would follow that
+\[
+ f-1\le v(8-2r-T)+(.5-v)b(2-T)+(p_1-v)(f-1-b)+.646T.
+\]
+For fixed \(1\le b\le f-1\), the right side is affine in
+\(T\). At \(T=0\), it equals \(f-1-(1-p_1-v)(f-1-b)\).
+If \(r\ge2\), then \(T=0\). If \(r\le1\), the value at the
+other endpoint \(T=2\) is strictly less than \(f-1\).
+Hence equality is necessary, with \(b=f-1\) and \(T=0\). The \(2b\) representatives then
+have mass one each. The remaining nonanchor mass \(r\)
+consists of double centers without \(Q\), by equality in
+the budget. Each has one center in a specified set of an
+anchored color and the other in the sole remaining free
+color, since the paired colors have no further center
+blocks. For each anchor these double centers must have their
+free center in the block containing the anchor. Their charge
+columns would coincide if there were two, so the second
+specified set in each anchor color is a single atom of mass
+one. Together with the anchors and representatives, these give
+\(2r+2b=8\) atoms of mass one. By capacity, a block with a
+center has just one center and no \(Q\) user, and a pure
+block has at most two atoms. Thus every color is a star
+forest, a contradiction.

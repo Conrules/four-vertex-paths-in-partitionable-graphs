@@ -1,0 +1,198 @@
+\section{Integer entries in a trace estimate}\label{sec:rounding}
+
+In the remaining range of colors we use the fact that the
+number of repeated contacts between two atoms is an integer.
+For a group \(S\), this allows us to compare a weighted sum of
+the entries of a matrix with the trace of its square. We first
+prove the resulting refinement of \textbf{Lemma~\ref{lem:trace}}.
+
+\begin{lemma}\label{lem:rounded}
+On a finite index set \(Y\) let \(U\) be symmetric and entrywise
+nonnegative, let \(A\preceq U\) be nonpositive on
+\(\ker C^\T\), and take \(d\ge\rank C\). Assume that
+\(A_{xx}\ge b_x>0,\ u>0,\ h\ge Uu\).
+Let \(S\) range over disjoint nonempty groups of indices with
+union \(X\), partitioned into \(p\) colors of groups. Suppose
+\begin{enumerate}
+\item \(b_x=1\) on \(X\), \(A_{XX}=U_{XX}\), and the off-diagonal
+entries of each \(U_{SS}\) are integers.
+\item Each group has a nonnegative column \(c_S\) on \(Y\) whose
+restriction to \(X\) is the indicator of \(S\). Differences of
+columns of the same color lie in \(\im C\).
+\item \(s_S=\sum_{x\in S}u_x\le1\) for each group.
+\end{enumerate}
+For \(2/3<z=\tau^2<1,\ \tau>0\), put
+\[
+ a=1/z-1,\quad b=(1-\tau)^2,\quad
+ \omega=\frac{a(1-a)}{1-2a}+\frac bz,\qquad
+                 \ell_S=\big[b s_S-(1-z)(1-s_S)\big]_+ .
+\]
+Then
+\begin{equation}\label{eq:rounded}
+\begin{aligned}
+ \sum_Y u_x h_x+zd\ \ge{}&
+        2\tau\sum_X u_x+\sum_S\ell_S-2pb\\
+       &+\sum_{x\in Y\setminus X}u_x
+             \left(h_x+\frac z{h_x}
+                       \left(b_x-\omega\sum_S c_S(x)^2\right)\right).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reduce the diagonal entries of both \(U,A\) on \(X\) to one.
+This subtracts the same nonnegative diagonal matrix from both
+matrices, so \(U-A\) is unchanged. The quadratic form of \(A\)
+and the entries of \(Uu\) can only decrease. Thus the hypotheses
+still hold. Put
+\[
+ t_x=u_x/h_x,\quad W=\diag(\sqrt{t_x}),\qquad
+ M=WAW,\quad V=WUW,\quad K=\Id-V,\quad
+                       \sigma=d-\sum_Y b_xt_x .
+\]
+As in \textbf{Lemma~\ref{lem:trace}}, \(M\preceq V\preceq\Id\).
+Let \(P\) be the orthogonal projection onto \(\im(WC)\).
+Write \(M_-\) for the positive semidefinite negative part.
+Then
+\begin{equation}\label{eq:twoslack}
+ \sigma\ge\tr(PK),\qquad
+ \sigma\ge\tr M_-\ge\sum_S n_S,\qquad n_S=\tr(M_{SS})_- .
+\end{equation}
+Indeed, \(M\) is nonpositive on \(\ker(C^\T W)=\ker P\) and
+\(\tr M\ge\sum_Y b_xt_x\). Hence
+\[
+  \sum_Y b_xt_x\le\tr M\le\tr(PM)\le\tr(PV)
+      =\tr P-\tr(PK)\le d-\tr(PK).
+\]
+Also \(M\) has at most \(d\) positive eigenvalues, each at most
+one, so \(\tr M+\tr M_-\le d\). Finally, let \(P_-\) be the direct
+sum of the negative spectral projections of the principal
+submatrices \(M_{SS}\), extended by zero outside \(X\).
+Then \(\sum_S n_S=-\tr(P_-M)\le\tr M_-\). This proves
+\eqref{eq:twoslack}.
+
+\pp{An integer inequality in one group}
+Put \(T_S=\sum_{x\in S}t_x,\ g_S=W\one_S/\sqrt{T_S}\) and
+\(E_S=g_S^\T K g_S\). Write
+\(F(T)=\lfloor T\rfloor+\{T\}^2\), with \(\{T\}\) denoting
+fractional part. We claim
+\begin{equation}\label{eq:integergap}
+                   E_S+n_S\ge D(T_S),\qquad D(T)=1-F(T)/T .
+\end{equation}
+Write \(T=T_S\) and \(n=n_S\). Since \(A_{xx}=1\) on \(S\),
+we have \(\tr M_{SS}=T\), and the sum of the positive eigenvalues
+of \(M_{SS}\) is \(T+n\). For \(T<1\) it follows that
+\(1-E_S=g_S^\T Vg_S=g_S^\T Mg_S\le T+n\), as required since
+\(D(T)=1-T\). For \(T\ge1\), each entry of \(U_{SS}=A_{SS}\) is a
+nonnegative integer. Thus \(U_{xy}\le U_{xy}^2\), giving
+\[
+ T(1-E_S)=\sum_{x,y\in S}t_xt_y U_{xy}
+            \le\tr(M_{SS}^2)\le F(T+n)+n^2 .
+\]
+For the last inequality, the positive eigenvalues lie in \((0,1]\).
+Their squared sum is at most \(F(T+n)\), since it is maximized by
+taking as many ones as possible and at most one fractional entry.
+The squared sum of the negative eigenvalues is at most \(n^2\).
+Writing \(r=\{T\}\), we have \(D(T)=r(1-r)/T\).
+If \(n\ge D(T)\), the result follows from \(E_S\ge0\). Otherwise
+\(n<r(1-r)/T\le1-r\) and
+\(2(r+n)\le4r/(1+r)\le1+r\le T\).
+Here we used \(T\ge1+r\). Since \(r+n<1\), we obtain
+\(F(T+n)+n^2=F(T)+2n(r+n)\le F(T)+Tn\), which gives
+\eqref{eq:integergap}.
+
+\pp{Projection after truncation}
+For this step keep only groups with \(T_S>1,\ \ell_S>0\).
+Let \(G,Z\) have respective columns \(g_S\) and
+\(W(c_S-\one_S)/\sqrt{T_S}\) for these groups.
+Thus \(G^\T G=\Id,\ G^\T Z=0\), and \(Z\) is entrywise
+nonnegative. Define
+\[
+ \varepsilon=b/(za),\qquad
+ d_S=\min(1,\sqrt{\varepsilon/E_S}),\quad
+ D_1=\diag(d_S),\qquad L=D_1G^\T KG D_1 ,
+\]
+taking \(d_S=1\) if \(E_S=0\).
+The matrix \(L\) is positive semidefinite since \(K\succeq0\).
+Its diagonal entries are \(\min(E_S,\varepsilon)\), and its
+off-diagonal entries are nonpositive since the columns of \(G\)
+are nonnegative with disjoint supports and \(K=\Id-V\). Hence
+\(L\preceq2\varepsilon\Id\), since
+\(v^\T Lv+|v|^\T L|v|\le2\varepsilon\|v\|^2\).
+Set
+\[
+ S_0=D_1 Z^\T Z D_1,\quad R=(\Id+S_0)^{-1/2},\qquad
+                            B=(G+Z)D_1R .
+\]
+Since \(G^\T Z=0\) and \(D_1^2\preceq\Id\),
+\(B^\T B=R(D_1^2+S_0)R\preceq R(\Id+S_0)R=\Id\). Let \(Q\) be the orthogonal
+projection onto the subspace of coefficient vectors \(v\)
+with \(\sum_S(D_1Rv)_S/\sqrt{T_S}=0\) in each color.
+Thus \(\rank(\Id-Q)\le p\) and \(\im(BQ)\subseteq\im(WC)\)
+by the same-color difference hypothesis. Indeed, each column
+of \(G+Z\) is \(Wc_S/\sqrt{T_S}\), and the coefficients of the
+\(Wc_S\)'s in each color sum to zero. Since \(BQ\) is a contraction
+with image in \(\im P\), we have \(BQB^\T\preceq P\).
+
+Use the Frobenius norm and put
+\(J=\sum_{x\in Y\setminus X}t_x\sum_S c_S(x)^2\), allowing
+all groups in \(J\). We have
+\begin{align*}
+ \|K^{1/2}GD_1RQ\|_F^2
+ &\ge\tr(LR^2)-2\varepsilon p\\
+ &\ge\tr L-\tr(LS_0)-2\varepsilon p\\
+ &\ge\sum_{S\ {\rm kept}}\min(E_S,\varepsilon)
+                               -\varepsilon J-2\varepsilon p .
+\end{align*}
+For the first inequality, the left side is \(\tr(QRLR)\), and
+discarding the subspace \(\im(\Id-Q)\) costs at most
+\(2\varepsilon p\) since \(RLR\preceq2\varepsilon\Id\).
+For the second we use \(R^2\succeq\Id-S_0\). For the third,
+\(S_0\) is entrywise nonnegative, so the signs of the off-diagonal
+entries of \(L\) give \(\tr(LS_0)\le\varepsilon\tr S_0\).
+Now \(\tr S_0\le J\), since \(d_S\le1\), \(T_S>1\), and \(Z\)
+vanishes on \(X\).
+Also
+\(\|K^{1/2}ZD_1RQ\|_F^2\le\|K^{1/2}ZD_1\|_F^2\le J\),
+since \(V,Z\) are entrywise nonnegative.
+Apply
+\(\|A_1+A_2\|_F^2\ge\theta\|A_1\|_F^2-
+\theta\|A_2\|_F^2/(1-\theta)\), with \(\theta=a/(1-a)<1\),
+to these two matrices. By \eqref{eq:twoslack},
+\(\sigma\ge\tr(PK)\ge\|K^{1/2}BQ\|_F^2\).
+Combine this bound with weight \(1-a\) and the negative part
+bound with weight \(a\). This gives
+\[
+ \sigma\ge a\sum_{S\ {\rm kept}}
+      \big(\min(E_S,\varepsilon)+n_S\big)-2a\varepsilon p-\omega J .
+\]
+
+\pp{Recovering mass from the trace}
+For every group Cauchy's inequality gives
+\[
+ \sum_{x\in S}t_x(h_x-\tau)^2\ge H_S=(s_S-\tau T_S)^2/T_S .
+\]
+If \(\ell_S>0\) then \(s_S>(1+\tau)/2>\tau\).
+In this case \((s_S-\tau)^2-\ell_S=(1-s_S)^2\). Thus for
+\(T_S\le1\) we have \(H_S\ge(s_S-\tau)^2\ge\ell_S\).
+For \(T=T_S>1\),
+\[
+ (s_S-\tau)^2-H_S=(T-1)(s_S^2/T-z)\le zaD(T).
+\]
+For \(T\ge1/z\) the left side is nonpositive as \(s_S\le1\).
+If \(1<T<1/z=1+a\), then \(T<2\) and \(D(T)=(T-1)(2-T)/T\).
+Using \(s_S\le1\), the inequality reduces to
+\(a-(T-1)\le a(2-T)\), which follows from \(a<1\). Thus for a kept group,
+\[
+       H_S+za\big(\min(E_S,\varepsilon)+n_S\big)\ge\ell_S ,
+\]
+by \eqref{eq:integergap} if \(E_S<\varepsilon\), and by
+\(za\varepsilon=b\) otherwise. Finally expand
+\[
+ \sum_Y u_x h_x+zd
+ =2\tau\sum_X u_x+\sum_X t_x(h_x-\tau)^2+z\sigma+
+           \sum_{Y\setminus X}u_x(h_x+zb_x/h_x)
+\]
+and substitute the bound on \(\sigma\). The term \(2za\varepsilon p\)
+equals \(2pb\), and \(z\omega J\) gives the correction on
+\(Y\setminus X\). This proves \eqref{eq:rounded}.
+\end{proof}

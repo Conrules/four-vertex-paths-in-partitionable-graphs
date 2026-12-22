@@ -1,0 +1,167 @@
+\section{Stability in five colors}\label{sec:stability}
+
+To determine the constant terms in the Ramsey numbers, we need
+to control the colors between clusters in the original graph.
+For this purpose, we keep every color of density at least \(d\)
+on each regular pair. The uniqueness of the colors in the
+classification then bounds the number of edges of any other color.
+
+\begin{prop}\label{prop:stable}
+Suppose \(L\) tends to infinity through even integers and
+a five-coloring of \(K_N\), \(N=4L+o(L)\), contains no
+monochromatic \(C_L\). On a subsequence, after removing
+\(o(L)\) vertices, we have one of the following partitions.
+\begin{enumerate}
+\item There are eight clusters of size \(L/2+o(L)\). The prescribed
+colors between them are those of the paired stars.
+\item There are sixteen clusters of size \(L/4+o(L)\). The prescribed
+colors between them are those of an affine plane of order four.
+\end{enumerate}
+In both cases every remaining vertex is incident with only \(o(L)\)
+cross-edges of a color other than the prescribed one,
+uniformly over the vertices. The same conclusions hold
+for a five-coloring with no monochromatic \(P_m\) when
+\(N=4m+o(m)\), replacing \(L\) by \(m\) in the cluster sizes.
+\end{prop}
+
+\subsection{Lengths inside a regular pair}
+Let \(d>0\) be sufficiently small, \(\eps=d^6\), and let two
+sets \(A,B\) of size \(M\) form an \(\eps\)-regular pair of
+density at least \(d\) in one color. Thus any two subsets,
+one on each side and each of size at least \(\eps M\), have
+density differing from the original by at most \(\eps\).
+In particular for \(Y\subseteq B,\ |Y|\ge\eps M\), all but
+at most \(\eps M\) vertices of \(A\) have at least
+\((d-\eps)|Y|\) neighbors in \(Y\). The same holds with
+the sides interchanged.
+
+Take \(A'\subset A,\ B'\subset B\) of equal size \(a\ge M/3\)
+and \(x\in A\setminus A',\ y\in B\setminus B'\). Suppose
+\(x,y\) each have at least \(dM/4\) neighbors in \(B',A'\),
+respectively. For \(M\) sufficiently large in terms of \(d\)
+put \(h=\lceil d^2M\rceil\). We can find an \(x,y\)-path
+of any length \(2s+1\) edges, \(1\le s\le a-2h\), with all
+internal vertices in the two subsets.
+
+Indeed, reserve a set \(R\) of \(h\) neighbors of \(y\) in \(A'\).
+Choose the internal vertices of
+\(x,b_1,a_1,\ldots,b_s,a_s,y\) in this order, using
+\(B'\) for the \(b_i\), \(A'\setminus R\) for the \(a_i\)
+with \(i<s\), and \(R\) for \(a_s\). Since \(s\le a-2h\),
+each of these sets has at least \(h\) unused vertices when
+needed. Up to and including \(b_s\), choose a neighbor of
+the preceding vertex that is adjacent to at least a
+\(d-\eps\) fraction of the unused vertices of the next set.
+Initially there are at least \(dM/4\) candidates, and
+subsequently there are at least \((d-\eps)h>\eps M\).
+Regularity excludes at most \(\eps M\) of them at each choice.
+Finally, any neighbor of \(b_s\) in \(R\) can serve as \(a_s\).
+
+\subsection{Connected basic matchings in the reduced graph}
+Apply the multicolor regularity lemma
+\cite[Theorem~4.2]{reg} with parameter \(\eps/10\).
+Take \(d\to0\) sufficiently slowly, with \(\eps=d^6\).
+Trim at most one vertex from each of the \(t\) equitable parts.
+This gives \(t\ge1/d\) equal parts of size \(M\) and an
+exceptional set of at most \(\eps N\) vertices. A regular
+pair before trimming is \(\eps\)-regular afterwards, by
+comparing the densities of both the trimmed pair and its
+large subsets to the old density. Taking the union of the
+five exceptional pair sets leaves at most \(\eps t^2\)
+unordered pairs failing regularity in some color. We may assume that \(t^2=o(d^2 M)\). Indeed, for each fixed
+\(d\) the regularity lemma bounds \(t\) independently of \(N\),
+so we may take \(N\) sufficiently large before decreasing \(d\). In the graph on these parts delete the failing pairs
+and give each other pair every color of density at least
+\(d\). Each retained pair receives at least one color.
+
+We claim that within any component of any one color, a
+basic \(2\)-matching covering \(p\) parts satisfies
+\begin{equation}\label{eq:reducedmatch}
+                       pM<(1+10d)L .
+\end{equation}
+Suppose otherwise. For a single matching edge allocate to it
+\(\lfloor(1-d)M\rfloor\) vertices at each end. At each part
+of an odd cycle allocate disjoint sets of
+\(\lfloor(1-d)M/2\rfloor\) vertices to the two incident cycle
+edges. Every part retains at least \(dM\) buffer vertices.
+If \(\mathcal M\) is the set of allocated edges and \(M_e\)
+is the allocation at each end of \(e\), then
+\[
+       M_e\ge M/3,\qquad
+       2\sum_{e\in\mathcal M}M_e\ge (1-d)pM-2p .
+\]
+Fix a root part. For each \(uv\in\mathcal M\), walk from the
+root to \(u\) by a simple path, traverse \(uv,vu,uv,vu\)
+and return along the reversed path. Mark only the first of
+the four traversals. Concatenating these walks gives a closed walk of even length
+\(b=O(t^2)\) with nonadjacent marks, since
+\(|\mathcal M|\le t\) and each walk has length at most \(2t+2\).
+
+Realize the cyclic positions by distinct buffer vertices,
+requiring adjacency at all unmarked steps. At each endpoint
+of a marked step require at least \(dM/4\) neighbors in the
+opposite allocation. Each allocation has size at least \(M/3\), so regularity
+excludes at most \(\eps M\) buffer vertices at an endpoint.
+Since no position belongs to two marked steps, every position
+has at least \((d-\eps)M\) candidates. Removing the marked
+steps leaves paths, which we embed in order. Require each
+vertex with a successor to be typical into its successor's
+candidate set as in the preceding subsection. At most
+\(\eps M\) choices are atypical, while a preceding vertex
+supplies at least \((d-\eps)^2M\) choices before we exclude
+\(O(t^2)\) used vertices.
+
+Replace each marked step independently by one of the paths
+constructed above, using the two sets allocated to its edge.
+The allocations are pairwise disjoint and avoid all buffer
+vertices, so the resulting cycle is simple. Replacing the
+mark on \(e\) increases the length by \(2s_e\), where
+\(s_e\) can be any integer from \(1\) to \(M_e-2h\).
+Thus we obtain every even length from \(b+2|\mathcal M|\)
+to \(b+2\sum_{e\in\mathcal M}(M_e-2h)\).
+The former is \(o(L)\), and the latter is at least
+\((1-d-4d^2-6/M)pM>L\). This proves \eqref{eq:reducedmatch}.
+
+\subsection{Bounded types and the limit}
+Apply \textbf{Lemma~\ref{lem:doublecover}} in each component. Use the
+resulting charges as roles and assign each part mass
+\(2M/((1+10d)L)\). By \eqref{eq:reducedmatch}, every block
+has charge at most two. Every color of a retained pair is
+a contact. We still have to account for missing pairs and
+self-pairs.
+
+Replace all blocks of mass at most two by pure blocks and
+repeatedly merge pure blocks of combined mass at most two in
+the same color. This keeps all contacts. In each color the
+sum of the masses of any two blocks now exceeds two. The
+total mass is \(8+o(1)\), so there are at most eight blocks
+per color for large \(L\). Indeed for nine or more the
+average of the pair sums would be below two. Classifying a
+part by all five block labels and roles gives at most \(24^5\)
+types. Discard types occurring at most \(2\sqrt\eps\,t+2\)
+times, losing \(o(t)\) parts. For two distinct surviving types, the product of their sizes
+exceeds \(\eps t^2\). For a single surviving type of size \(a\),
+we have \(\binom a2>\eps t^2\). Since at most \(\eps t^2\)
+pairs are missing, there is a retained pair between any two
+surviving types and within each such type. Thus aggregating
+each type gives a model satisfying the self-pair condition.
+
+Pass to a subsequence with fixed types, labels and roles
+and convergent masses. Discard types of limiting mass zero.
+The resulting model has mass eight and satisfies all capacity
+inequalities. Apply \textbf{Theorem~\ref{thm:classification}} and group the
+original parts according to the resulting clusters. The lost
+vertices number \(o(L)\). For a retained pair between distinct clusters, every color
+of density at least \(d\) gives a contact between the two
+limiting atoms. The classification allows only the prescribed
+color. Thus each of the other four colors has density below \(d\).
+There are at most \(4dM^2\) wrong edges per retained pair
+and at most \(\eps t^2M^2\) more from missing pairs. The
+total is \(o(L^2)\). If this number is \(E>0\), move vertices
+incident with more than \(\sqrt E\) wrong edges into the
+exceptional set. This costs at most \(2\sqrt E=o(L)\) more
+vertices and gives the uniform conclusion.
+
+A coloring without a monochromatic \(P_m\) has no monochromatic
+cycle of length \(2\lceil m/2\rceil\). Applying the cycle
+conclusion at this length proves \textbf{Proposition~\ref{prop:stable}}.

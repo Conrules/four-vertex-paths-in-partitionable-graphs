@@ -1,0 +1,416 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\EG}{Erd\H{o}s--Gallai}
+\newcommand{\bad}{\mathcal B_n}
+\newcommand{\distT}{\mathop{\rm dist}\nolimits_T}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\ddk}{D_k}
+
+\begin{document}
+
+\paperheading{When Cut Sequences Violate the Shifted Erd\H{o}s--Gallai Inequalities}{When Cut Sequences Violate the Shifted Erdos--Gallai Inequalities}
+
+\paperabstract{Hofmann asked which graphs violate the shifted Erd\H{o}s--Gallai inequalities for cut sequences and whether almost all graphs satisfy them. We express the defect at each index as a maximum over trees of vertex sets and families of edge-disjoint paths. This gives a construction of all exceptions. We prove that the largest defect for graphs of order $n$ is $n+2-\lceil 2\sqrt{2n}\rceil$. We also determine the asymptotic proportion of exceptions among both labeled and unlabeled graphs. In either model almost all exceptions are obtained by one of two extensions of a graph of order $n-6$.}{cut sequence, Erd\H{o}s--Gallai inequalities, extremal graph theory}
+
+\section{Introduction}
+Let $G$ be a connected simple graph of order $n\ge2$. Write $\lambda_G(x,y)$ for local edge connectivity, the maximum number of edge-disjoint paths between $x$ and $y$. A Gomory--Hu tree \cite{GH} on $V(G)$ has the following properties. Each tree edge $xy$ has weight $\lambda_G(x,y)$, and the two components on deleting it define an edge cut in $G$ of that size. Thus $\lambda_G(x,y)$ for any pair is the minimum weight on the tree path.
+
+At any level $p$, the relation $x=y$ or $\lambda_G(x,y)\ge p$ partitions the vertices into classes. Their number is $n$ minus the number of tree edges of weight at least $p$. The \emph{cut sequence} $c_1\ge\cdots\ge c_{n-1}$ of tree weights is therefore independent of the tree. Define
+\begin{equation}\label{eq:defect}
+ \ddk(G)=\sum_{i=1}^k c_i-k^2-\sum_{i=k+1}^{n-1}\min(k,c_i-1)
+       \qquad (1\le k<n).
+\end{equation}
+Hofmann's shifted inequalities are $\ddk(G)\le0$ for all $k$. They are the usual \EG{} inequalities on $(c_i-1)$, with no parity requirement. Let $\bad$ denote the connected graphs on $n$ vertices with a positive defect at some index.
+
+Motivated by examples of split graphs and an enumeration through order ten, Hofmann~\cite[pp.~87--88, 118]{Hof} asked how to characterize and construct the graphs in $\bad$, and whether their proportion tends to zero. We answer both questions.
+
+In \textbf{Theorem~\ref{th:rule}}, we express $\ddk(G)$ in terms of a forest of pairs of vertices, edge-disjoint paths joining each pair and a tree on a partition of $V(G)$. This gives a construction of all graphs with $\ddk(G)>0$. Our first extremal result determines how large the defect can be.
+
+\begin{theorem}\label{th:max}
+Over connected simple graphs of order $n$ one has
+\[
+ \max_G\ddk(G)=\left\lfloor\frac{(n-k-1)(k-1)}{k+1}\right\rfloor,
+ \qquad \max_{G,k}\ddk(G)=n+2-\left\lceil 2\sqrt{2n}\right\rceil.
+\]
+\end{theorem}
+
+For the second question, write $\fall n6=n(n-1)\cdots(n-5)$ and let $G(n,p)$ be the random graph on $n$ labeled vertices in which edges are present independently with probability $p$.
+
+\begin{theorem}\label{th:asympt}
+For fixed $0<p<1$, put $m=n-6$ and $q=1-p$. Then
+\begin{equation}\label{eq:asympt}
+ \Pr(G(n,p)\in\bad)\ \sim\
+ \fall n6\left(\frac{p^{3m+9}q^{3m+6}}{6}
+             +\frac{p^{4m+10}q^{2m+5}}{8}\right).
+\end{equation}
+The same estimate holds conditionally on connectivity. Among the unlabeled connected graphs the fraction in $\bad$ is asymptotic to $2\fall n6\,2^{-6n+21}$.
+\end{theorem}
+In particular, the proportion of labeled connected graphs in $\bad$ is asymptotic to $\frac7{24}\fall n6\,2^{-6n+21}$. To explain both constants, we show that almost all graphs in $\bad$ are obtained from a graph on $n-6$ vertices by one of the two constructions in Figure~2.
+
+\section{A Construction of All Exceptions}
+Start with $n$ vertices in $t$ nonempty bags, where $1\le t<n$, and a tree $T$ on the bags. Put $h=n-t$. Choose a forest $F$ of $k\ge1$ pairs of vertices, each pair within a bag. The pairs are requests for paths and need not be graph edges. Necessarily $k\le h$.
+
+For each pair $e$ prescribe a family of $p_e$ edge-disjoint paths joining it. Paths may visit other bags, and paths belonging to different requests may reuse edges. Include the union of their edges in a simple graph on the given vertices. Add arbitrary edges within bags. For each edge $uv$ between bags charge the distance in $T$ between its two bags, charging each graph edge only once. Allow arbitrary additional edges between bags and require that $G$ be connected. Write $B_u$ for the bag containing $u$. To obtain the graphs with $\ddk(G)>0$, impose the additional condition
+\begin{equation}\label{eq:construction}
+   W=\sum_{uv\in E(G)}\distT(B_u,B_v)
+       \ \le\ \sum_{e\in F}p_e-kh+t-2 ,
+\end{equation}
+where edges on the prescribed paths are included in the sum. For $t=1$, the right side is negative since $p_e\le n-1$ for each pair. Thus a construction satisfying~\eqref{eq:construction} necessarily uses at least two bags.
+
+\begin{theorem}\label{th:rule}
+For a connected graph $G$ of order $n$ and $1\le k<n$,
+\[
+ \ddk(G)=\max\left\{\sum_{e\in F}p_e-kh+t-1-W\right\},
+\]
+where the maximum is over all choices of the partition, $T$, $F$ and path families in $G$ described above, without imposing~\eqref{eq:construction}. In particular, the construction with~\eqref{eq:construction} gives precisely the graphs with $\ddk(G)>0$. Allowing $k$ to vary gives precisely $\bad$.
+\end{theorem}
+\begin{proof}
+Since $c_1\ge\cdots\ge c_{n-1}$, the indices $i>k$ with $c_i-1\ge k$ form an initial segment of the tail. Consequently,
+\begin{equation}\label{eq:linear}
+  \ddk=\max_{k\le h\le n-1}
+      \left(\sum_{i=1}^k c_i-kh-\sum_{i>h}c_i+n-h-1\right).
+\end{equation}
+Indeed, choosing $k$ for $k<i\le h$ and $c_i-1$ for $i>h$ in the tail gives the expression in parentheses. Taking the smaller term at every index gives equality.
+
+For a prescribed construction, $\sum_{e\in F}p_e\le\sum_{i=1}^k c_i$. Indeed at level $p\ge1$ the requests having at least $p$ paths form a forest within the level classes, so their number is at most $n$ minus the number of those classes. Sum over levels, also using the bound $k$ at each level.
+
+Each of the $t-1$ tree edges of $T$ gives a cut by separating its two sides of bags. The sizes sum to $W$. If $j$ of the cuts have size at most $b$, deleting the corresponding edges of $T$ partitions the bags into $j+1$ groups. No level-$(b+1)$ class crosses groups. Hence at least $j$ cut weights are at most $b$. In increasing order the $t-1$ smallest cut weights are bounded term by term by these cut sizes. Thus $\sum_{i>h}c_i\le W$. As $n-h=t$, it follows from~\eqref{eq:linear} that $\ddk(G)\ge\sum_{e\in F}p_e-kh+t-1-W$.
+
+For the reverse inequality, take a maximizing $h$ in~\eqref{eq:linear}. In a Gomory--Hu tree take the first $h$ edges in weight order and use their components, including singletons, as the bags. Contract the bags to get $T$. The first $k$ tree edges give $F$, and for each take a maximum path family. These choices give $\sum p_e=\sum_{i\le k}c_i$ and $W=\sum_{i>h}c_i$, by the fundamental cut property. Thus the maximum is attained. Since all quantities are integers, positivity is equivalent to the existence of a choice satisfying~\eqref{eq:construction}.
+\end{proof}
+
+Thus one can verify a violation by checking the paths, the forest $F$, the tree $T$ and the inequality~\eqref{eq:construction}. No minimum-cut computation is needed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.85]
+\node[group,minimum width=2.2cm,minimum height=1.55cm] (C) at (0,0) {};
+\foreach \a/\x/\y in {u/-.6/-.47,v/.6/-.47,w/0/.47}{\node[vtx] (\a) at (\x,\y){};}
+\draw[edge] (u)--(w)--(v)--(u);
+\foreach \a/\x/\y in {a/-2.5/0,b/2.5/0,c/0/-1.65}{
+\node[draw=ember,fill=peach,circle,minimum size=.6cm] at (\x,\y){};
+\node[hot] (\a) at (\x,\y){};}
+\draw[imp] (u)--(a)--(w)--(b)--(v)--(c)--(u);
+\node[anchor=west,lab,align=left,text width=6.3cm] at (3.55,-.4){The bag tree is a star. Its center holds the three dark vertices. Each leaf is a singleton. Any two triangle edges can serve as the forest.};
+\end{tikzpicture}
+\caption{A certificate with $k=h=2$, $t=4$, $\sum p_e=8$ and $W=6$. Section~7 lists the paths.}
+\end{figure}
+
+\section{The Maximum Defect}
+Contracting a bridge removes exactly one weight equal to one. Indeed, at each level at least two, contraction merges the classes of its two endpoints and changes no others. The sides then share a single vertex, and connectivity from one side to the other is the smaller of the connectivities to that vertex. This also proves the assertion when the contracted graph is a singleton. Simplicity is preserved.
+
+\begin{lemma}\label{lem:bound}
+Put $m=\#\{i:c_i\ge2\}$. If $k>m$ then $\ddk\le0$. Otherwise
+\begin{equation}\label{eq:strong}
+      \ddk\le
+       \sum_{\substack{i>k\\2\le c_i\le k}}\left(1-\frac{c_i}{k+1}\right)
+       \le \ell\,\frac{k-1}{k+1},
+\end{equation}
+where $\ell$ is the number of summands.
+\end{lemma}
+\begin{proof}
+After contracting all bridges we have $m+1$ vertices, so every nonunit weight is at most $m$. For $k>m$ the first $k$ weights sum to at most $m^2+k-m\le k^2$. For $k\le m$ the unit weights do not affect \eqref{eq:defect}. Work in the contracted graph.
+
+Order the cut-tree edges by decreasing weight. Let $F,H$ be the forests of its first $k$ and first $h$ edges respectively, where $h=\max(k,\#\{i:c_i>k+1\})$. Root the component of $F$ containing the first tree edge at one endpoint of that edge. Root each remaining nontrivial component arbitrarily. Charge every edge of $F$ to its child, and charge that heaviest edge once more to its chosen root. This marks $k+1$ vertices, each charged at most its degree.
+
+Write $h_i+1$ for the orders of the components of $H$ and $s_i$ for their counts of marked vertices. Then $\sum h_i=h$, $\sum s_i=k+1$, and $s_i\le h_i$ except possibly at the component of the extra root. Every marked component has $h_i\ge1$. Internal edges contribute at most $\sum s_i h_i$ to the marked degree sum. Between components, every graph edge is counted at least once by the fundamental cuts of the tree edges outside $H$. Only edges with two marked ends could need another count. Thus
+\begin{align}
+ \frac{k+1}{k}\sum_{i=1}^k c_i
+  &\le c_1+\sum_{i=1}^k c_i
+  \le\sum_i s_i h_i+\sum_{i<j}s_i s_j+\sum_{i>h}c_i \notag\\
+  &\le (k+1)h+\sum_{i>h}c_i
+   =k(k+1)+\sum_{i=k+1}^m\min(k+1,c_i).
+   \label{eq:marked}
+\end{align}
+Here $s_i s_j\le s_i h_j+s_j h_i$, strictly if both components are marked. To see strictness, suppose $s_i,s_j>0$ and, without loss of generality, $s_i\le h_i$. Then $s_i s_j\le s_j h_i$ and $s_i h_j>0$. Multiplying~\eqref{eq:marked} by $\frac{k}{k+1}$ and subtracting the right side of the shifted inequality gives~\eqref{eq:strong}. Each tail entry at least $k+1$ cancels, and each smaller one gives $1-\frac{c_i}{k+1}$.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{th:max}}]
+By \textbf{Lemma~\ref{lem:bound}}, $\ell\le n-k-1$ and integrality gives the stated upper bound at each $k$. We show that the bound is attained. Start with a clique $A$ of size $a=k+1$. Add $n-a$ independent vertices, each joined to the two ends of a selected pair of $A$. Take as many complete rounds of all $\binom a2$ pairs as possible. Select the remaining pairs from a simple graph on $A$ with degrees differing by at most one. Such a graph exists for each edge count. Whenever two degrees differ by at least two, move an edge from the higher to the lower using a neighbor of the former missed by the latter. Such a neighbor exists by the difference of the two degrees. Each move decreases the sum of their squares, so the procedure terminates.
+
+For $a\ge3$ the local connectivity of any two clique vertices equals the smaller degree. To see this, each complete round acts on cuts of $A$ as another copy of the clique, since every subdivided edge with separated ends must cross. For the last partial round consider a split with smaller side of size $j$ and an endpoint $v$ on that side. If $j=1$, the crossing pairs already give $d(v)$ edges. Otherwise the first clique contributes
+\[
+       j(a-j)=(a-1)+(j-1)(a-j-1)\ge (a-1)+(j-1).
+\]
+The last round loses at most $j-1$ of the selected incidences at $v$ to its own side. Each complete round contributes at least $a-1$. This proves the claim. Each added vertex has two edge-disjoint routes to any fixed clique vertex. The level classes then give connectivity two to every other vertex. For $a=2$, the edge and all length-two paths give the same conclusion directly.
+
+At each level $p$, all vertices of degree at least $p$ lie in the same class, and every other vertex forms a singleton. Thus the cut sequence is the degree list with one maximum omitted. The sum of the clique degrees is $ak+2(n-a)$ and their values differ by at most one. The largest clique degree is $k+\lceil \frac{2(n-a)}{a}\rceil$, so
+\[
+       \ddk=(n-a)-\left\lceil\frac{2(n-a)}{a}\right\rceil
+          = n+2-a-\lceil \frac{2n}{a}\rceil .
+\]
+The minimum of $a+\lceil\frac{2n}{a}\rceil$ for $2\le a\le n$ is the least integer $u$ such that $a(u-a)\ge2n$ for some $a$ in this range. Since $a(u-a)\le\lfloor\frac{u^2}{4}\rfloor$, we need $u\ge\lceil2\sqrt{2n}\rceil$. Equality is attained by taking $u=\lceil2\sqrt{2n}\rceil$ and $a=\lfloor\frac{u}{2}\rfloor$. This proves both formulas.
+\end{proof}
+
+\section{Two Six-Vertex Extensions}
+Let $J$ be any graph on $n-6$ vertices. In both constructions add a clique $A$, join all of $A$ to $J$, and give the other new vertices degree two with neighbors only in $A$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.94]
+\foreach \x/\kind in {0/1,7.7/2}{
+\begin{scope}[xshift=\x cm]
+  \node[group,minimum width=1.25cm,minimum height=1.55cm] (J) at (0,0){$J$};
+  \ifnum\kind=1
+   \foreach \i/\j in {1/1,2/0,3/-1}{\node[vtx] (a\i) at (2.7,\j){};
+    \draw[col] (J.east)--(a\i);}
+   \draw[edge] (a1)--(a2)--(a3) (a1) to[bend right=38] (a3);
+   \foreach \i/\j in {1/1,2/0,3/-1}{\node[hot] (b\i) at (4.7,\j){};}
+   \draw[imp] (a1)--(b1)--(a2)--(b3)--(a3)--(b2)--(a1);
+   \node[txt] at (2.5,-1.48){A \ \ $\lvert A\rvert=3$};
+  \else
+   \foreach \i/\j in {1/1.12,2/.4,3/-.4,4/-1.12}{\node[vtx] (c\i) at (2.7,\j){};
+    \draw[col] (J.east)--(c\i);}
+   \draw[edge] (c1)--(c2)--(c3)--(c4) (c1) to[bend right=53] (c4)
+      (c1) to[bend right=32] (c3) (c2) to[bend left=32] (c4);
+   \node[hot] (d1) at (4.7,.76){};\node[hot] (d2) at (4.7,-.76){};
+   \draw[imp] (c1)--(d1)--(c2) (c3)--(d2)--(c4);
+   \node[txt] at (2.5,-1.48){B \ \ $\lvert A\rvert=4$};
+  \fi
+\end{scope}}
+\end{tikzpicture}
+\caption{In type A the three new degree-two vertices use the three pairs of a triangle. In type B they use a perfect matching of a four-clique. A green line to $J$ denotes adjacency to every vertex of $J$.}
+\end{figure}
+
+\begin{lemma}\label{lem:six}
+Suppose $\ddk>0$, and let $\ell$ be as in \textbf{Lemma~\ref{lem:bound}}. Then $k+1+\ell\ge6$. Equality forces type A or B after all bridges are contracted. Conversely both types have a positive defect for every choice of $J$.
+\end{lemma}
+\begin{proof}
+The integer bound~\eqref{eq:strong} requires $k\ge2$. For $k=2$ it requires $\ell\ge3$, and for $k\ge3$ it requires $\ell\ge2$. Equality in the order bound thus gives $(k,\ell)=(2,3)$ or $(3,2)$. In each case $\frac{\ell(k-1)}{k+1}=1$, so all inequalities in \eqref{eq:strong} and \eqref{eq:marked} are equalities. Work after contracting bridges.
+
+All marked vertices lie in a single component $U$ of $H$, since the component estimate is strict for two marked components. No other component can have more than one vertex, since a positive $h_j$ outside $U$ would also give strictness. The marked set $A$ consists of $k+1$ vertices universal in $G[U]$. Their degrees are all equal, since the first $k$ weights are equal and all charges attain the corresponding degrees.
+
+Every edge between components has exactly one marked end and is counted by exactly one fundamental cut of a tree edge outside $H$. Thus all other components are singletons adjacent to $U$ in the contracted tree. Indeed, an edge to a singleton at tree distance greater than one would be counted at least twice, and each singleton has positive degree. Consequently the external degrees are precisely the tail weights after $h$. Values $k+1$ give vertices joined to all of $A$ and can be included in $J$ with $U\setminus A$. The other $\ell$ vertices all have degree two by equality in \eqref{eq:strong}. They meet each vertex of $A$ equally often. This forces the triangle or matching in Figure~2.
+
+Conversely the clique and the degree-two vertices give connectivity at least four between any two clique vertices, as in the sharpness construction. Every vertex of $J$ contributes at least one more edge to any cut splitting $A$. Thus the first $k$ weights are at least $4+|J|=n-2$. The $\ell$ degree-two vertices give at least $\ell$ weights at most two by the level description. At $k=|A|-1$, these bounds give
+\[
+     \ddk\ge k(n-2)-k(n-1-\ell)-\ell=1 .
+\]
+\end{proof}
+
+Every graph on $n-6$ vertices occurs as an induced subgraph of a member of $\bad$. In particular there is no bound on the number of vertices one must delete from an exception to obtain a split graph. For instance, take $J$ to be a disjoint union of $r$ four-cycles. A split graph cannot contain an induced four-cycle, so at least $r$ deletions are necessary. Section~5 will also show that six added vertices are best possible for a universal induced extension.
+
+\section{Vertices of Large and Small Degrees}
+Fix $0<p<1$ and put $q=1-p$. Choose $\eta>0$ small enough that $a=p-\eta>0$, $b=p+\eta<1$ and $a>\frac{(a+b)^2}{4}$. For a positive integer $L$, suppose a graph contains a set $U$ of at least $n-L$ vertices with
+\begin{equation}\label{eq:core}
+       \lambda(G[U])\ge an,\qquad d_G(v)\le bn\quad(v\in U),
+\end{equation}
+where $\lambda$ without two endpoints denotes global edge connectivity.
+
+\begin{lemma}\label{lem:core}
+For fixed $a,b,L$ as above and all sufficiently large $n$, if a connected graph satisfying \eqref{eq:core} has $\ddk>0$, then $k$ is bounded by a constant. Put $l=\#\{i:c_i\le k\}$. At least $k+1$ vertices have degree $n-O(1)$ and at least $l$ other vertices have degree $O(1)$. If $k+1+l=6$ the graph has type A or B.
+\end{lemma}
+\begin{proof}
+At most $L$ tree weights lie below $an$, since the vertices of $U$ form part of one class at that level. At most $L$ weights exceed $bn$, since each such tree edge has both endpoints outside $U$. Thus the first $k$ weights sum to at most $kbn+Ln$.
+
+For $k\ge an-1$ the right side of the shifted inequality minus its left side is at least
+\[
+ k^2+(n-1-k-L)(an-1)-kbn-Ln
+   = n^2\left[\left(\frac{k}{n}-\frac{a+b}{2}\right)^2
+               +a-\frac{(a+b)^2}{4}\right]-O(n)>0 .
+\]
+For $k<an-1$ the right side is at least $k(n-1-L)$. A positive defect now requires $k((1-b)n-1-L)<Ln$, proving the first assertion.
+
+In particular $l\le L$. Positivity gives $\sum_{i=1}^k c_i>k(n-1-l)$, so $c_k> n-1-kl$. The first $k$ tree edges have at least $k+1$ distinct endpoints, each of degree at least $c_k$. On deleting all $l$ edges of weight at most $k$, one tree component contains $U$. At least $l$ vertices lie outside it, with at most $L$ in total. Such a vertex has at most $k$ edges into $U$, since one of the deleted fundamental cuts separates it from $U$. Its degree is at most $k+L-1$.
+
+Finally $l\ge\ell$ for $\ell$ in \textbf{Lemma~\ref{lem:bound}}, so equality $k+1+l=6$ implies $l=\ell$, no bridge, and the assertion follows from \textbf{Lemma~\ref{lem:six}}.
+\end{proof}
+
+\begin{corollary}
+For all sufficiently large orders, some graphs cannot be induced subgraphs of exceptions obtained by adding at most five vertices.
+\end{corollary}
+\begin{proof}
+Use a graph of order $m$ with edge connectivity at least $(p-\frac{\eta}{2})m$ and maximum degree at most $(p+\frac{\eta}{2})m$. Such graphs exist by the concentration argument below. Any addition of at most five vertices preserves \eqref{eq:core} on the original set for large $m$, with $L=5$. All extreme degrees in \textbf{Lemma~\ref{lem:core}} would have to belong to the new vertices. At least six are needed.
+\end{proof}
+
+\begin{lemma}\label{core-prob}
+For fixed $C>0$, there is an integer $L$ such that $G(n,p)$ satisfies~\eqref{eq:core} with probability at least $1-\exp(-Cn)$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Choose $L$ sufficiently large in terms of $C,p,\eta$. In fact, for a fixed set of $L$ vertices their degrees into its complement are independent binomials. If all $L$ total degrees deviate from $pn$ by more than $\frac{\eta n}{2}$, each of those binomials deviates from its mean by at least $\frac{\eta n}{3}$ for large $n$. A Chernoff bound and a union bound over the sets give a probability at most $\binom nL \exp(-cLn)$ for some $c=c(p,\eta)>0$.
+
+Discard all vertices with such deviations, leaving $U$. Its induced minimum degree $d$ is at least $an$. A smaller cut side of order $j\le d$ sends at least $j(d-j+1)\ge d$ edges across. Two disjoint sets of sizes at least $an$ have more than $n$ edges between them except on an event of probability at most $3^n\exp(-\Omega(n^2))$, again by a binomial bound. These two estimates prove the assertion. In particular the ordinary minimum and maximum degrees lie within any fixed linear tolerance of $pn$ with probability tending to one, and the cut argument also applies without discarding vertices.
+
+\end{proof}
+
+\section{Counting the Exceptions}
+\begin{proof}[Proof of \textbf{Theorem~\ref{th:asympt}}]
+Start with labeled graphs. For type A, choose the three clique vertices and three degree-two vertices and assign the latter bijectively to the triangle edges. This gives $\frac{\fall n6}{6}$ choices. The prescribed pairs include $3m+9$ edges and $3m+6$ nonedges. For type B, choose four clique vertices, two degree-two vertices and an ordered matching on the four vertices. There are $\frac{\fall n6}{8}$ choices, prescribing $4m+10$ edges and $2m+5$ nonedges. In either case all pairs within $J$ remain free.
+
+These counts give an upper bound for the probability of the union of the two types. They are asymptotically exact. For each choice the random graph $J$ has all degrees between $\frac{pm}{2}$ and $\frac{(1+p)m}{2}$ except with probability exponentially small in $m$. When these degree bounds hold, the degree-two vertices and the vertices of degree $n-2$ identify the construction uniquely. Thus the leading expressions count distinct graphs after an exponentially small relative error.
+
+It remains to bound the probability of an exception of neither type. Put $\rho=\max(p^3q^3,p^4q^2)$ and apply \textbf{Lemma~\ref{core-prob}} with $C>-\log\rho+1$.
+
+For an exceptional graph with the core, \textbf{Lemma~\ref{lem:core}} supplies $k+1$ vertices of degree $n-O(1)$ and $l$ of degree $O(1)$, with both counts bounded independently of $n$. For each choice of these sets, inspect just their independent edges to the remaining vertices. Including the choices and the bounded numbers of missing or present edges, the probability is bounded by
+\[
+       n^{O(1)}\left(p^{k+1}q^l\right)^n .
+\]
+For $k=2$ one needs $l\ge3$, and for $k\ge3$ one needs $l\ge2$. Outside the two types one also has $k+1+l\ge7$. Hence the last exponential base is at most $\rho\max(p,q)<\rho$. Including the core failure probability, the residual probability is at most $\rho^n\exp(-c'n)$ for some $c'>0$. This proves \eqref{eq:asympt}. Conditioning on connectivity makes no asymptotic difference, since the probability of disconnection is at most $\sum_{j\le \frac{n}{2},\,j\ge1}\binom nj q^{j(n-j)}=o(1)$.
+
+\key{Unlabeled graphs}
+Set $p=\frac{1}{2}$. Write $g_j$ for the number of all unlabeled graphs of order $j$. For an isomorphism-invariant event $\cA$ on $n$ vertices, its number of unlabeled graphs is
+\[
+     \frac{2^{\binom n2}}{n!}\,
+             \mathbb E\bigl[\ind_{\cA}\,|\Aut(G)|\bigr].
+\]
+A permutation moving $s$ vertices fixes at most $\binom{n-s}{2}+\frac s2$ unordered pairs, since a fixed pair consists of two fixed vertices or a transposition. It therefore moves at least $s(n-\frac s2-1)$ pairs. In each orbit of length $j\ge2$, all $j$ edge indicators must agree. As $j-1\ge\frac j2$, the probability of fixing the graph is at most $2^{-\frac s2(n-\frac s2-1)}$. Summing over at most $n^s$ permutations for each $s\ge2$ gives $\mathbb E|\Aut(G)|=1+o(1)$. In particular $g_n\sim\frac{2^{\binom n2}}{n!}$, and the connected count has the same asymptotic.
+
+For the event of an exception outside the two types, the contribution to the expectation from permutations of support below 32 is at most $n^{32}$ times the exponentially improved residual bound above. For larger supports the sum is bounded by $\sum_{s\ge32}(n2^{-\frac{n-2}{4}})^s$. Together these are $o(2^{-6n})$, so the residual unlabeled count is $o(g_{n-6})$.
+
+Each type gives at most $g_{n-6}$ isomorphism classes. Taking $J$ with all degrees in $[\frac{m}{4},\frac{3m}{4}]$ gives at least $(1-o(1))g_m$ classes for each, by dividing the typical labeled count by $m!$. Such graphs determine their type and recover $J$ up to isomorphism. Thus the unlabeled exceptional count is asymptotic to $2g_{n-6}$. Dividing by the connected count proves the claim.
+\end{proof}
+
+At $p=\frac{1}{2}$ the labeled constants of the two types are $\frac{1}{6}$ and $\frac{1}{8}$. Thus their limiting shares among labeled exceptions are $\frac{4}{7}$ and $\frac{3}{7}$. Among unlabeled exceptions their shares are both $\frac{1}{2}$.
+
+\section{Certificates and Graphs of Small Order}
+\key{A six-vertex certificate}
+In type A with empty $J$, put the triangle vertices in a central bag of a four-node star and each degree-two vertex in its own leaf bag. Take two edges of the triangle for the forest. Each requested pair has four paths. Use its edge, the two-edge detour through the third triangle vertex, the path using the pair's added neighbor, and the detour through the other two added neighbors and the third triangle vertex. The paths for one request share no edges. The total path count is eight, $k=h=2$, $t=4$, and $W=6$. Equation~\eqref{eq:construction} holds with equality.
+
+\key{Enumeration}
+We repeated the connected-graph census of \cite[Table~4.1]{Hof}, starting at order two. The generator was \texttt{geng -c} from nauty~\cite{nauty}. The filter \texttt{shift.c} computes the cut sequence without constructing a cut tree. It processes edge cuts in order of increasing size. Each time a cut of size $p$ splits one current block into two it adds one copy of $p$ to the weight list. This is justified by counting the level classes of Section~1.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Order & Connected graphs & Exceptions & Largest defect\\
+\midrule
+2--5 &30&0&0\\
+6 &112&2&1\\
+7 &853&13&1\\
+8 &11,117&109&2\\
+9 &261,080&831&2\\
+10 &11,716,571&6,790&3\\
+\midrule
+Total &11,989,763&7,745&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each retained graph \texttt{generate.py} builds a tree by the method of Gusfield~\cite{Gus}, independently checks the endpoint flows and fundamental cut capacities, and extracts the certificate from \textbf{Theorem~\ref{th:rule}}. The separate checker \texttt{check.py} needs only the graph, bag assignment, bag tree, requests and paths. It verifies a positive lower bound for the defect in every case, without using a flow routine. The sharpness construction was also checked for all 325 pairs $(n,k)$ with $2\le n\le26$ and $1\le k<n$.
+
+The finite computations test the formulas and reproduce the earlier data. The proofs of the general bounds and the asymptotic constants are independent of the census.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{GH} R.~E. Gomory and T.~C. Hu, \Doi{10.1137/0109047}{Multi-terminal network flows}, \emph{J. Soc. Indust. Appl. Math.} \textbf{9} (1961), 551--570.
+\bibitem{Gus} D. Gusfield, \Doi{10.1137/0219009}{Very simple methods for all pairs network flow analysis}, \emph{SIAM J. Comput.} \textbf{19} (1990), 143--155.
+\bibitem{Hof} T. Hofmann, \href{https://d-nb.info/1298916216/34\#page=88}{\emph{On Pairwise Graph Connectivity}}, Ph.D. thesis, Chemnitz University of Technology, 2023. See Chapter~4 and \href{https://d-nb.info/1298916216/34\#page=118}{the third and fourth questions on p.~118}.
+\bibitem{nauty} B.~D. McKay and A. Piperno, \href{https://pallini.di.uniroma1.it/}{nauty and Traces}, version 2.9.3.
+\end{thebibliography}
+\end{document}

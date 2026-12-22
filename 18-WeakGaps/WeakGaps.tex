@@ -1,0 +1,303 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\weak}{\operatorname{def}_{\mathrm{wloc}}}
+\newcommand{\loc}{\operatorname{def}_{\mathrm{loc}}}
+\newcommand{\cyc}{\operatorname{def}_{\mathrm c}}
+\newcommand{\tot}{\operatorname{def}}
+
+\begin{document}
+
+\paperheading{Linear Weak Local Deficiency in Bipartite Graphs}{Linear Weak Local Deficiency in Bipartite Graphs}
+
+\paperabstract{Casselgren and Petrosyan asked how large the weak local deficiency of a graph can be in terms of its maximum degree or its order. We prove that both maxima grow linearly, even for connected bipartite graphs in which all but one vertex have degree at most three. We relate the gaps in an edge coloring to the bandwidth of a graph obtained from two partitions into triples. The same construction shows that the maximum cyclic deficiency of a graph of order $n$ is $\Theta(n^2)$.}{interval edge coloring, local deficiency, bandwidth, bipartite graph}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let $c$ be a proper edge coloring of a graph $G$ by positive integers. If the colors of the edges incident with a vertex $v$ are $c_1<\cdots<c_d$, then the \emph{gaps} at $v$ have lengths $c_{j+1}-c_j-1$ for $1\le j<d$. Let $w_c(v)$ and $l_c(v)$ denote the maximum and the sum of these lengths, respectively, both taken to be zero for $d\le1$. The \emph{weak local deficiency} and the \emph{local deficiency} of $G$ are defined by
+\[
+ \weak(G)=\min_c\max_{v\in V(G)} w_c(v)
+ \qquad\text{and}\qquad
+ \loc(G)=\min_c\max_{v\in V(G)} l_c(v),
+\]
+respectively. Clearly, $\weak(G)\le\loc(G)$.
+
+Casselgren and Petrosyan~\cite[Problem~6.1 and the following paragraph]{CP} asked how large these parameters can be for graphs of given maximum degree or order. They obtained linear lower bounds for the local deficiency. We prove the following result for the weak local deficiency.
+
+\begin{theorem}\label{growth}
+For every integer $t\ge1$ there is a connected bipartite graph $G_t$ on $80t+1$ vertices with one vertex of degree $48t$ and every other vertex of degree three such that
+\[
+                       \weak(G_t)\ \ge\ \left\lfloor \frac t3\right\rfloor .
+\]
+The same lower bound holds after adding any number of leaves at the vertex of degree $48t$. Moreover, if all but at most one vertex of a graph $G$ have degree at most two, then $\weak(G)\le\loc(G)\le1$.
+\end{theorem}
+
+\begin{corollary}\label{rates}
+The largest possible weak local deficiency is $\Theta(D)$ at maximum degree $D$ and $\Theta(n)$ at order $n$. Both assertions hold also for local deficiency and even if the graphs must be connected and bipartite.
+\end{corollary}
+\begin{proof}
+Each edge of a graph of maximum degree $D\ge1$ is adjacent to at most $2D-2$ edges. Hence a greedy edge coloring with colors in $[2D-1]$ gives $\weak(G)\le\loc(G)\le2D-2$. Also, $D\le n-1$.
+
+For $D\ge48$, put $t=\lfloor\frac{D}{48}\rfloor$ and add $D-48t$ leaves at the vertex of degree $48t$ in $G_t$. For $n\ge81$, put $t=\lfloor\frac{n-1}{80}\rfloor$ and add $n-80t-1$ leaves at the same vertex. The lower bounds follow from \textbf{Theorem~\ref{growth}}.
+\end{proof}
+
+\section{Two Partitions into Triples}
+Take a set $X$ of size $48t$. We call a triple mixed for disjoint subsets $A,B$ if it meets both.
+
+\begin{lemma}\label{mix}
+There are two partitions $\cP,\mathcal Q$ of $X$ into triples such that for every two disjoint $23t$-sets $A,B\subset X$ some triple of $\cP$ or $\mathcal Q$ is mixed.
+\end{lemma}
+\begin{proof}
+Fix $\cP$. We count the permutations of $X$ for which the $16t$ successive blocks of length three give a suitable partition $\mathcal Q$.
+
+Suppose that no triple of $\cP$ meets both $A$ and $B$. There are $\binom{48t}{2t}$ choices for $Z=X\setminus(A\cup B)$. Once $Z$ is chosen, all points of a triple outside $Z$ must lie in the same set, either $A$ or $B$. Thus there are at most $2^{16t}$ choices for the ordered pair $(A,B)$.
+
+Fix one such pair and the positions occupied by $Z$ in the permutation. Of the $\binom{46t}{23t}$ choices for the positions of $A$, at most $2^{16t}$ avoid a mixed block, by the same argument. Each choice gives the same number of permutations. Consequently, the proportion of permutations for which some pair has no mixed triple is at most
+\[
+ R_t=\binom{48t}{2t}\frac{2^{32t}}{\binom{46t}{23t}}.
+\]
+By Stirling's lower bound $m!\ge\sqrt{2\pi m}(m/e)^m$, we have $\binom{48t}{2t}\le\frac{(24e)^{2t}}{\sqrt{4\pi t}}$. Also, $\binom{2m}{m}\ge\frac{4^m}{2\sqrt m}$ for $m\ge1$. The latter follows by induction since the ratio of consecutive central binomial coefficients is $4(1-\frac{1}{2m+2})\ge4\sqrt{\frac{m}{m+1}}$. Hence
+\[
+ R_t\le\sqrt{\frac{23}{\pi}}\left(\frac{(24e)^2}{2^{14}}\right)^t
+ <3\left(\frac{81}{256}\right)^t<1,
+\]
+where we used $e<3$. This proves the lemma.
+\end{proof}
+
+In particular, one can find such a partition by testing the permutations of $X$ in any fixed order. The proportion that fail tends to zero exponentially in $t$.
+
+Let $J$ be the graph on $X$ in which two vertices are adjacent if they belong to a common triple of either partition. Then $\Delta(J)\le4$. The \emph{bandwidth} $b(J)$ is the minimum, over all linear orders of $X$, of the largest difference between the positions of two adjacent vertices. In any order, let $A$ and $B$ consist of the first and the last $23t$ vertices, respectively. By \textbf{Lemma~\ref{mix}}, there is an edge between $A$ and $B$, so $b(J)\ge2t+1$.
+
+\section{Bandwidth and Weak Local Deficiency}
+
+For any two partitions of $X$ into triples, construct a bipartite graph $G$ as follows. In one part put $X$. In the other part put a vertex $h$ adjacent to all of $X$ and a vertex for each triple $T$ adjacent to the three elements of $T$. If a triple occurs in both partitions, use two distinct vertices for it. Thus $G$ is connected, has $80t+1$ vertices and satisfies $d(h)=48t$ and $d(v)=3$ for all $v\ne h$.
+
+We use the same observation for both linear and cyclic orders of the colors. Given a coloring $c$, let $s_c(v)$ be the largest distance between any two colors at $v$, where distance is measured on the line or on the circle, respectively. If $x,y\in T$, the edges $hx,xT,yT,hy$ give, by the triangle inequality,
+\begin{equation}\label{color-distance}
+ \operatorname{dist}(c(hx),c(hy))\le s_c(x)+s_c(T)+s_c(y).
+\end{equation}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hot,label=above:$h$] (h) at (4.7,2.0){};
+\node[cold,label=below:$T$] (z) at (4.7,-1.4){};
+\foreach \i in {0,...,10}{
+ \node[vtx] (x\i) at (.94*\i,0){};
+ \draw[edge,draw=linecolor] (h)--(x\i);
+}
+\foreach \i in {1,8}{\draw[imp] (h)--(x\i)--(z);}
+\draw[col] (x4)--(z);
+\node[lab,below left] at (.91,-.1){$x$};
+\node[lab,below right] at (7.55,-.1){$y$};
+\node[lab] at (0,1.4){$c(hx)$};\node[lab] at (9.4,1.4){$c(hy)$};
+\node[txt] at (1.3,-.77){first ranks};\node[txt] at (8.1,-.77){last ranks};
+\end{tikzpicture}
+\caption{The elements $x$ of $X$ are ordered by $c(hx)$. The four highlighted edges give~\eqref{color-distance}. Other block vertices are omitted.}
+\end{figure}
+
+\begin{proposition}\label{band}
+If the graph of co-occurrence in the two partitions has bandwidth $b$, then
+\[
+                        \frac b6\ \le\ \weak(G)+1\ \le\ b .
+\]
+The lower bound uses only gaps away from $h$.
+\end{proposition}
+\begin{proof}
+Consider a proper edge coloring $c$ of $G$ and put $w=\max_{v\ne h}w_c(v)$. Since $d(v)=3$ for $v\ne h$, we have $s_c(v)\le2(w+1)$ at each such vertex. Order $X$ by increasing $c(hx)$ and let $\rho(x)$ be the position of $x$. As the colors at $h$ are distinct integers, for every $xy\in E(J)$ we have
+\[
+ |\rho(x)-\rho(y)|\le |c(hx)-c(hy)|\le6(w+1)
+\]
+by~\eqref{color-distance}. Thus $b\le6(w+1)$.
+
+Conversely, take an order of bandwidth $b$. At the point of rank $i$ give the three edges to $h$, its first block and its second block colors $i,i+1,i+2$ respectively. At each triple the three positions are distinct and we add the same constant to all of them. This gives a proper coloring. At a block the total span is at most $b$ and hence any gap is at most $b-1$. There are no other gaps.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{growth}}]
+Take the two partitions in \textbf{Lemma~\ref{mix}} and let $G_t$ be the graph $G$ constructed above. By the proof of \textbf{Proposition~\ref{band}}, $6(w+1)\ge2t+1$, so $w\ge\lceil\frac{2t-5}{6}\rceil=\lfloor\frac{t}{3}\rfloor$. This holds also after adding leaves at $h$, since restricting a coloring to $G_t$ preserves all gaps at the original vertices other than $h$.
+
+For the second assertion, suppose that $d(v)\le2$ for all $v\ne h$. In a component containing the exceptional vertex $h$, removing $h$ leaves paths, including possibly single vertices. On a nontrivial path only its ends can have been adjacent to $h$. Every path attached twice therefore makes a cycle through $h$. Group its two incident edges at $h$ together and give all edges at $h$ consecutive colors respecting these pairs.
+
+For a path attached once, extend its first edge color by increments of one. On a cycle of length $m$ through $h$, start at the smaller of the two prescribed colors and finish one higher. The $m-1$ increments can be chosen as follows.
+\begin{itemize}
+\item If $m-1$ is odd, start with $+1$ and append pairs $(+1,-1)$.
+\item If $m-1$ is even, start with $(+2,-1)$ and append pairs $(+1,-1)$.
+\end{itemize}
+Successive colors thus differ by one or two. This gives local deficiency at most one. Other components are paths, cycles or isolated vertices, where an ordinary edge coloring with three colors suffices. 
+\end{proof}
+
+\section{Ordinary and Cyclic Deficiency}
+An interval edge coloring is a proper edge coloring in which the colors at each vertex are consecutive. In a cyclic interval edge coloring, the colors at each vertex must be consecutive in the same cyclic order of the palette. The \emph{ordinary deficiency} $\tot(G)$ and the \emph{cyclic deficiency} $\cyc(G)$ are the minimum numbers of pendant edges one must add to obtain graphs admitting these two colorings, respectively. Clearly, $\cyc(G)\le\tot(G)$. Hughes~\cite{Hughes} used an augmented ternary tree to disprove the conjecture of Asratian, Casselgren and Petrosyan~\cite[Conjecture~5.4]{ACP} that $\cyc(G)\le\ord G$. We show that the maximum cyclic deficiency has quadratic order.
+
+\begin{theorem}\label{quad}
+For the graphs $G_t$ in \textbf{Theorem~\ref{growth}} and $r=\lfloor\frac t2\rfloor$,
+\[
+                2\cyc(G_t)\ \ge\ (r+1)(t-r-5).
+\]
+In particular, the maximum cyclic deficiency and maximum ordinary deficiency at order $n$ are both $\Theta(n^2)$, even among connected bipartite graphs with at most one vertex of degree greater than three.
+\end{theorem}
+
+\begin{proof}
+Consider any cyclic interval coloring after adding pendant edges. Read just the original $48t$ edges at $h$ in cyclic color order. Their colors are distinct. Split this order into four successive arcs of lengths
+\[
+                23t+r,\quad t-r,\quad 23t+r,\quad t-r.
+\]
+Let $A,B$ correspond to the first and third arcs. Every pair $x\in A$, $y\in B$ has spoke colors at circular distance at least $t-r+1$. Indeed either direction passes the colors of an entire intervening arc. Additional colors between them only increase the directed distances.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=linecolor,line width=7pt] (0,0) circle (1.58);
+\draw[draw=teal,line width=7pt] (74:1.58) arc(74:-74:1.58);
+\draw[draw=ember,line width=7pt] (106:1.58) arc(106:254:1.58);
+\node[lab] at (2.13,0){$A$};\node[lab] at (-2.13,0){$B$};
+\node[lab] at (0,2.03){$t-r$};\node[lab] at (0,-2.03){$t-r$};
+\node[lab,align=center] at (0,0){$48t$\\spokes};
+\begin{scope}[shift={(4,0)}]
+\foreach \i in {0,1,2,3}{
+\node[cold] (a\i) at (0,1.33-.86*\i){};
+\node[hot] (b\i) at (4.2,1.33-.86*\i){};
+\node[vtx] (t\i) at (2.1,1.33-.86*\i){};
+\draw[edge] (a\i)--(t\i)--(b\i);}
+\node[lab] at (0,1.89){$A$};\node[lab] at (2.1,1.89){mixed blocks};\node[lab] at (4.2,1.89){$B$};
+\node[txt] at (2.1,-1.92){One pair per mixed block};
+\end{scope}
+\end{tikzpicture}
+\caption{The two unused arcs separate the spoke colors in both directions. Different blocks may use the same endpoint, but each endpoint occurs at most twice. The drawing is schematic.}
+\end{figure}
+
+There are at least $r+1$ mixed blocks. Indeed, if there are at most $r$, then from each mixed triple remove its unique point in $A$ or its unique point in $B$, whichever is applicable. At least $23t$ points remain in each of $A$ and $B$ and no triple meets both remaining sets, contrary to \textbf{Lemma~\ref{mix}}.
+
+For each mixed block $T$ choose one pair $x\in T\cap A$, $y\in T\cap B$. Let $d_v$ count pendant edges added at an original vertex $v$. At any original vertex of degree three the circular distance between two incident colors is at most $d_v+2$, since the completed colors form an arc of length $d_v+3$ in number of colors. Thus $s_c(v)\le d_v+2$, and~\eqref{color-distance} gives
+\[
+                    t-r+1\ \le\ d_x+d_T+d_y+6 .
+\]
+Each block vertex contributes once. Each point vertex belongs to just two blocks and contributes at most twice. Summing gives the result when $t-r-5>0$, and otherwise it is trivial.
+
+Extra leaves at $h$ do not affect this argument. Taking $t=\lfloor\frac{n-1}{80}\rfloor$ gives the lower bound at every sufficiently large order. Conversely a greedy edge coloring uses at most $2n$ colors. Fill all gaps by new pendant edges, at most $2n$ per original vertex. This proves the upper bound.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{ACP} A.~S. Asratian, C.~J. Casselgren and P.~A. Petrosyan, \href{https://arxiv.org/abs/1711.04292}{Cyclic deficiency of graphs}, Discrete Appl. Math. 266 (2019), 171--185.
+\bibitem{CP} C.~J. Casselgren and P.~A. Petrosyan, \href{https://arxiv.org/abs/2609.15873}{Local measures of interval edge-uncolorability}, arXiv:2609.15873v1 (2026), Section~6.
+\bibitem{Hughes} T.~B. Hughes, \href{https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs}{Disproof of the cyclic deficiency bound}, Math Discoveries, 17 December 2026, \Doi{10.5281/zenodo.25366215}{preprint}.
+\end{thebibliography}
+\end{document}

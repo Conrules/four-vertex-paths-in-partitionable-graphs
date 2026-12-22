@@ -1,0 +1,55 @@
+\section{Finite checks and reproducibility}\label{sec:checks}
+
+The reductions in the text replace families of weighted models by
+inequalities with a finite set of integer parameters. For example,
+the lists in \sref{sec:lists} describe possible counts of groups
+of single centers. Every relevant model gives one of the lists,
+whereas a list satisfying the preliminary bounds need not come
+from a model. This distinction allows the calculations to use
+upper bounds without a realizability test.
+
+\pp{Reproducing the calculations}
+The source archive contains the directory \texttt{verify/}. From
+the directory of the main \LaTeX{} file run
+\[
+                 \texttt{python -B verify/run\_all.py}
+\]
+with Python 3.9 or later and assertions enabled. The checks use
+the standard library. The file \texttt{parameters.json} records
+integer choices for the inequalities of \sref{sec:finite}.
+The program recomputes the inequalities and all branch outcomes.
+The transcript \texttt{verification.txt} is included for comparison.
+It is never read as input.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llp{.58\linewidth}@{}}
+\toprule
+Sections & Script & Calculation\\
+\midrule
+7 & \texttt{coefficients.py} & Local coefficients of the partition bound.\\
+8--9 & \texttt{anchors.py} & Degree lists and comparisons for groups.\\
+11 & \texttt{sparse.py} & Label bounds with at most one anchor.\\
+12--14 & \texttt{five.py} & Local costs and scalar inequalities at equality.\\
+16--17 & \texttt{affine.py} & Line capacities, six-point sets and constructions.\\
+18--20 & \texttt{general.py} & The \(695\,856\) integer cases for the finite table.\\
+21 & \texttt{variance.py} & Variance estimates and the cases of few anchors.\\
+23--24 & \texttt{groups.py} & The \(2\,905\) lists for ten to thirteen colors.\\
+22--24 & \texttt{extension.py} & Refined costs and \(77\,797\) lists for fourteen to nineteen colors, using \texttt{height.py}.\\
+25--26 & \texttt{rounding.py} & Rounding inequalities and branch comparisons.\\
+27 & \texttt{large.py} & Endpoint estimates and twelve polynomial tests.\\
+28--29 & \texttt{limits.py} & Limit constants and sample projection identities.\\
+29 & \texttt{paths.py} & Exponents, sample path counts and label splits.\\
+30 & \texttt{thirteen.py} & Local contributions and bounds by color.\\
+31 & \texttt{weighted.py} & Both parameter choices, including \(6\,072\) and \(6\,624\) local cases and their boundary tests.\\
+32 & \texttt{intersections.py} & All \(120\) pairs \((h,r)\), normalizations and sample deletions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exact comparisons use integers, rational numbers or certified
+rational bounds for radicals. Additional tests on sample inputs
+illustrate the identities in Sections~\ref{sec:rounding},
+\ref{sec:near}, \ref{sec:projection} and~\ref{sec:overlap}.
+The proofs for arbitrary inputs are given in those sections.

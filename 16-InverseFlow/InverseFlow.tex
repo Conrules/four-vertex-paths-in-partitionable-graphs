@@ -1,0 +1,368 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\sol}{\v{S}olt\'es}
+\newcommand{\cut}{\partial}
+\newcommand{\nx}{N_k}
+\newcommand{\bx}{b_{G-x}}
+\newcommand{\by}{b_{G-y}}
+\newcommand{\sg}{\sigma}
+\newcommand{\sq}{\square}
+
+\begin{document}
+
+\paperheading{Vertex Deletion and Total Inverse Flow in Regular Graphs}{Vertex Deletion and Total Inverse Flow in Regular Graphs}
+
+\paperabstract{Hofmann asked whether $C_4$ is the only graph whose total inverse flow is unchanged by the deletion of any vertex. We show that $C_{11}^2$ is a counterexample. We prove that a connected $k$-regular graph $G$ has this property if and only if $|V(G)|=1+\binom{k+1}{2}$ and every nontrivial cut of $G-x$ has size at least $k$ for each $x\in V(G)$. Such graphs exist for every $k\ge2$ with $k\not\equiv3\pmod4$. For $k\equiv2\pmod4$, their number up to isomorphism is $\exp(\Theta(k^3\log k))$.}{inverse flow, local edge connectivity, vertex deletion, regular graph}
+
+\section{Introduction}
+Let $G$ be a finite connected simple graph on at least three vertices. Write $\lambda_G(u,v)$ for the minimum size of an edge cut separating $u$ and $v$, equivalently the maximum number of edge-disjoint $u,v$-paths. Its total inverse flow is
+\[
+  \sg(G)=\sum_{\{u,v\}\subseteq V(G)}\frac{1}{\lambda_G(u,v)} .
+\]
+We call $G$ \emph{invariant} if $G-x$ is connected and $\sg(G-x)=\sg(G)$ for each $x\in V(G)$. In a variant of the vertex-deletion problem of \sol{}~\cite{Sol}, Hofmann~\cite[Remark~98 and p.~118]{Hof} replaced the shortest-path distance by the reciprocal of local edge connectivity and asked whether $C_4$ is the only invariant graph. We answer this question in the negative and characterize the regular invariant graphs.
+
+Write $b_H(A)$ for the number of edges between $A$ and its complement in $H$. A cut is \emph{nontrivial} if both sides have at least two vertices. For disjoint sets in $G$ let $e(A,B)$ count edges between them, with braces omitted for singletons. Put
+\[
+      \nx=1+\binom{k+1}{2}.
+\]
+\begin{theorem}\label{th:char}
+A connected $k$-regular simple graph of order $n$, with $k\ge2$, is invariant if and only if $n=\nx$ and every nontrivial cut of every $G-x$ has size at least $k$.
+\end{theorem}
+
+\begin{corollary}\label{example}
+The square of the cycle of order eleven is invariant.
+\end{corollary}
+
+\begin{proof}
+Let $G=C_{11}^2$, where two vertices are adjacent if they have cyclic distance one or two. Then $G$ is $4$-regular and $|V(G)|=1+\binom52$. Its edges of cyclic distances one and two form two Hamilton cycles. If the first cycle crosses a nontrivial cut only twice, each side consists of consecutive vertices, so the second crosses it four times. Otherwise the first crosses the cut at least four times and the second at least twice. Thus every nontrivial cut has size at least six.
+
+Given a nontrivial cut of $G-x$, put $x$ on a side containing at least two of its four neighbors. This adds at most two edges to the cut, so its original size was at least four. The assertion follows from \textbf{Theorem~\ref{th:char}}.
+
+In particular, each pair in $G$ has connectivity four. In $G-x$, only singleton cuts can have size less than four. The $\binom{10}{2}-\binom{6}{2}=30$ pairs meeting $N_G(x)$ have connectivity three, while the other $15$ pairs have connectivity four. Hence $\sg(G-x)=\frac{30}3+\frac{15}4=\frac{55}4=\sg(G)$, as illustrated in Figure~1.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.12]
+\foreach \h/\r in {0/0,7.1/1}{
+\begin{scope}[xshift=\h cm]
+  \foreach \i in {0,...,10} {\coordinate (v\i) at ({90-360*\i/11}:1.77);}
+  \foreach \i in {0,...,10}{
+    \foreach \j in {1,2}{
+       \pgfmathtruncatemacro{\w}{mod(\i+\j,11)}
+       \pgfmathtruncatemacro{\ok}{(\i>0 && \w>0) || (\r==0)}
+       \ifnum\ok=1
+         \ifnum\j=1 \draw[edge] (v\i)--(v\w);\else \draw[col] (v\i)--(v\w);\fi
+       \fi
+    }
+  }
+  \ifnum\r=1
+    \foreach \i in {1,...,10}\node[vtx] at (v\i){};
+    \foreach \i in {1,2,9,10}\node[hot,inner sep=3.1pt] at (v\i){};
+    \node[lab,text=ember] at (0,1.99){$x$ removed};
+    \node[txt,align=center] at (0,0) {$30/3+15/4$\\[2pt]$=55/4$};
+  \else
+    \foreach \i in {0,...,10}\node[vtx] at (v\i){};
+    \node[hot,inner sep=3.1pt] at (v0){};
+    \node[lab,above=1.5pt] at (v0){$x$};
+    \node[txt] at (0,0){$\binom{11}{2}/4=55/4$};
+  \fi
+\end{scope}}
+\draw[-{Latex[length=2.2mm]},draw=muted,thick] (2.35,0)--(4.75,0);
+\end{tikzpicture}
+\caption{The square of $C_{11}$ and a vertex deletion. The four orange vertices on the right have degree three. The six remaining vertices have degree four.}
+\end{figure}
+
+The enumeration in \textbf{Section~\ref{sec:orders}} gives exactly $227$ nonisomorphic regular invariant graphs of order eleven. We determine the possible degrees of regular invariant graphs in \textbf{Theorem~\ref{th:count}}.
+
+\section{The Proof of \texorpdfstring{Theorem~\ref{th:char}}{Theorem 1.1}}
+
+For $k=2$ the graph is a cycle. Its sum is $\frac{n(n-1)}{4}$, and the sum on a path of order $n-1$ is $\frac{(n-1)(n-2)}{2}$. Equality gives $n=4$, when the cut condition is vacuous. Henceforth $k\ge3$.
+
+\subsection{The change in total inverse flow}
+Suppose that $G-x$ is connected. Put
+\[
+ L_x=\sum_{u\ne x}\frac{1}{\lambda_G(x,u)},\qquad
+ D_x=\sum_{\{u,v\}\subseteq V(G-x)}
+ \left(\frac{1}{\lambda_{G-x}(u,v)}-\frac{1}{\lambda_G(u,v)}\right).
+\]
+Each summand in $D_x$ is nonnegative since deleting $x$ cannot increase any local edge connectivity. As $\sg(G-x)-\sg(G)=D_x-L_x$, invariance is equivalent to $D_x=L_x$ for every $x$. There are
+\[
+       m=\binom{n-1}{2}-\binom{n-1-k}{2}=k(n-1)-\binom{k+1}{2}
+\]
+surviving pairs containing a neighbor of $x$. We use the identity
+\begin{equation}\label{eq:basic}
+      \frac{m}{k(k-1)}-\frac{n-1}{k}=\frac{n-\nx}{k(k-1)} .
+\end{equation}
+If $G$ has edge connectivity $k$, every original pair has connectivity $k$. A neighbor of $x$ now has degree $k-1$, so each of these $m$ pairs gains at least $\frac{1}{k(k-1)}$. Consequently invariance implies $n\le\nx$ in this case. At equality every surviving pair has connectivity equal to the smaller of its two new degrees.
+
+\begin{proof}[Proof of sufficiency in \textbf{Theorem~\ref{th:char}}]
+Suppose $n=\nx$ and the stated cut condition holds. For every $x$, singleton cuts show that local edge connectivity in $G-x$ is exactly the smaller endpoint degree. Also $G$ has edge connectivity $k$. Indeed a cut with a side of size one or two has size at least $k$, and for any other cut one may delete a vertex and apply the hypothesis. Thus $L_x=\frac{n-1}k$ and $D_x=\frac m{k(k-1)}$. Equation~\eqref{eq:basic} now gives $D_x=L_x$.
+\end{proof}
+
+For the converse, we first determine the edge connectivity of $G$. We then count the pairs of nonneighbors of $x$ that can be separated in $G-x$ by a cut of size $k-1$. Comparing two such cuts for different deleted vertices will force $n=\nx$.
+
+\subsection{The edge connectivity of an invariant graph}
+\begin{lemma}\label{lem:full}
+Every invariant $k$-regular graph has edge connectivity $k$.
+\end{lemma}
+\begin{proof}
+Suppose a minimum cut has size $q<k$, with sides $S,T$ of sizes $s\le t$. We have $q\ge2$ since a bridge would leave a disconnected vertex deletion. Both sides have at least $k+1$ vertices, as a side of size $j\le k$ sends at least $j(k+1-j)\ge k$ edges across. Every cross pair has connectivity exactly $q$.
+
+Take an endpoint $x$ of the cut, temporarily writing $a$ for the size of its side and $b$ for the other size. Let $r$ count cut edges at $x$. After deletion all $(a-1)b$ surviving cross pairs have connectivity at most $q-r$, which is positive. Thus
+\begin{equation}\label{eq:mincut}
+     \frac{r(a-1)b}{q(q-r)}\le D_x=L_x\le\frac{n-1}{q}.
+\end{equation}
+Since $a-1,b\ge k$, we have $\frac{2(a-1)b}{n-1}\ge k$. If $r\ge2$, \eqref{eq:mincut} would give $k\le \frac{2(a-1)b}{n-1}\le q-2$, a contradiction. Thus $r=1$ at every endpoint and the cut is a matching. Taking $x\in S$ in \eqref{eq:mincut} gives
+\[
+    k(n-1-k)\le (s-1)t\le(q-1)(n-1).
+\]
+Here the first inequality follows from $(s-1-k)(t-k)\ge0$. In particular $n-1\le \frac{k^2}{k-q+1}\le \frac{k^2}{2}$, so $n<\nx$. Also $\frac{(s-1)t}{s-1+t}>\frac{s-1}{2}$, hence
+\begin{equation}\label{eq:size}
+        k+1\le s\le 2q-2\le 2k-4 .
+\end{equation}
+In particular $k\ge5$ and $q\ge4$.
+
+Since $s>q$, choose $y\in S$ incident with no cut edge. We claim that every cut of $G-y$ of size less than $k$ that splits $S'=S\setminus\{y\}$ isolates one vertex of $S'$. In $G[S']$ the minimum degree is at least $k-2$. If the smaller piece of $S'$ has size $j$, then $1\le j\le k-3$ by \eqref{eq:size}, and at least $j(k-1-j)\ge k-2$ edges of $G[S']$ cross. Splitting $T$ as well would add at least $\lceil \frac{q}{2}\rceil$ edges. Indeed the two pieces of $T$ have boundary at least $q$ each in $G$, and just $q$ edges go from $T$ to $S$.
+
+Thus $T$ stays intact. If $j=1$ and the lone vertex lies with $T$, at least $q-1$ further edges cross, which is impossible. Suppose that $j\ge2$, and let $a'$ be the size of the side disjoint from $T$. Since $G-y$ has minimum degree at least $k-1$, if $2\le a'\le k-2$, then at least $a'(k-a')\ge2(k-2)\ge k$ edges cross. Thus $a'\ge k-1$. Now $2\le j\le s-1-a'\le k-4$ by~\eqref{eq:size}, so $k\ge6$. But then the contribution from $G[S']$ alone is at least $j(k-1-j)\ge2(k-3)\ge k$. This proves the claim.
+
+Any cut keeping $S'$ together extends to $G$ with no change in size by placing $y$ there. The only possible decreases are therefore caused by singleton cuts at neighbors of $y$, each dropping from $k$ to $k-1$. Now $D_y\le \frac{m}{k(k-1)}$ and $L_y\ge\frac{n-1}{k}$, contradicting \eqref{eq:basic} since $n<\nx$.
+\end{proof}
+
+\subsection{Cuts of size \texorpdfstring{$k-1$}{k-1} after a vertex deletion}
+Assume invariance. By \textbf{Lemma~\ref{lem:full}} and \eqref{eq:basic}, $n\le\nx$ and the excess of $D_x$ over its lower bound $\frac{m}{k(k-1)}$ is $\frac{\nx-n}{k(k-1)}$. No cut of $G-x$ has size at most $k-2$. Otherwise both sides have at least $k$ vertices, since a side of size $j<k$ sends at least $j(k-j)\ge k-1$ edges across. These at least $k^2$ cross pairs contribute excess at least $\frac{k^2}{(k-2)(k-1)}>1$, whereas $\frac{\nx-n}{k(k-1)}<1$ for $k\ge3$.
+
+Put $U_x=V(G)\setminus(N_G(x)\cup\{x\})$. Each pair meeting $N_G(x)$ has connectivity exactly $k-1$ in $G-x$. Each pair of vertices in $U_x$ has connectivity $k-1$ or $k$ and contributes $\frac{1}{k(k-1)}$ or zero to the excess, respectively. Consequently,
+\begin{equation}\label{eq:excess}
+ \left|\left\{\{u,v\}\subseteq U_x:\lambda_{G-x}(u,v)=k-1\right\}\right|=\nx-n.
+\end{equation}
+We call a cut of size $k-1$ in $G-x$ \emph{separating} if each side meets $U_x$. Both sides of such a cut have at least $k$ vertices, since a side of size $j<k$ meeting $U_x$ has boundary at least $j(k-j)+1\ge k$.
+
+\begin{lemma}\label{lem:clique}
+The graph contains no clique of order $k$.
+\end{lemma}
+\begin{proof}
+Suppose $W$ is such a clique, and put $U=V(G)\setminus W$. We have $n\ge2k+1$ since either $n=\nx$ or a separating cut exists. Exactly $k$ edges join $W$ to $U$, one per vertex of $W$. They are a matching since deleting any vertex of $U$ must leave at least $k-1$ such edges. Choose an endpoint $x\in U$ of this matching. In $G-x$ the cut of $W$ has size $k-1$, with $k-1$ vertices of $U_x$ in $W$ and $n-2k$ outside $W$. Equation~\eqref{eq:excess} gives
+\[
+     \nx-n\ge(k-1)(n-2k)>0,\qquad n<3k.
+\]
+For each $y\in W$ take a separating cut of $G-y$. As $W\setminus\{y\}$ has no vertex in $U_y$, this cut splits $U$, and at least $\lceil \frac{k}{2}\rceil$ edges within $U$ cross by summing the two boundary sizes in $G$. Splitting $W-y$ too would add at least $k-2$ edges, an impossibility. The side $D$ disjoint from $W-y$ is therefore a proper subset of $U$ of size at least $k$. Since $b_G(D)\ge k$ and $y$ has only one neighbor in $U$, this neighbor belongs to $D$ and $b_G(D)=k$.
+
+These sets cover the $k$ attachment vertices in $U$. Any proper nonempty $D\subset U$ with $b_G(D)=k$ contains at most $\frac{k}{2}$ attachments since $b_G(U\setminus D)=2k-2e(D,W)\ge k$. Choose such a $D$ maximal with $|D|\ge k$, and take another $D'$ of size at least $k$ covering a missed attachment. They intersect since $|U|<2k$. The inequality $b_G(D\cup D')+b_G(D\cap D')\le 2k$ gives $b_G(D\cup D')=k$, hence $D\cup D'=U$. Each difference contains exactly $\frac{k}{2}$ attachments, forcing $k$ even. The two differences have boundaries summing to at most $2k$, so both have boundary $k$. Each has at least two vertices and hence at least $k$, contradicting $|U|<2k$.
+\end{proof}
+
+\subsection{Comparing two vertex deletions}
+
+\begin{lemma}\label{neighbor}
+If $\varnothing\ne Q\subseteq N_G(y)$ and $b_{G-y}(Q)=k-1$, then $|Q|=1$.
+\end{lemma}
+\begin{proof}
+Let $j=|Q|$. Since $b_G(Q\cup\{y\})=2k-1-j\ge k$, we have $j\le k-1$. Every vertex of $Q$ has degree $k-1$ in $G-y$, so $j(k-j)\le b_{G-y}(Q)=k-1$. Thus $j=1$ or $j=k-1$. In the latter case equality holds, so $Q$ induces a clique. This contradicts \textbf{Lemma~\ref{lem:clique}} applied to $Q\cup\{y\}$.
+\end{proof}
+
+\begin{proof}[Proof of necessity in \textbf{Theorem~\ref{th:char}}]
+Suppose $n<\nx$. Among all separating cuts over all deletions, take one in $G-x$ with a side $A$ of minimum size $a$, and write $B$ for the other side. Since $a\ge k$ and $e(A,B)=k-1$, some $y\in A$ has no neighbor in $B$. Take a separating cut $C,D$ in $G-y$, with $x\in C$. Put
+\[
+    P=A\cap C,\qquad Q=A\cap D,\qquad R=B\cap C,\qquad T=B\cap D .
+\]
+The set $T$ is nonempty since $|D|\ge a$. If $Q$ were empty, then $D\subseteq B$ and restoring $y$ in $C$ would give a cut of size $k-1$ in $G$. Thus $Q$ is nonempty. As $|C|\ge a$ and $C$ omits both $y$ and $Q$, also $R\ne\varnothing$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[water] (0,0) rectangle (3.2,2.4);
+\fill[peach] (3.2,0) rectangle (6.4,2.4);
+\draw[navy,thick] (0,0) rectangle (6.4,2.4);
+\draw[teal,thick] (3.2,0)--(3.2,2.4);
+\draw[ember,thick] (0,1.2)--(6.4,1.2);
+\foreach \x/\q in {1.6/A,4.8/B}{\node[txt] at (\x,2.7){$\q$};}
+\foreach \y/\q in {1.8/C,.6/D}{\node[txt,text=ember] at (-.38,\y){$\q$};}
+\foreach \x/\y/\q in {1.6/1.8/P,1.6/.6/Q,4.8/1.8/R,4.8/.6/T}{\node[lab] at (\x,\y){$\q$};}
+\node[cold,label=above right:{\small$y$}] at (.58,1.2){};
+\node[hot,label=right:{\small$x$}] at (3.2,1.8){};
+\node[anchor=west,text width=6.7cm,lab,align=left] at (7,1.25){The vertical cut omits $x$. The horizontal cut omits $y$. The opposite corners $R,Q$ are tested in $G-x$ and $G-y$, respectively.};
+\end{tikzpicture}
+\end{center}
+
+In the original graph the boundary sum for $B,D$ exceeds that for $R,Q$ by $2e(T,P\cup\{x,y\})$. Subtracting the incident edges lost at the two deletions gives
+\begin{align*}
+ 2(k-1)&=\bx(B)+\by(D)\\
+       &=\bx(R)+\by(Q)+2e(P,T)+e(x,T)+e(y,T).
+\end{align*}
+The first two terms on the last line are each at least $k-1$, so both equal $k-1$ and $T$ has no edges to $P\cup\{x,y\}$. In $G-y$ the complement of $Q$ contains $B\subseteq U_y$. Since $|Q|<a$, minimality forces $Q\subseteq N_G(y)$.
+
+By \textbf{Lemma~\ref{neighbor}}, $Q=\{z\}$ for some vertex $z$. Comparing $\bx(R)=\bx(B)$ gives $e(R,T)=e(Q,T)$. Since $T$ only meets $R,Q$ outside itself, the cut of $T$ in $G-z$ shows $e(R,T)\ge k-1$. Hence $e(Q,T)=k-1$ exhausts both $\bx(B)$ and $\by(Q)$. In $G-x$ the only edge leaving $A\setminus\{z\}$ is $yz$, contradicting the lower bound $k-1\ge2$.
+
+Finally $n=\nx$. Any nontrivial cut of size $k-1$ in $G-x$ now has a side consisting entirely of neighbors of $x$, by \eqref{eq:excess}. By \textbf{Lemma~\ref{neighbor}} such a side is a singleton, a contradiction. This completes the proof.
+\end{proof}
+
+\section{The Existence and Number of Regular Invariant Graphs}
+\begin{theorem}\label{th:count}
+A regular invariant graph of degree $k\ge2$ exists exactly when $k\not\equiv3\bmod4$. For $k\equiv2\bmod4$ and $k\to\infty$, the number $M_k$ of nonisomorphic solutions of degree $k$ satisfies $\log M_k=\Theta(k^3\log k)$.
+\end{theorem}
+\begin{proof}
+When $k\equiv3\bmod4$, both $k$ and $\nx$ are odd, contrary to the handshaking lemma. For other $k$ set $n=\nx$. The case $k=2$ is known. By \textbf{Theorem~\ref{th:char}} it is enough to construct a $k$-regular graph in which every nontrivial cut has size at least $k+\lfloor \frac{k}{2}\rfloor$. Indeed a deleted vertex can be restored on the side containing at least half its neighbors.
+
+For $a\ge2$ and $n\ge4a-2$ with $n>2a$, every nontrivial cut of $C_n^a$ has size at least $4a-2$. Let $S$ be its smaller side, $s=|S|$. If the complement has no run of $a$ consecutive vertices, each vertex outside $S$ sees $S$ in both directions, giving at least $2(n-s)\ge n$ edges. Otherwise break the circle at that run. The vertices of $S$ in linear order span at most $\sum_{i=1}^s\min(a,i-1)$ edges by counting earlier neighbors. The boundary is at least $s(2a-s+1)$ for $s\le a$ and at least $a(a+1)$ otherwise. Both bounds suffice.
+
+For $k=2a$ take this power, using $4a-2\ge3a$. For $k=2a+1$ the order is even, so add the antipodal perfect matching, as in the Harary construction~\cite{Har}. Now $4a-2\ge 3a+1$ when $a\ge3$. In the exceptional case $k=5$, $n=16$, a cut of size six in $C_{16}^2$ must attain the linear-order bound. Its smaller side is either two vertices at distance at most two or a consecutive interval, since every vertex from the third on must see its two predecessors. The matching crosses it, giving the required seventh edge.
+
+Suppose $k\equiv2\bmod4$ is large and let $t$ be the largest even integer at most $\frac{k}{4}-1$. Put $a=\frac{k-t}{2}$. Even the subgraph $C_n^a$ supplies $4a-2\ge \frac{3k}{2}$ edges across every nontrivial cut. We can add any edge-disjoint $t$-regular graph on the same vertices.
+
+Divide the cycle into two consecutive halves of size $m=\frac{n}{2}$. In each half take $t$ successive blocks of size $b=\lfloor\frac{m-k}{t}\rfloor$, leaving a tail of $r=m-tb\ge k$ vertices. Put an arbitrary perfect matching between every pair of blocks in opposite halves. Between the two tails take $t$ distinct cyclic shifts. Opposite block vertices differ in their within-half indices by at most $m-r-1$. Tail vertices differ by at most $r-1$. Thus the new edges have cyclic lengths at least $\min(r+1,m-r+1)>a$ for large $k$. All degrees increase by $t$. Different choices give different labeled graphs. Consequently
+\[
+        \frac{(b!)^{t^2}}{n!}\ \le M_k\le \binom{n-1}{k}^{n}.
+\]
+Since $b,t=\Theta(k)$ and $n=\Theta(k^2)$, the bounds have the asserted logarithmic order.
+\end{proof}
+
+\section{Graphs of Small Order}\label{sec:orders}
+Hofmann reports testing orders through ten \cite[p.~110]{Hof}. Our general results need no enumeration. We repeated the small-order check to test minimality of the example in Figure~1 and enumerated all regular solutions on eleven vertices.
+
+\key{All graphs through order ten}
+Any invariant graph of order at least three is biconnected. We used \texttt{geng -C} from nauty~\cite{nauty} to generate these graphs up to isomorphism. For each graph and each of its vertex deletions, the program \texttt{allcuts.c} processes all edge cuts in nondecreasing order of size. Vertices belong to the same block until a processed cut separates them. A split of a block into parts of orders $u,v$ at size $c$ contributes $\frac{uv}{c}$ to the sum. The first separation is a minimum cut for each of the $uv$ pairs. All comparisons are exact after multiplication by 2520.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Order &3--7&8&9&10\\
+\midrule
+Biconnected graphs &538&7,123&194,066&9,743,542\\
+Invariant graphs &1&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $C_4$ is the only invariant graph of order at most ten. Together with \textbf{Corollary~\ref{example}}, this gives the smallest order of a counterexample to Hofmann's question.
+
+\key{Regular graphs on eleven vertices}
+By \textbf{Theorem~\ref{th:char}} only degree four is possible. In this case invariance is equivalent to every nontrivial cut of $G$ having size at least six. Sufficiency follows by restoring a deleted vertex. Conversely $G$ has edge connectivity four and every cut has even size. A nontrivial four-edge cut would have both sides of size at least four. Deleting an endpoint of a crossing edge would leave a nontrivial cut of size at most three.
+
+The 264 biconnected four-regular graphs divide into 2, 35 and 227 with smallest nontrivial cut of size 2, 4 and 6, respectively. The cut enumeration and an independent implementation of the augmenting-path algorithm in \texttt{verify.py} recover the same 227 graphs. The latter checks all regular biconnected graphs of this order at every deletion.
+
+The characterization in \textbf{Theorem~\ref{th:char}} assumes regularity. For related work on vertex deletion and total inverse flow, see Majstorovi\'c Ergoti\'c~\cite{Met}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{Har} F. Harary, \Doi{10.1073/pnas.48.7.1142}{The maximum connectivity of a graph}, \emph{Proc. Natl. Acad. Sci. USA} \textbf{48} (1962), 1142--1146.
+\bibitem{Hof} T. Hofmann, \href{https://d-nb.info/1298916216/34\#page=110}{\emph{On Pairwise Graph Connectivity}}, Ph.D. thesis, Chemnitz University of Technology, 2023. See pp.~109--110 and \href{https://d-nb.info/1298916216/34\#page=118}{p.~118}.
+\bibitem{Met} S. Majstorovi\'c Ergoti\'c, \href{https://kolkom26.zib.de/}{Total inverse flow: a new graph invariant and its extremal properties}, KolKom 2026, Berlin, 13--14 November 2026. Joint work with K.~K. Gottwald and T. Hofmann.
+\bibitem{nauty} B.~D. McKay and A. Piperno, \href{https://pallini.di.uniroma1.it/}{nauty and Traces}, program \texttt{geng}, version 2.9.3.
+\bibitem{Sol} \v L. \sol, Transmission in graphs: a bound and vertex removing, \emph{Math. Slovaca} \textbf{41} (1991), 11--16.
+\end{thebibliography}
+\end{document}

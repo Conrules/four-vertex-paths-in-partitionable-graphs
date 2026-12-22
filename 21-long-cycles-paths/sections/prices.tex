@@ -1,0 +1,147 @@
+\section{Coefficients for six to nine colors}\label{sec:prices}
+
+Let \(5\le q\le8\), so the number of colors is \(q+1\).
+Suppose to the contrary that a strict model exists. Choose one in
+the support-first order of \sref{sec:identities}. We shall apply
+\textbf{Proposition~\ref{prop:partition}} to bound \(B(q,f)\) in \eqref{eq:partition}
+from above. To this end, we need an upper bound on \(-G_x\) for
+each atom \(x\), which we call its \emph{cost per unit mass}.
+Our main task is to bound the sum of these costs weighted by the
+masses of the single centers. We say that an atom \emph{uses} a
+label if it has role \(Q\) there. In counting the mass using a
+label, we count only the atoms with this role.
+
+\subsection{Local bounds}
+Use \textbf{Proposition~\ref{prop:partition}} with the parameters
+\[
+ \tau=\begin{cases}.925&5\le q\le7,\\ .912&q=8,\end{cases}
+ \qquad t_*=\tau^2/2,\qquad h_*=1.19 .
+\]
+Use the high row for every nonanchor center block with
+\(h_B+2s_B\ge h_*\), and the ordinary row for all remaining
+nonanchor center blocks. Every residual position admits
+\(\theta=1/2,\ \omega=1/4\). Indeed, the only case requiring
+verification is a color in which all the selected blocks are
+ordinary center blocks. There are then at least four such
+blocks since \(3(2+1.19)+t_*<2q\), and we may apply
+\eqref{eq:uniformtheta}.
+
+For an ordinary atom \(x\) with \(j=j_x\), we use the upper
+bound \(-G_x\le\psi_j\) given in the following table. Only
+indices \(j\le q\) occur.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(q\backslash j\)&1&2&3&4&5&6&7&8\\
+\midrule
+\(5,6,7\)&.63094&.31679&.17527&.12312&.12808&.17359&.24985&\\
+\(8\)&.64205&.32639&.18094&.12359&.12255&.16150&.23076&.32401\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write \(p_1=\psi_1,\ v=\psi_2,\ w=\psi_3\). In particular
+\(p_1<2v\), and \(\psi_j\le v\) for \(j\ge2\).
+For centerless atoms using no anchor label, use \(\alpha_0\)
+for the one-leaf bound on \(-G_x\) and \(\alpha_1\) for the
+all-\(Q\) bound.
+\[
+ \begin{array}{c|rrrr}
+ q&5&6&7&8\\ \hline
+ \alpha_0&.72529&.72705&.77023&.838\\
+ \alpha_1&.72705&.77023&.84466&.929
+ \end{array}
+\]
+For a centerless or single-center atom using an anchor label
+we can take \(G_x\ge-2\). Double centers have \(G_x\ge0\),
+improved to \(\gamma=.28\) if they use a nonanchor label.
+Atoms with at least three centers have \(G_x\ge.88\).
+
+All these bounds follow from the same two rational inequalities.
+Indeed, let \(m,k',l,e\) count center roles, selected nonanchor
+\(Q\) positions, residual positions and high \(Q\) positions,
+respectively. Thus they are nonnegative integers satisfying
+\(m\le q+1,\ k'+l\le q+1-m\) and \(e\le k'\). For \(m=0\) require
+\(k'+l\ge q-1\). For ordinary atoms \(j=k'+l\). Use the lower
+bound \(15/16\) for the retained diagonal at a selected pure
+label, and set
+\[
+ b=m-1+15k'/16-e/2,\qquad
+ C=(1-z)m-2-2l_0-(zk'-1.19e)/2 .
+\]
+For the stated lower bound \(a_0\) on \(G_x\), either
+\(C+(2-z/2)l\ge a_0\), or
+\[
+ b>l/4,\qquad
+ \left(a_0-C-(1-z/2)l\right)_+^2\le4z(b-l/4),
+ \qquad x_+=\max(x,0).
+\]
+The first inequality tests the first expression in \eqref{eq:G}.
+If it fails, the second test follows by moving the linear terms to
+the other side, taking the positive part and squaring. Thus it
+suffices that one test holds for each admissible choice of indices.
+They give \(190,295,439,631\) checks in order of increasing
+\(q\). The file \texttt{verify/coefficients.py} carries them out.
+
+\subsection{From local bounds to total mass}
+Let \(Z\) be the mass of atoms with at least three centers and let
+\(\mathcal T\) consist of the centerless atoms using no anchor
+label. Write \(T=u(\mathcal T)\). Let \(F\) be the mass in
+\(\mathcal T\) having all \(Q\) roles. Thus
+\(F=0\) if \(r\ge1\) and \(T=0\) if \(r\ge2\). Let \(A\)
+denote the total mass of representatives and \(d\) the number
+of active colors. We have \(A\le d\le f\).
+
+If \(r\ge3\), there are no centerless atoms, so
+\(\sum_x m_xu_x\ge N\). In \eqref{eq:budget} and \eqref{eq:anchorloss} the
+anchor losses are at least \(2(q-2)\delta\), since
+\(\delta_i^2\le\delta_i\). Their sum is at most
+\(N(1-\xi)<2q\), so \(\delta<2\). If \(r\le2\), this follows
+from \(\delta_i<1\). Since \(q-1-t_*>2\), we have
+\(E_0\ge a\delta\). Using \(\sum_i\delta_i^2\le\delta\) and
+\(\delta^2\le2\delta\), we obtain
+\[
+                         \Delta+E_0\ge(2q-4)\delta .
+\]
+As \(t_{P_i}\le2\delta_i\), the total mass using an anchor label
+is at most \(2\delta\). Each such atom costs at most two per unit
+mass. Subtracting \(4\delta\) from the preceding lower bound
+therefore leaves at least \(\kappa\delta\), where \(\kappa=2q-8\).
+
+Each main block has \(h_B\ge q-3\) by \eqref{eq:point}.
+Its contribution to \(H_*\) is at least
+\((q-3-1.19)d_B\ge v t_B\). We may therefore remove from the
+sum of ordinary costs every nonrepresentative using any main
+label, charging the cost to just one such block. Call the
+remaining ordinary atoms \emph{counted}. In each free color
+\(i\) put
+\[
+ B_i=\sum_{\substack{x\ {\rm counted}\\ x\ {\rm a\ center\ in}\ i}}
+                                   \psi_{j_x}u_x .
+\]
+A counted representative costs \(p_1\) per unit mass, whereas
+every other counted atom costs at most \(v\). The total mass of
+these atoms is at most \(q+f-1+\delta+\xi-T\). Substituting
+these estimates in \eqref{eq:partition} and using \(\xi>0\) gives
+\begin{equation}\label{eq:ordinarybudget}
+ \begin{aligned}
+ B(q,f)+\kappa\delta+2q\xi+.88Z
+ &<\sum_i B_i+\alpha_0 T+(\alpha_1-\alpha_0)F\\
+ &\le v(q+f-1+\delta+\xi)+(p_1-v)A
+             +(\alpha_0-v)T+(\alpha_1-\alpha_0)F .
+ \end{aligned}
+\end{equation}
+For \(r\ge2\), let \(X\) be the mass of \emph{all} ordinary
+atoms and \(D_0\) that of double centers with no \(Q\) role.
+We also have
+\begin{equation}\label{eq:ordinaryboost}
+ B(q,f)+\kappa\delta+\gamma(q+f-1-\delta-X-D_0)
+                                      <\sum_i B_i .
+\end{equation}
+Indeed, outside the three sets of ordinary atoms, double centers
+with no \(Q\) and users of anchor labels, each nonanchor has
+\(G_x\ge\gamma\). The use of all ordinary atoms in this last
+count prevents us from using again any cost already covered by
+\(H_*\). The mass outside the three sets is at least
+\(q+f-1+\delta+\xi-X-D_0-2\delta\), which gives the stated
+coefficient of \(\gamma\) after dropping \(\xi\).

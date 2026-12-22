@@ -1,0 +1,387 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\TT}{H_{\mathrm{tr}}}
+\newcommand{\CC}{H_{\mathrm{cyc}}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\TTT}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lab}[1]{\ensuremath{\mathsf{#1}}}
+\newcommand{\bi}[1]{\overline{C_{#1}}}
+\newcommand{\openpage}{https://users.encs.concordia.ca/~chvatal/perfect/problems.html}
+
+\begin{document}
+
+\paperheading{Perfectness and Reconstruction for Directed Triangle Graphs}{Perfectness and Reconstruction for Directed Triangle Graphs}
+
+\paperabstract{In 1993, Tuza posed four questions on the arc-intersection graphs of transitive and cyclic triangles in digraphs. For each kind of triangle, we characterize the digraphs for which the intersection graph is perfect and the graphs that arise as intersection graphs. We prove that a cyclic triangle graph has no antihole of length at least seven, while a transitive triangle graph can have only length eight in this range. Thus perfectness is equivalent to excluding a family of odd cycles described in terms of arcs. For the inverse problems, we construct a digraph from a clique cover and the identifications of arc ends forced by its triangles.}{directed triangle, intersection graph, perfect graph, reconstruction}
+
+\section{Introduction}
+
+All graphs are finite. In a digraph $D$ we allow opposite arcs and exclude loops and repeated arcs in the same direction. On three distinct vertices let
+\[
+ \begin{aligned}
+ T(x,y,z)&=\{xy,yz,xz\},\\
+ C(x,y,z)&=\{xy,yz,zx\},
+ \end{aligned}
+ \qquad xy\ \text{denotes the arc }x\to y .
+\]
+A triangle is its set of three arcs. We take all copies as subgraphs, counting each arc set once. Write $\TT(D)$ and $\CC(D)$ for the graphs on the two families, with adjacency given by a common arc. They are $H_2(D)$ and $H_3(D)$, respectively, on Chv\'atal's list \cite{VC}. Tuza contributed the following questions before the 1993 Princeton workshop.
+
+\begin{center}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lll}
+\toprule
+Task & Transitive & Cyclic\\\midrule
+Characterize the inputs giving perfect graphs & 7.2 & 7.3\\
+Characterize the graphs occurring as outputs & 7.5 & 7.6\\
+\bottomrule
+\end{tabular}\end{center}
+
+In this paper, we answer all four questions. For the first two, we show that the only obstructions to perfectness that need to be considered are odd holes, and we describe these directly in terms of the arcs of $D$ in \textbf{Theorem~\ref{perf}}. For the inverse questions, we call a digraph $D$ a \emph{root} of $H$ if $H$ is isomorphic to the corresponding triangle graph of $D$. Each arc of a root gives a clique of triangles. We show in \textbf{Theorem~\ref{inverse}} how to recover a root from these cliques and the orders of the three arcs in each triangle. For cyclic triangles the cliques are determined by $H$, leaving at most two choices of order per triangle.
+
+For related work on undirected triangle graphs, see~\cite{LBT,NP}. The results include oriented graphs, in which opposite arcs are forbidden. If only \emph{induced} three-vertex tournaments in a digraph are meant, first delete both arcs of every opposite pair. Exactly the original induced tournaments remain, and the oriented version of both characterizations applies.
+
+\section{An Arc Characterization of Perfectness}
+
+Fix one kind of triangle and let $\TTT$ be the family under consideration. For the forward results it may be any subfamily of the selected kind. Form a labeled multigraph on the arcs of $D$. For each triple $\{a,b,c\}\in\TTT$, join $a$ to $b$ with label $c$, $b$ to $c$ with label $a$, and $c$ to $a$ with label $b$.
+
+\begin{definition}\label{ring}
+An \emph{odd ring} is a simple cycle on distinct arcs $a_0,\dots,a_{m-1}$, with $m\ge5$ odd, whose selected edges $a_i a_{i+1}$ have labels $b_i$ satisfying
+\begin{enumerate}[label=(\roman*)]
+\item no $b_i$ is any of the $a_j$,
+\item equal labels on distinct edges occur only at consecutive positions.
+\end{enumerate}
+Indices are cyclic. For cyclic triangles all labels must be distinct.
+\end{definition}
+
+\begin{theorem}\label{perf}
+For each of the two kinds, the arc-intersection graph on $\TTT$ is perfect if and only if the labeled graph has no odd ring.
+\end{theorem}
+
+\begin{proof}
+An odd ring gives an induced odd cycle on the triangles $\{a_i,a_{i+1},b_i\}$. Indeed consecutive triples meet and nonconsecutive ones are disjoint. Conversely, in an induced odd cycle of triangles, select one shared arc at each consecutive pair. All selections are distinct because nonconsecutive triangles are disjoint. Each remaining arc supplies an admissible label. Two cyclic triangles cannot share two arcs, so all labels in that case are distinct.
+
+An odd hole is an induced odd cycle of length at least five. An odd antihole is its complement. The five-cycle is self-complementary, and \textbf{Theorem~\ref{anti}} below excludes all longer odd antiholes. The strong perfect graph theorem \cite{SP} finishes the proof.
+\end{proof}
+
+The possibility of repeated labels in \textbf{Definition~\ref{ring}} is necessary. Take the six arcs of a bidirected triangle on $0,1,2$ and add $03,13,23$. In the transitive case there is an odd ring
+\[
+\begin{array}{c|ccccc}
+ i&0&1&2&3&4\\ \hline
+ a_i&01&02&03&10&20\\
+ b_i&12&23&13&21&21
+\end{array}
+\]
+where the next arc after $20$ is $01$. Nine arcs cannot supply five distinct cycle vertices and five additional distinct labels. Thus a requirement of entirely distinct labels would miss this obstruction. In an oriented input even transitive triangles share at most one arc, so the all-distinct rule does work there.
+
+Both kinds of triangles can give odd holes even in oriented graphs. A consistently directed five-cycle with a source sending an arc to every vertex gives a five-hole of transitive triangles. For cyclic triangles take the tournament on $\Z/5\Z$ whose steps are $1$ and $-2$. Its five triples of cyclically consecutive residues give a five-hole.
+
+\section{Antiholes in Directed Triangle Graphs}
+
+We call the three-element vertex set of a triangle its \emph{support}. We use the following observation here and in the proof of \textbf{Lemma~\ref{books}}.
+
+\begin{lemma}\label{supports}
+Let $\mathcal U$ be a family of triples, any two of which have at least two elements in common. Then either all triples contain a common pair or their union has size at most four.
+\end{lemma}
+\begin{proof}
+We may assume that $\{u,v,x\}$ and $\{u,v,y\}$ are distinct members of $\mathcal U$. A triple omitting $u$ or $v$ must be $\{v,x,y\}$ or $\{u,x,y\}$. In the presence of either such triple, any triple containing $\{u,v\}$ must also contain $x$ or $y$.
+\end{proof}
+
+\begin{theorem}\label{anti}
+In a family of cyclic triangles there is no induced $\bi m$ for $m\ge7$. In a family of transitive triangles the only possible such length is eight, and eight occurs.
+\end{theorem}
+
+\begin{proof}
+Two cyclic triangles sharing $uv$ have other arcs $vx,xu$ and $vy,yu$. A third cyclic triangle meeting both must contain $uv$. Choosing instead one other arc from each gives disjoint endpoints, two equal tails, or two equal heads. Thus the intersection graph is diamond-free, whereas positions $0,1,3,5$ in $\bi m$ induce a diamond for $m\ge7$.
+
+Suppose now that transitive triangles $T_0,\ldots,T_{m-1}$ form an antihole of length $m\ge7$. Consecutive triangles have no common arc and every nonconsecutive pair does. Write $U_i$ for the support of $T_i$.
+
+We first show that $|U_i\cap U_{i+1}|\ge2$ for every $i$. By cyclic symmetry it suffices to consider $i=0$. Each of $T_3,\ldots,T_{m-2}$ meets both $T_0$ and $T_1$ in arcs, so $U_0$ and $U_1$ cannot be disjoint. Suppose $U_0=\{v,x_1,x_2\}$ and $U_1=\{v,y_1,y_2\}$, with all five vertices distinct. A common neighbor must have support $\{v,x_i,y_j\}$. It uses the two specified arcs at $v$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x in {1/0,2/3.15}{\foreach \j/\y in {1/1.3,2/0}{\node[group,minimum width=22mm,minimum height=8mm] (n\i\j) at (\x,\y){$\{v,x_\i,y_\j\}$};}}
+\draw[edge] (n11)--(n12)--(n22)--(n21)--(n11);
+\node[lab,anchor=west,align=left,text width=65mm] at (5.1,.65){Each cell is a clique. Cells in the same row or column are completely joined. Opposite cells are anticomplete.};
+\end{tikzpicture}
+\end{center}
+Consequently the common neighborhood has no induced $P_4$. Indeed, two vertices in one cell have identical neighbors outside that pair, and using four cells gives a four-cycle. If $m\ge8$, positions $3,4,5,6$ induce the complement of a four-vertex path, itself a four-vertex path. This is impossible.
+
+If $m=7$, positions $3,4,5$ induce one edge $T_3T_5$ and an isolated vertex $T_4$. The adjacent two lie in the same cell, and $T_4$ in the opposite cell. Thus $T_3,T_5$ can differ only on the pair $x_i y_j$. Since $T_2$ meets $T_5$ but misses $T_3$, it contains both $x_i,y_j$. It cannot then share an arc with $T_4$, whose support avoids both. This is again impossible.
+
+Since nonconsecutive triangles share an arc, any two supports now have at least two vertices in common. Consecutive supports cannot coincide. If $T_0,T_1$ had the same support they would be reverse orders. Every common neighbor would have to use two different sides of this support and hence have that same support. In particular $T_3,T_4,T_5$ would all be on it. Two successive reversals give $T_3=T_5$, a contradiction. Each support therefore contributes an independent class in the \emph{complement} of the intersection graph on our family, which is the cycle $C_m$. Each class has at most three members, one per reverse pair of orders.
+
+We apply \textbf{Lemma~\ref{supports}}. Suppose that all supports contain a common pair. The orientations of this pair alternate around $C_m$, since consecutive triangles are disjoint in arcs. Thus $m$ is even, and each orientation occurs at least four times. For every $T_i$, at least two triangles with the opposite orientation are nonconsecutive to $T_i$. They must have the same support as $T_i$, since triangles on different supports with opposite orientations of the common pair share no arc. Applying this argument to one of the two triangles in turn gives at least two of each orientation on this support, contradicting the bound of three.
+
+It follows that all supports lie in a four-set, giving at most four independent classes on the cycle. For any two classes, their supports share a pair. Two vertices in different classes are adjacent on the cycle precisely when their triangles give this pair opposite orientations. Hence the neighborhoods in one class of two vertices of the other are equal or complementary. In particular, between any two vertices of one class and any two of the other, the number of edges is even.
+
+If all sizes are at most two, then $m\le8$. At $m=7$ the sizes are $2,2,2,1$. Deleting the singleton leaves five edges, contrary to the even cross counts. Suppose instead that a class $U=\{u_1,u_2,u_3\}$ has size three. In any class with an edge to $U$, no vertex can have empty neighborhood in $U$, since another vertex would then be adjacent to all three members of $U$. Hence there is an index $i$ for this class such that each neighborhood in $U$ is $\{u_i\}$ or $U\setminus\{u_i\}$. We call $i$ the type of the class.
+
+Let $p_i,q_i$ count these respective patterns across all other classes. Put $Q=q_1+q_2+q_3$. Two occurrences of the same two-element neighborhood would give a four-cycle in $C_m$, so $q_i\le1$. Counting neighbors of $u_i$ gives
+\[
+                     p_i-q_i=2-Q \quad (1\le i\le3).
+\]
+If $Q=3$, the three vertices with two neighbors in $U$ together with $U$ form a six-cycle, contrary to $m\ge7$. If $Q=1$, then $p_i=1+q_i$ for each $i$. All three types occur, so every other class has an edge to $U$. Thus $m=3+4+1=8$.
+
+If $Q=0$, each type occurs twice, so the other three classes are pairs. The edges incident with $U$ form three disjoint paths of length two. To form a cycle, the three pairs of ends must be linked by one edge between each two pairs, contrary to the even cross counts.
+
+Finally, suppose that $Q=2$. Relabel so that $q_1=q_2=p_1=p_2=1$. The seven vertices incident with the edges at $U$ form the path in Figure~1 when only those edges are retained. Any remaining vertices have no neighbors in $U$, so they belong to at most one class, since types $1$ and $2$ already use two classes. This class is independent. As its vertices must complete the path to a cycle, there can be at most one such vertex.
+
+If none remains, the two ends of the path are adjacent. If each type occupies just one class, this is the only edge between the two classes of size two, contradicting parity. Otherwise, three classes have edges to $U$, and $u_1,u_2$ have distinct neighborhoods in each. The three other supports meet the support of $U$ in three distinct pairs. Hence the orders of $u_1$ and $u_2$ differ on all three pairs, so the orders are reverses of each other, a contradiction. Thus $m=8$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+\foreach \i/\name in {0/p_1,1/u_1,2/q_2,3/u_3,4/q_1,5/u_2,6/p_2}{
+\node[vtx] (p\i) at (\i,0){};\node[lab,below] at (\i,-.07){$\name$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6}{\draw[edge] (p\i)--(p\j);}
+\foreach \i in {1,3,5}{\node[hot] at (p\i){};}
+\draw[col,dashed] (p0) to[bend left=12] (p6);
+\end{tikzpicture}
+\caption{In this picture $p_i,q_i$ name the unique vertices counted by the corresponding nonzero entries. A direct closing edge is forbidden.}
+\end{figure}
+
+Finally the following eight transitive orders in the complete bidirected graph on four vertices give an antihole, in cyclic order,
+\[
+             012,\ 130,\ 023,\ 301,\ 123,\ 302,\ 013,\ 230 .
+\]
+Here $xyz$ means $T(x,y,z)$. For example $012$ is disjoint in arcs from $130$ and $230$, and shares an arc with every other entry. The same test at each position verifies the example.
+\end{proof}
+
+\section{Cliques and Arc Covers}\label{sec:cliques}
+
+Call a clique in an intersection graph a \emph{book} if one arc belongs to all its triangles. In a cyclic family, every clique of size at least two is a book by the first paragraph of \textbf{Theorem~\ref{anti}}'s proof.
+
+\begin{lemma}\label{books}
+In a transitive family, every clique which is not a book has size at most six, or at most four in an oriented digraph. Its triangles can be covered by two arcs.
+\end{lemma}
+\begin{proof}
+On a single support we have at most three orders, since reverse orders are disjoint. Two arcs suffice, one for two members and one for the possible third. If there are several supports and they all share a pair, all orders agree on that pair by comparing different supports. Otherwise, by \textbf{Lemma~\ref{supports}}, all supports lie in a four-set, since a common arc gives a common pair of vertices.
+
+For three distinct supports, the two sides shared with the other supports have forced directions on each. Thus at most two orders occur on each support. One common arc covers two supports and another covers the third. For four supports every side is forced, so there is at most one order each. Pair the supports off and use their two shared arcs. In an oriented graph there is only one order per support throughout.
+\end{proof}
+
+\begin{corollary}\label{cover}
+Let $\nu$ be the maximum number of arc-disjoint triangles in the selected family, and $\tau$ the minimum number of arcs meeting them all. If the intersection graph is perfect, then every subfamily satisfies $\tau=\nu$ for cyclic triangles and $\tau\le2\nu$ for transitive triangles.
+\end{corollary}
+\begin{proof}
+The induced intersection graph of a subfamily is perfect, as is its complement by the perfect graph theorem \cite{Lov}. Thus the triangles of the subfamily can be covered by $\nu$ cliques, where the parameters refer to the subfamily. Each clique needs at most one or two arcs respectively. Always $\tau\ge\nu$. The transitive tournament of order four has $\nu=1$ and $\tau=2$, so the factor two is sharp.
+\end{proof}
+
+\section{Reconstructing a Root}\label{sec:inverse}
+
+The input is now a simple graph $H$. We ask whether it can be obtained using \emph{all} triangles of the selected kind in some digraph. The following data and tests refer only to $H$. A label represents a nonempty clique of $H$. Distinct labels may represent the same vertex set.
+
+\subsection{Choosing labels}\label{sec:labels}
+For the cyclic case use every maximal clique of size at least two once. Require that each edge of $H$ lie in exactly one such clique and each vertex in at most three. The first requirement is equivalent to being diamond-free. Indeed, the common neighbors of each adjacent pair must form a clique, and this condition also suffices.
+
+For the transitive case take a multiset of cliques of size at least two, subject to
+\begin{enumerate}[label=(\roman*)]
+\item every edge belongs to one or two of these cliques, counting multiplicity,
+\item each vertex belongs to at most three of them,
+\item every maximal clique of size at least seven is taken exactly once, and every chosen clique of size at least seven is maximal.
+\end{enumerate}
+For oriented roots require exactly one clique per edge and use the threshold five in (iii). In both variants of the transitive case reject any two distinct chosen labels whose cliques intersect in more than two vertices.
+
+To see why the large cliques are forced, observe that a maximal clique above the bound in \textbf{Lemma~\ref{books}} has a common arc. Every triangle using this arc must be in the clique by maximality. Conversely, two different arcs are together in at most two transitive triangles, because their endpoints prescribe the support and only one direction remains to be chosen. Thus any large arc class is already maximal and unique. In particular each clique of seven vertices, or five for oriented roots, must extend to a unique maximal clique, obtained by adjoining all its common neighbors.
+
+\subsection{The endpoint test}
+For both kinds, give each vertex of $H$ enough new singleton labels to bring its total to three. No two vertices may have the same triple. For each label $e$ introduce two formal ends $e^-,e^+$. At each vertex choose an order $(a,b,c)$ of its labels. In the cyclic case only the two cyclic orders matter.
+
+Make an undirected auxiliary graph on the formal ends. Each row $(a,b,c)$ adds three links according to the following table. Write $x\sim y$ if two ends are in the same connected component of this auxiliary graph.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{llll}
+\toprule
+Kind & First link & Second link & Third link\\\midrule
+Cyclic & $a^+ b^-$ & $b^+ c^-$ & $c^+ a^-$\\
+Transitive & $a^+ b^-$ & $a^- c^-$ & $b^+ c^+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Apply the following tests.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item For each $e$ require $e^-\not\sim e^+$. Distinct labels must give distinct ordered pairs of components. For oriented roots also forbid mutually reversed pairs.
+\item For every ordered triple of distinct labels, if the three pairs in the corresponding table row are connected, require that its unordered triple occur at a vertex of $H$.
+\end{enumerate}
+
+\begin{theorem}\label{inverse}
+A graph $H$ occurs as $\TT(D)$ or $\CC(D)$, respectively, exactly when the corresponding label system and orders can be chosen to pass these tests. A root has one vertex per component of the auxiliary graph and one arc $[e^-]\to[e^+]$ per label, where brackets denote components.
+\end{theorem}
+
+\begin{proof}
+If a system passes, the first test gives a legitimate digraph. Each row realizes a triangle of the chosen kind, with three distinct vertices by the absence of loops. The second test exhausts the triangles of that kind. Their intersections are precisely the edges of $H$ by the clique cover and the distinctness of the ordered pairs.
+
+Conversely, suppose a root exists. Discard every arc in no selected triangle and discard isolated vertices. Give every remaining arc a label on the clique of triangles using it. A cyclic triangle is determined by any two of its arcs. The book property in \textbf{Section~\ref{sec:cliques}} thus forces exactly the prescribed cyclic cover. In the transitive case the overlap and size restrictions follow from \textbf{Section~\ref{sec:labels}}. Order the three labels at each vertex by the actual triangle.
+
+Map each formal end to the corresponding actual vertex of the root. All links join ends with equal images. Thus the component projection to the original root cannot identify the two ends of one label or make two different labels have the same ordered pair in the constructed digraph. In the oriented case it cannot yield opposite arcs either.
+
+If three labels satisfy the connection conditions in the constructed digraph, their images satisfy them in the original root. No two of the three triangle vertices can merge under this map, because each pair is joined by an arc and the original root has no loops. Hence these very labels already occur at a vertex of $H$. This proves the second test and necessity.
+\end{proof}
+
+For a fixed successful system, any root inducing the system after the deletion of unused arcs is obtained by identifying some component vertices. The ordered pairs must remain valid and distinct and the identifications must create no new selected triangles. Conversely every such identification works. Additional arcs are allowed precisely when they participate in no triangle of the chosen kind.
+
+\subsection{The order of a root and recognition}
+Call a root \emph{reduced} if all its arcs occur in selected triangles and it has no isolated vertices. Write $n=|V(H)|$ and let $c$ count the connected components of $H$. In the cyclic case every reduced root has
+\[
+  3n-\sum_{Q\in\Qq}(|Q|-1)
+\]
+arcs, where $\Qq$ consists of the nonsingleton maximal cliques. This follows by counting the three label occurrences per vertex.
+
+\begin{proposition}\label{size}
+A reduced root of either kind has at most $n+2c$ vertices. Equality is attainable exactly for block graphs in which each vertex belongs to at most three nonsingleton maximal cliques. Such a root can be oriented.
+\end{proposition}
+\begin{proof}
+In each component of $H$ expose the triangles in connected order. The first has three vertices and each later triangle shares an arc with an earlier one, adding at most one vertex. Equality forces every later triangle to use a fresh third vertex and the components to use disjoint sets of vertices. The only old arc of a new triangle is its attachment arc. All triangles sharing that arc form a clique. Thus the incidence graph between triangles and used arcs is a forest, built by attaching each triangle at one old arc and adding two new arcs. Removing private labels shows that $H$ is a block graph with the stated bounds.
+
+Conversely, in a block graph every block is a clique. The incidence graph of vertices with nonsingleton maximal cliques is a forest. Start each component with one triangle, assigning distinct arcs to incident cliques. Across each clique attach every new triangle along the chosen arc with one fresh vertex. Its two new arcs suffice for its other cliques. Give these arcs the required directions. No accidental triangle can occur, since each new vertex has only the two ends of its attachment arc as earlier neighbors.
+\end{proof}
+
+The inverse tests are finite. In the cyclic case they use at most $2^n$ choices followed by polynomial work per choice. In the transitive case, after the forced labels, there are only cliques of bounded size to consider, at most $3n$ labels in all, and at most six orders per row. For each of the remaining labels there are $O(n^6)$ choices of its clique. The total running time is therefore $n^{O(n)}$.
+
+\section{Examples and Finite Checks}
+
+The graph $K_5-e$ has a transitive root on four vertices. Use arcs
+\[
+                01,\ 02,\ 12,\ 03,\ 13,\ 32,\ 21.
+\]
+The complete list of transitive orders is $012,013,032,021,132$. Only $021$ and $132$ fail to intersect in arcs.
+
+There is no oriented transitive root. The three vertices adjacent to both ends of the missing edge give three distinct supports. If these share a pair, their union has five vertices. Each of the two additional triangles must share that pair by the four-set argument, so they meet in an arc. Otherwise the three supports lie in a four-set with no common pair, and there is just one further possible support for either additional triangle. An oriented root cannot supply two different triangles on it.
+
+The program \texttt{tuza.py} constructs a root or returns an odd-ring certificate in the respective modes. On all $4{,}096$ labeled digraphs on four vertices, the audit compares the arc test with a direct induced-cycle and antihole search. Exactly $93$ transitive intersection graphs and no cyclic ones were imperfect, counting inputs with multiplicity. The inverse tests on the $34$ unlabeled targets of order five accepted the following numbers.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Root convention & Transitive & Cyclic\\\midrule
+Opposite arcs permitted &31&23\\
+Oriented &29&23\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{VC} V. Chv\'atal, \href{\openpage}{Perfect Problems}, Section~7, questions of Z. Tuza contributed before the Princeton workshop, June 1993. See also Z. Tuza, \Doi{10.1112/blms/26.4.321}{Perfect triangle families}, \emph{Bull. London Math. Soc.} \textbf{26} (1994), 321--324.
+\bibitem{LBT} A. Lakshmanan S., C. Bujt\'as and Z. Tuza, \Doi{10.1016/j.dam.2015.12.012}{Induced cycles in triangle graphs}, \emph{Discrete Appl. Math.} \textbf{209} (2016), 264--275.
+\bibitem{NP} A. Lakshmanan S., C. Bujt\'as and Z. Tuza, \href{https://real.mtak.hu/33568/1/3983_14954_4_PB_u.pdf}{Generalized line graphs: Cartesian products and complexity of recognition}, \emph{Electron. J. Combin.} \textbf{22} (2015), P3.33.
+\bibitem{SP} M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, \Doi{10.4007/annals.2006.164.51}{The strong perfect graph theorem}, \emph{Ann. of Math.} \textbf{164} (2006), 51--229.
+\bibitem{Lov} L. Lov\'asz, Normal hypergraphs and the perfect graph conjecture, \emph{Discrete Math.} \textbf{2} (1972), 253--267.
+\end{thebibliography}
+\end{document}

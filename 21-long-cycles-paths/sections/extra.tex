@@ -1,0 +1,228 @@
+\section{Local costs in ten to nineteen colors}\label{sec:extra}
+
+We apply \textbf{Proposition~\ref{prop:pooled}} and \textbf{Proposition~\ref{prop:refined}} to the same classes of
+atoms as in \sref{sec:prices}. Assume \(9\le q\le18\) and take a strict model in the support-first
+order. By \textbf{Lemma~\ref{lem:moreanchors}}, \(r\ge2\). Put
+\(n_0=q+f-1,\ B=B(q,f)\), so \(u(R)=n_0+\delta+\xi\).
+We specify nonnegative upper bounds \(\psi_j\) for \(-G_x\)
+on ordinary atoms and write
+\[
+ p_1=\psi_1,\qquad v=\max_{j\ge2}\psi_j,\qquad
+                            w=\max_{j\ge3}\psi_j .
+\]
+We will have \(p_1\ge v>0\). Double centers have \(G_x\ge0\),
+and for those with a nonanchor \(Q\) we use the lower bound
+\(\gamma\). Atoms with at least three centers have \(G_x\ge h\).
+Any other nonanchor can use \(G_x\ge-2\).
+
+\subsection{Parameters for the variance bound}
+First take \(9\le q\le12\). In \textbf{Proposition~\ref{prop:pooled}} set
+\(h_*=1.19,\ \sigma=.3\), with the following entries in order
+of increasing \(j\).
+\begin{center}
+\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+ \(q\)&\(\tau\)& \(10^4\psi_j\) for \(1\le j\le q\)\\
+\midrule
+ 9&.900&6219 2901 1277 525 323 505 993 1731 2673\\
+10&.872&6460 3126 1436 591 282 348 696 1287 2076 3030\\
+11&.844&6693 3350 1599 669 258 213 441 892 1536 2339 3279\\
+12&.820&6886 3542 1745 747 254 119 251 591 1116 1797 2610 3539\\
+\bottomrule
+\end{tabular}
+\end{center}
+We use \(\gamma=.309,\ h=.92\). The tests of
+\textbf{Lemma~\ref{lem:moreanchors}} with these targets give \(19\,586\)
+local choices in \texttt{verify/groups.py}.
+
+For \(13\le q\le18,\ r=2\) the same variance bound suffices with
+\(\gamma=h=0\) and \(\psi_j=v\) for \(j\ge2\). Use
+\begin{equation}\label{eq:topprices}
+\begin{array}{c|rrrrrr}
+ q&13&14&15&16&17&18\\ \hline
+ 1000\tau&796&774&756&738&722&706\\
+ 1000p_1&708&725&738&751&762&773\\
+ 1000v&374&391&406&420&434&445
+\end{array}
+\end{equation}
+Here \(A\le f=q-1\), and all centerless atoms use anchor
+labels. Summing as in \eqref{eq:ordinarybudget} gives
+\(B<(q-1)(p_1+v)\), contrary to each column of the table.
+
+\subsection{Parameters for the refined bound}
+For \(13\le q\le18,\ r\ge3\) use \textbf{Proposition~\ref{prop:refined}}. Take
+\(\tau=.815\) for \(f\le3\) and use the \(\tau\) row of
+\eqref{eq:topprices} for \(f=q-2\). For \(4\le f\le q-3\)
+the values of \(1000\tau\) for \(q+f=17,18,\ldots,33\) are
+\[
+ 822,822,820,816,796,790,778,764,756,742,734,722,714,704,696,686,684 ,
+\]
+with the two exceptions \((18,5),(18,6)\) where we use
+\(786,766\), respectively. We will recompute the costs with
+\(\tau=.862\) in one case with \(f=2\).
+
+We compute the bounds as follows. The file \texttt{verify/height.py}
+implements the calculation. List the integers in
+\eqref{eq:poollist} with \(m\ge1\). For each \(m,k',l,e'\)
+take the largest value of \eqref{eq:halfvar} over
+\(0\le b'\le k'-e'\). This minimizes \(b_x\) and hence gives a
+lower bound on \(G_x\), since \(\mathcal F(b,H)\) is nondecreasing
+in \(b\). In \eqref{eq:refinedcost} use the exact
+test \(H_x^2\le z(b_x)_+\) for the square-root branch, replacing
+\(2\tau\sqrt{(b_x)_+}\) there by
+\(\lfloor10^6\sqrt{4z(b_x)_+}\rfloor/10^6\). This rounds
+\(G_x\) down. Take each \(\psi_j\) to be the maximum of zero
+and all resulting \(-G_x\) for \(m=1,\ k'+l=j\). Take \(h\) to
+be the minimum \(G_x\) for \(m\ge3\), and \(\gamma\) the
+minimum over that set and \(m=2,\ k'+l>0\). The tests also
+give \(G_x\ge-2\) in all cases and \(G_x\ge0\) if \(m=2\).
+With \(\tau=.815,\ f=2,3\), for an ordinary atom having a label
+in a color with \(K_i\ge10\), part (i) of \sref{sec:improvements}
+gives the bounds
+\begin{equation}\label{eq:ten}
+      p_0=.673\quad(j=1),\qquad v_0=.347\quad(j\ge2)
+\end{equation}
+using the unrestricted costs for \(j\ge3\).
+
+\subsection{Summation}
+For the remaining cases define
+\[
+ \kappa=\begin{cases}
+ 2q-8 & 9\le q\le12,\\
+ 2q-8-(q+f+1)/2&13\le q\le18,\ r\ge3 .
+ \end{cases}
+\]
+Let \(B_i\) be the sum of \(\psi_{j_x}u_x\) over all ordinary
+atoms with center color \(i\), subject to the optional reductions
+specified below. Then
+\begin{align}
+ B+\kappa(\delta+\xi)+hZ
+ &<\sum_i B_i\le v(n_0+\delta+\xi)+(p_1-v)d,\label{eq:extra1}\\
+ B+(\kappa-\gamma)\delta+\kappa\xi+
+             \gamma(n_0-X-D_0)_+&<\sum_iB_i .\label{eq:extra2}
+\end{align}
+For \(9\le q\le12\), we sum as in \eqref{eq:ordinarybudget}.
+For \(13\le q\le18\), we use \eqref{eq:refined} and note that
+\(\delta+\xi\le q/(q-2)+1/2<2\) by \eqref{eq:heightdelta}.
+Thus \(u(R)<q+f+1\), which accounts for the subtraction of
+\((q+f+1)/2\) in \(\kappa\). In both cases the users of anchor
+labels have mass at most \(2\delta\) and cost at most \(4\delta\).
+The inequalities are strict since \(\xi>0\).
+
+For \eqref{eq:extra1} we retain the contribution \(hZ\).
+Every ordinary atom costs at most \(v\) per unit except for
+representatives, whose total mass is at most \(d\). This gives the
+upper bound. For \eqref{eq:extra2}, instead retain \(\gamma\) per
+unit of nonanchor mass outside the ordinary atoms, the double centers
+with no \(Q\), and the users of anchor labels. This mass is at least
+\((n_0+\delta+\xi-X-D_0-2\delta)_+\ge(n_0-X-D_0)_+-\delta\).
+We have \(\kappa>\max(h,v),\ h\ge\gamma>0\). For \(f\ge3\)
+we have \(h>v\). Since \(d\le f\), \eqref{eq:extra1} gives
+\((\kappa-v)(\delta+\xi)<v(q-1)+p_1 f-B\). Substitution of the
+bounds above gives
+\[
+        v(q-1)+p_1 f-B<\kappa-v,\qquad\text{so}\quad\delta+\xi<1 .
+\]
+
+In \eqref{eq:extra1} and \eqref{eq:extra2} we may use the
+improvements of \sref{sec:improvements} in the second range.
+For \(f\ge3\) we may also remove the costs of nonrepresentatives
+using a main label, as in \sref{sec:prices}. The available amount
+per main block is at least \((q-3-1.19)d_B\) in the first range
+and \((q-6)d_B\) in the second, both at least \(v t_B\).
+We specify when we make this deletion. The mass \(X\) always
+includes every ordinary atom.
+
+\subsection{At most two free colors}
+For \(f=0\), every nonanchor has at least three centers, and
+\(B+h(q-1)>0\). For \(f=1\) with ordinary atoms there is just
+one group. By the argument in \textbf{Lemma~\ref{lem:threefree}},
+\(X+D_0\le1\), so use \(B+\gamma(q-1)>p_1\). In their absence
+every nonanchor with one or two centers has a center in the free
+color. It has at most \(q-1\) center blocks since their masses
+are at least \(2+\xi\). Thus \(Z\ge1\), and \(B+h>0\).
+
+For \(f=2\), \(B>0\). In each free color with more than one
+group all ordinary atoms share a single label in the other free
+color. The mass per color is at most two and the cost at
+most \(p_1+v\). If both have ordinary atoms we have
+\(X+D_0\le4\) as in \sref{sec:anchored}, and
+\(B+\gamma(q-3)>2(p_1+v)\).
+
+Suppose that only color \(i\) has ordinary atoms. Write \(g\)
+for the other free color. If there is only one group, each
+double center with no \(Q\) is centered in \(g\) or in the
+group's block, by \textbf{Lemma~\ref{lem:threefree}}. Thus \(X+D_0\le q\)
+and \(B+\gamma>p_1\). With multiple groups, every such double
+center is centered in \(g\). Write \(D\) for the common label
+in \(g\) of all ordinary atoms.
+
+\pp{A center block as common label}
+We have \(D_0\le q-1-X/2\), so \(X+D_0\le q\). In the first
+range \(B+\gamma/2>p_1+v\), which suffices. In the second,
+if \(D_0\le9\) use \(B+\gamma(n_0-11)>p_1+v\). Otherwise there
+are at least ten center blocks in \(g\), so use \eqref{eq:ten}.
+At most one representative is present, since all use \(D\).
+For its mass \(x\) the additional reduction in total cost is
+\((x-\tau)_+^2\). Define
+\[
+ M_\tau(a)=\max_{0\le x\le1}\{ax-(x-\tau)_+^2\} .
+\]
+For \(a\le0\) the maximum is zero. For \(a>0\) the expression
+is increasing up to \(\tau\), and its restriction to \([\tau,1]\)
+is a concave quadratic with vertex \(\tau+a/2\). Thus it suffices
+to compare zero and the value at \(x=\max(0,\min(1,\tau+a/2))\). Thus our total cost is at most
+\(2v_0+M_\tau(p_0-v_0)< B+\gamma\), a contradiction.
+
+\pp{A pure block as common label}
+Every double center with no \(Q\) must now have its other
+center in some anchored color \(\alpha\), since with centers
+in \(i,g\) it could meet at most one ordinary group.
+Those paired with \(\alpha\) have a common center block in
+\(g\), the one containing \(U_\alpha\). Denote their mass by
+\(d_\alpha\le1\), and let \(t_\alpha\) be the mass of ordinary
+atoms using a \(Q\) label in color \(\alpha\). We claim
+\(d_\alpha\le1-t_\alpha/2\). This holds when either mass is
+zero. Otherwise fix a user \(y\) of such a label. The anchor
+\(U_\alpha\) lies in the center block of \(y\) in \(i\).
+An ordinary atom in a different group must be in \(P_\alpha\)
+to meet the anchor. All the double centers paired with \(\alpha\)
+must be leaves in that different group's block to meet this atom.
+Thus they can meet \(y\) only as centers at its label in
+\(\alpha\). This works for every such \(y\), proving the claim
+since the label has \(Q\) mass at most \(2(1-d_\alpha)\).
+Every ordinary atom uses one label in \(g\) and its other \(j_x-1\)
+labels in anchor colors. Summing \(d_\alpha\le1-t_\alpha/2\) over
+the \(q-1\) anchor colors therefore gives
+\begin{equation}\label{eq:purerecovery}
+       X+D_0\le q-1+X-\frac12\sum_{x\ {\rm ordinary}}(j_x-1)u_x .
+\end{equation}
+There is at most one representative, so the right side is at most
+\(q-1+(X+1)/2\le q+1/2\). In the first range this again suffices.
+
+In the second range recompute all costs and \(B,\gamma\) with
+\(\tau=.862\). Merge small pure blocks at the new threshold,
+starting from the original strict template. All ordinary atoms
+still share the same pure block in \(g\), and center blocks are
+unchanged. If the resulting label is residual, then \(X<\tau^2\)
+and \(B>\tau^2\max_j\psi_j\). Otherwise compute \(\psi'_j\) in
+place of \(\psi_j\) by requiring \(k'\ge1,\ b'\le k'-e'-1\)
+and allowing negative costs. We may use the representative
+reduction since \(\psi'_1>0\). Put
+\[
+ W=\max\big(\{0\}\cup\{\psi'_j+(3-j)\gamma/2:2\le j\le q\}\big).
+\]
+Since \(n_0=q+1\), \eqref{eq:purerecovery} gives
+\(n_0-X-D_0\ge2-\sum_{x\ {\rm ordinary}}(3-j_x)u_x/2\).
+Substituting into \eqref{eq:extra2} and moving the sum to the
+right adds \((3-j)\gamma/2\) to the cost per unit at index \(j\).
+If the representative has mass \(x\), or \(x=0\) when it is absent,
+the other ordinary atoms have mass at most \(2-x\). Thus the
+right side is at most \(W(2-x)+(\psi'_1+\gamma)x-(x-\tau)_+^2\),
+and we would need
+\[
+              B+2\gamma<2W+M_\tau(\psi'_1+\gamma-W).
+\]
+The reverse strict inequality holds for each of the six values
+of \(q\). This concludes the cases with \(f\le2\).

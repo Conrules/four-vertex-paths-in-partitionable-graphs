@@ -1,0 +1,200 @@
+\section{Using the shortfall at a center}\label{sec:refined}
+
+The row bound in \sref{sec:height} uses the shortfalls at leaf
+and \(Q\) positions. We now include half of the shortfall at each
+center position. Together with the variance bound of \sref{sec:pooled},
+this allows us to use \(\tau>1/\sqrt2\).
+Assume \(q\ge13,\ r\ge3\), with either extremal order. In particular
+\eqref{eq:heightdelta} holds by the same proof. Take \(0<\tau\le1\),
+\(z=\tau^2\), and now use \(t_*=z\).
+Merge pairs of pure blocks of mass less than \(t_*\) in each
+color while possible. Their combined mass is strictly less
+than two, so this preserves the tight rows. It preserves the
+roles of all atoms and every previous contact. Minimality still
+precludes a reduction of support or of the number of center
+roles. In the support-first order each center block still has
+\(h_B\ge\xi\).
+
+Use high blocks when \(h_B\ge2\) and ordinary blocks otherwise,
+among nonanchor center blocks. A free color with only one
+selected block has a center block of mass greater than \(N-1\),
+since every anchor must be a leaf in this color. Call this
+block exceptional. Set
+\[
+ H_*'=\sum_{B\ {\rm high}}
+ \big(h_B-2+3s_B/2-z\one_{\{B\ {\rm exceptional}\}}\big)d_B .
+\]
+In particular \(H_*'\ge0\) and each main block contributes at
+least \((q-6)d_B\). Retain \(k',l,b',e'\) as in \sref{sec:pooled}
+with the present selection and high-block rules. Define
+\begin{align}
+ E(b',l)&=b'/32+l/2-(b'/8-l/2)^2\big/\big((q+1)/2\big),
+ \label{eq:halfvar}\\
+ b_x&=m-1+k'-9e'/16-E(b',l),\qquad
+ C_x=(1-z)m-2-2l_0-zk'/2+e',\notag\\
+ H_x&=\frac12(2k'+1-q-f+m)_+,\notag\\
+ G_x&=\min\{1,\ C_x+(2-z)l+\mathcal F((b_x)_+,H_x)\}.
+ \label{eq:refinedcost}
+\end{align}
+The function \(\mathcal F\) is defined in \sref{sec:height},
+now with the present value of \(z\).
+
+\begin{prop}\label{prop:refined}
+For the above choices,
+\begin{equation}\label{eq:refined}
+ \begin{aligned}
+ B(q,f)&+(2q+2l_0+\xi)\xi+(2q-4)\delta\\
+       &-\frac12 u(R)(\delta+\xi)+H_*'+\sum_{x\in R}G_xu_x\le0 .
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+\pp{Assigning part of the loss to the centers}
+Use \(D^+,\bar u,h_x^+\) as in \sref{sec:height}, with the new
+threshold. Keep the assignments to leaves and to members of
+selected pure blocks and add \(\zeta_B/4\) to a center in an
+ordinary block and \(d_B/2\) to a center in a high block.
+Since \(\zeta_B=2d_B-t_B\), the increment \(t_B/4\) in an ordinary
+block brings the total at each center to \(d_B/2\) in both cases.
+
+To justify these assignments, in a selected pure block use
+\(t\ge z\). In an ordinary block we have
+\[
+ J_B\ge ti+st/2+zd-zt/2+(d-t)_+i+s\zeta/4 .
+\]
+Indeed, the two terms involving \(s\) sum to
+\(st/2+s\zeta/4=s(t+2d)/4\le sd\), since \(t\le2d\).
+If \(t\ge d\), we have \(J_B-ti-zd+zt/2\ge sd\) by
+\textbf{Lemma~\ref{lem:blockpayment}}. If \(t\le d\), the two terms involving
+\(i\) sum to \(di\). In this case \(zd-zt/2\le d\), and
+\(J_B-di-d=d(1+h-t)+t(2d-t)\ge sd\), since \(1-t\ge s\).
+In a high block,
+\[
+ J_B-di-zd\ge d(h+2s-z)
+       \ge t(2-z)/2+sd/2+(h-2+3s/2)d .
+\]
+Let \(H_*''\) be \(H_*'\) before subtracting the exceptional
+terms \(zd_B\). With the same increase of anchor masses as
+in \eqref{eq:heightbefore}, we obtain
+\begin{align}
+ 2N-N\xi\ge {}&r-\delta+(2q-1)\delta-2\sum_i\delta_i^2-\delta^2
+                   +zB_0+\sum_x\bar u_xh_x^++H_*''\notag\\
+     &+\sum_{x\in R}u_x\big((1-z)m_x-zk'_x/2+e'_x+(2-z)l_x\big).
+ \label{eq:refinedbefore}
+\end{align}
+
+\pp{Two disjoint sets of anchors}
+Let \(a\) count the anchor \(Q\) positions of \(x\in R\).
+Write \(\delta_{\rm in}\) for the sum of \(\delta_i\) over
+anchors whose block contains \(x\). As in \sref{sec:height},
+\begin{equation}\label{eq:refinedrow}
+ h_x^+\ge ju_x+\rho_x+\frac12\sum_{B:\,x\in S_B}d_B
+               +\frac12(\eta_x-a-\delta_{\rm in}-2l).
+\end{equation}
+At least \(j+1-f-a\) anchors belong to colors where \(x\)
+is positive outside the anchor block. These anchors must be
+leaves in its center blocks. Their mass deficits sum to some
+\(\delta_{\rm out}\) with
+\(\delta_{\rm in}+\delta_{\rm out}\le\delta\). Counting the
+centers in those blocks as well gives
+\[
+ q-2-j+ju_x+\xi+e_x
+   \ge j+1-f-a-\delta_{\rm out}-2m+\sum_{B:\,x\in S_B}s_B .
+\]
+Twice the right side of \eqref{eq:refinedrow} is at least
+\(ju_x+e_x+\sum_{B:\,x\in S_B}d_B-a-\delta_{\rm in}-2l\).
+Substituting the preceding lower bound on \(ju_x+e_x\) and
+using \(\sum_{B:\,x\in S_B}(s_B+d_B)=m\), we obtain
+\(2h_x^+\ge2j+3-f-q-2a-2l-m-\xi-\delta\).
+Now \(j=m-1+k'+l+a\) and \(h_x^+\ge0\), so
+\begin{equation}\label{eq:refinedH}
+                      h_x^+\ge H_x-(\xi+\delta)/2 .
+\end{equation}
+
+\pp{Colors with at most one square}
+Use \(K_i\) as in \sref{sec:pooled}, with \(K_i=1\) for an
+omitted color. In the \(a_*\) colors with \(K_i=1\), set
+the anchor coordinate to zero if present, and require
+\(c_B^\T Tv=0\) separately for each selected nonanchor block.
+Relative to \textbf{Lemma~\ref{lem:codim}}, this increases the codimension bound by
+one for each such color. Thus we need to reserve \(za_*\) in
+\eqref{eq:refinedbefore}. We do this separately for anchor colors
+and free colors.
+
+In an anchored color of this kind the mass outside \(P_i\)
+is less than three, consisting of at most one selected pure
+block and one residual block. Thus \(e_{U_i}\ge q-3\) by
+\eqref{eq:anchorloss}. Its unused row supplies
+\(h_{U_i}^+\ge(e_{U_i}-\delta)/2\ge z\).
+For a free color with \(K_i=1\), use \(zd_B\) from \(H_*''\)
+on its exceptional block. Leave out of the trace all atoms
+centered in any exceptional block. If \(x\) has \(g\ge1\) such
+centers then \(\sum_{B:\,x\in S_B}h_B\ge g(2q+\xi-3)\), so
+\eqref{eq:point} and \eqref{eq:refinedrow} give
+\[
+ h_x^+\ge\frac12\big(g(2q-3)-q+1+m+k'-l-\delta\big).
+\]
+As \((1-z)m-2-2l_0\ge-2\), we have
+\[
+ h_x^++C_x+(2-z)l-zg\ge(q-1-\delta)/2-2-z\ge1 .
+\]
+Multiplying by \(u_x\) and summing, the terms \(zgu_x\) supply
+\(zs_B\) for each exceptional block. Together with the reserved
+\(zd_B\) this gives \(z\) per such block. The remaining term at
+\(x\) is at least \(G_xu_x\) since \(G_x\le1\).
+
+\pp{Trace on the remaining coordinates}
+Among the remaining nonanchors use \(Y=\{x:b_x>0\}\).
+Extend by zero on the other nonanchors and use the reference
+columns for anchors of colors with \(K_i\ge2\).
+Put \(v=u|_Y,\ U=T^\T D^+T\). Apply the proof of
+\textbf{Proposition~\ref{prop:pooled}} with \(\sigma=0\) on the colors with
+\(K_i\ge2\), imposing \(\sum r_i=0\) there. Colors with
+\(K_i=1\) contribute nonpositively on the subspace just
+specified. In a free color of this kind the only selected
+block is high. Thus the positive inertia is at most
+\(B_0-q+a_*\). Increase all weights in the variance form to
+\(1/2\) and include the remaining colors at weight \(1/2\)
+with values \(-1\) at residual positions and zero elsewhere.
+Minimizing over the common shift gives \eqref{eq:halfvar},
+so the retained diagonal is at least \(b_x\).
+
+Use \(h'_x=(Uv)_x+h_x^+-(D^+Tv)_x\) as in \sref{sec:height}.
+We have \(h'_x\ge\max((Uv)_x,h_x^+)\), and \(\sum_Y u_x h'_x\)
+uses only the rows of \(Y\) and the anchors extended by
+reference columns. The trace bound gives
+\[
+ \sum_{x\in Y}u_xh'_x+z(B_0-q+a_*)\ge
+                         \sum_{x\in Y}u_x\mathcal F(b_x,h_x^+).
+\]
+The excluded atoms with \(b_x\le0\) can use \(h_x^+\) directly.
+For \(\Delta\ge0\) we have
+\(0\le\mathcal F(b,H+\Delta)-\mathcal F(b,H)\le\Delta\).
+Indeed, the feasible set decreases, and increasing a minimizer
+\(v\) by \(\Delta\) increases \(v+zb/v\) by at most \(\Delta\).
+For \(b=0\) this follows directly from the definition. Hence
+\eqref{eq:refinedH} shows that replacing \(h_x^+\) by \(H_x\)
+in this bound costs at most \(u(R)(\delta+\xi)/2\) in total.
+Substitution into \eqref{eq:refinedbefore}, with the preceding
+payments for \(za_*\) and \(2\sum_i\delta_i^2+\delta^2\le4\delta\),
+gives \eqref{eq:refined}.
+\end{proof}
+
+\subsection{Two local refinements}\label{sec:improvements}
+For \(j=1,2\) at an ordinary atom we will use the following
+additional bounds, separately or together.
+\begin{enumerate}
+\item If one of its \(Q\) roles is in a color with \(K_i\ge10\)
+and \(l=e'=0\), the variance in \eqref{eq:halfvar} can also be
+bounded by \(1/160+(j-1)/32\). Take zero shift before enlarging
+the weights.
+\item If \(h_x^+\ge L>0\), one can reduce the upper bound on
+\(-G_x\) by \((L-\tau\sqrt j)_+^2/L\) in the uses below.
+Indeed \(H_x=0\) and \((b_x)_+\le j\). By the formula in \sref{sec:height},
+\(\mathcal F(b,L)-\mathcal F(b,0)=(L-\tau\sqrt b)_+^2/L\),
+which is nonincreasing in \(b\). Taking \(b=(b_x)_+\) therefore
+gives at least the stated improvement. We use
+\(L=u_x\) for \(j=1\), and \(L\le2,\ \tau\ge.684\) for \(j=2\).
+The gain claimed is at most one. We apply it to nonnegative cost
+bounds, so the cap in \eqref{eq:refinedcost} still suffices.
+\end{enumerate}

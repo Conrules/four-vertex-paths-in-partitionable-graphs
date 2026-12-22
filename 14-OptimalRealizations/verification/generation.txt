@@ -1,0 +1,11 @@
+order 3 graphic 1 cumulative 1
+order 4 graphic 3 cumulative 4
+order 5 graphic 10 cumulative 14
+order 6 graphic 36 cumulative 50
+order 7 graphic 130 cumulative 180
+order 8 graphic 482 cumulative 662
+order 9 graphic 1796 cumulative 2458
+order 10 graphic 6760 cumulative 9218
+order 11 graphic 25539 cumulative 34757
+order 12 graphic 97000 cumulative 131757
+order 13 graphic 369577 cumulative 501334

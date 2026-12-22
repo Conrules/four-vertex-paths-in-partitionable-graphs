@@ -1,0 +1,632 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{case}[theorem]{Case}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt,leftmargin=*}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\newcommand{\full}[1]{\par\nobreak\smallskip\noindent{\small\emph{Full paper.}\enspace #1}\par}
+\makeatletter
+\providecommand{\captionof}[1]{\def\@captype{#1}\caption}
+\makeatother
+\definecolor{pale}{gray}{.55}
+\definecolor{quiet}{gray}{.2}
+\definecolor{accent}{gray}{.05}
+\setcounter{tocdepth}{1}
+\newcommand{\tocdivision}[1]{\par\addvspace{4pt}\noindent{\small\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\division}[1]{\addtocontents{toc}{\protect\tocdivision{#1}}}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0pt}{2em}}
+\makeatother
+\AddToHook{cmd/section/before}{\Needspace{5\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{4\baselineskip}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bq}{\mathbf Q}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\pp}[1]{\par\needspace{2.5\baselineskip}\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\st}[1]{\text{\normalfont #1}}
+\newcommand{\br}[2]{[#1,#2]}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.12em#1}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+
+\begin{document}
+
+\paperheading{Long Even Cycles and Paths in a Fixed Number of Colors}{Long Even Cycles and Paths in a Fixed Number of Colors}
+
+\paperabstract{We give a short account of our proof that for $5\leq k\leq19$, the diagonal $k$-color Ramsey numbers of paths and even cycles on $n$ vertices are both $(k-1+o(1))n$, with $n$ even for cycles. We explain how connected $2$-matchings lead to a finite family of linear programs and how counting repeated contacts gives a bound on their optimal values. For five colors, we describe the two configurations that determine the exact Ramsey numbers for all sufficiently large orders.}{Ramsey number, even cycle, path, connected matching, positive inertia}
+
+\section{The question and the results}
+For a graph \(H\), let \(R_k(H)\) be the least \(v\) for which every
+\(k\)-edge-coloring of \(K_v\) contains a monochromatic copy of \(H\).
+We consider \href{https://www.erdosproblems.com/555}{Erd\H{o}s problem 555}
+with \(k\) fixed. We count vertices in both the even cycle \(C_L\)
+and the path \(P_m\). Write \(q=k-1\).
+
+\pp{The common coefficient}
+In the full paper we prove that, for each fixed $k\geq2$, there is a rational number
+\[
+ c_k=\lim_{\substack{L\to\infty\\ L\ {\rm even}}}\frac{R_k(C_L)}{L}
+    =\lim_{m\to\infty}\frac{R_k(P_m)}m .
+\]
+The two limits have the same value because they admit the same
+finite optimization formula. We obtain
+\[
+ \boxed{\ c_k=k-1\quad (5\le k\le19)\ },\qquad
+ k-1\le c_k<k-1+\frac18\quad (k\ge20).
+\]
+For instance, \(c_{19}=18\) and \(19\le c_{20}<19.060\).
+For $k\geq20$, these bounds do not decide whether $c_k=k-1$.
+
+\pp{The five-color integer terms}
+Each entry below is the Ramsey number itself for sufficiently large
+\(a\). For example, when \(t=4a+4\), forcing the cycle takes two
+more vertices than forcing the path.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Target order \(t\)&\(4a+1\)&\(4a+2\)&\(4a+3\)&\(4a+4\)\\
+\midrule
+\(R_5(P_t)\)&\(16a+1\)&\(16a+2\)&\(16a+7\)&\(16a+10\)\\
+\(R_5(C_t)\), even \(t\)&---&\(16a+6\)&---&\(16a+12\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We give the reason for the two-vertex difference in
+\sref{short:five}. In six to nineteen
+colors the exact integer terms are still undetermined here.
+
+\full{\emph{A finite model for the multicolor Ramsey numbers of long even cycles and paths},
+Theorems 1.1--1.4.}
+
+\section{Why the problem becomes finite}\label{short:finite}
+
+A \emph{basic \(2\)-matching} is a vertex-disjoint union of edges
+and odd cycles. It is connected in a color if all its vertices lie
+in a single component of that color. Its order is the number of
+vertices it covers.
+
+\pp{A dual description}
+In a component the maximum order equals the minimum total charge
+on its vertices, where each charge is \(0,1\) or \(2\) and the charges
+at the ends of an edge sum to at least two. Any such assignment pays
+at least the order of each basic \(2\)-matching. For the reverse
+inequality form the bipartite double cover of the component.
+By K\H{o}nig's theorem a minimum vertex cover and a maximum matching
+there have equal size. Counting the covered copies of each vertex
+gives the charges. Projecting the matching gives directed paths and
+cycles. Alternate edges cover at least as many vertices as there
+are arcs on a path. On a cycle use all its vertices, taking a single
+edge for a two-cycle and a perfect matching for longer even cycles.
+
+\pp{A weighted model}
+Give each atom \(x\) a positive mass \(u_x\). In each color partition
+the atoms into blocks. Within each block \(B\) there are centers,
+middle vertices and leaves, with charges \(2,1,0\) and total masses
+\(s,t,i\), respectively. Require
+\[
+ 2s+t\le2\qquad\text{in each block}.
+\]
+Two atoms \emph{meet} if they share a block and their charges there
+sum to at least two. Every pair must meet in some color, including
+each self-pair. A center meets the entire block, two middle vertices
+meet each other, and a leaf meets only the centers. Call a capacity
+constraint tight when \(2s+t=2\). Let \(N=\sum_xu_x\).
+
+\pp{Bounding the number of atoms}
+The mass of ordered contacts in \(B\) is \(H_B=(s+t)^2+2si\).
+For \(n_B=s+t+i\),
+\[
+ 2n_B-H_B=s(2-s)+2(1-s)i+(2-2s-t)t\ge s.
+\]
+Thus \(N^2\le\sum_BH_B\le2kN\). Equality throughout would force
+no centers and no leaves. Every self-pair would then meet in every
+color, a contradiction. Hence \(N<2k\).
+
+Start with any finite bound on the number of atoms. Under that
+bound maximize \(N\), then minimize the number of non-middle roles,
+then minimize the support. These choices exist by finiteness of the
+unweighted patterns and the bound \(u_x\le2\) from self-contact.
+A block of mass at most two can be made entirely middle. A leaf
+in a block with no center can be moved to a singleton middle block.
+Neither change destroys a contact. Thus every block with a center
+has mass greater than two, and every other block has only middle
+vertices.
+
+Take an optimal vertex on the chosen pattern. No atom disappears,
+by the minimizations. The tight block rows have full column rank,
+since a vector in their common kernel would allow small perturbations
+in both directions. Every tight block has mass at least two. Hence
+there are at most \(k-1\) tight rows per color and at most \(k(k-1)\)
+atoms, independently of the initial bound.
+
+Write \(\mathcal A\) for a pattern on at most \(k(k-1)\) atoms
+satisfying the meeting rule and \(A_{\mathcal A}\) for its charge
+matrix, one row per block, zero off the block. The largest mass is
+\[
+ N_*=\max_{\mathcal A}\max\{\one^\T u:u\ge0,\ A_{\mathcal A}u\le2\one\}.
+\]
+Each program has a rational optimal vertex. Hence \(N_*\) is rational.
+\full{Section 2, especially Lemmas 2.1 and 2.2. Equation (2.1)
+gives the formula in terms of the block charge matrices.}
+
+\section{From a coloring to a model and back}
+
+We prove \(c_k=N_*/2\), where \(N_*\) is the largest feasible mass.
+
+\pp{Upper bounds}
+Suppose no monochromatic connected basic \(2\)-matching covers more
+than \(b\ge1\) vertices of a colored \(K_v\). Use monochromatic
+components as blocks. Apply the charge description in
+\sref{short:finite} to every component.
+Two distinct vertices meet in the color of their edge. At most
+one vertex has only leaf roles, since two such vertices would fail
+to meet. Delete that vertex if present. Giving each remaining vertex
+mass \(2/b\) gives
+\[
+               \frac{2(v-1)}b\le N_*,\qquad
+               v\le bN_*/2+1 .
+\]
+Thus, for each fixed \(\eps>0\) and all large \(a\), a complete
+graph of order \(\lceil(1+\eps)aN_*/2\rceil\) forces a connected
+basic \(2\)-matching on at least \(a\) vertices in one color.
+\href{https://arxiv.org/abs/2009.03119}{Letzter's Corollary 1.3}
+gives \(R_k(C_L)\le(N_*/2+o(1))L\). A path is contained in a
+cycle of order \(2\lceil m/2\rceil\), giving the path bound.
+
+\pp{Lower bounds}
+Replace \(x\) in an optimal model by \(\lfloor bu_x/2\rfloor\)
+vertices. Give each edge any meeting color of the corresponding
+pair. Self-contact supplies colors inside clusters. The charge
+of each block is at most \(b\). Summing the edge constraints shows
+that a cycle of order \(L\) needs charge at least \(L\) and a path
+on \(m\) vertices needs at least \(m-1\). Set \(b=L-1\) and
+\(b=m-2\), respectively. Rounding loses at most \(k(k-1)\)
+vertices, proving both lower limits and hence \(c_k=N_*/2\).
+
+\pp{Two models of mass \(2q\)}
+For paired stars, take \(q\) pairs of atoms, each atom of mass one.
+Color \(i\) has two stars centered at pair \(i\). Between pairs
+\(i,j\) use one perfect matching in color \(i\) and its complement
+in \(j\). Color \(k\) puts the two atoms of each pair in a block
+as middle vertices. This gives \(c_k\ge q\).
+An affine plane of order \(q\), when available, gives \(q^2\) atoms
+of mass \(2/q\), all middle. Lines are blocks, colored by direction.
+Distinct points meet on their unique line.
+\begin{center}
+\includegraphics[width=.94\linewidth]{figures/cores.pdf}
+\end{center}
+\noindent{\small\color{quiet}Both pictures use \(q=4\). At left,
+equal numbers form a pair. At right, the numbers identify lines
+through \(O\) over \(\F_4\), with \(\omega^2=\omega+1\).}
+
+\pp{What rounding loses}
+In five colors and for even \(L\), the paired-star construction
+above has \(8\lfloor(L-1)/2\rfloor=4L-8\) vertices. This already
+gives the desired leading term. In
+\sref{short:five} we use the extra
+freedom in the affine construction to reach \(4L-5\) when \(4\mid L\).
+\full{Section 2, Examples 2.3 and 2.4. The transfer uses S.~Letzter,
+\emph{An improvement on \L uczak's connected matchings method} (2022).}
+
+\section{How much repetition is unavoidable?}\label{short:trace}
+Write \(D_{xy}\) for the number of meeting colors of a pair minus
+one. This symmetric matrix is entrywise nonnegative. For each block
+let \(J_B=2n_B-H_B-s_B\ge0\), as in
+\sref{short:finite}.
+If \(m_x\) is the number of center roles of \(x\) and \(N=2q+\xi\),
+counting ordered contacts by blocks and by pairs gives
+\begin{equation}\label{eq:shortbudget}
+ \boxed{\quad 2N-N\xi=\sum_xm_xu_x+u^\T Du+\sum_BJ_B .\quad}
+\end{equation}
+Indeed \(\sum_B H_B=N^2+u^\T Du\) and \(\sum_Bn_B=kN\).
+At \(\xi=0\) the left side is \(4q\). The two preceding examples use this amount in different ways.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Model & \(D\)& \(\sum_x m_xu_x\)& \(u^\T Du\)&\(\sum_BJ_B\)\\
+\midrule
+Paired stars&\(\Id_{2q}\)&\(2q\)&\(2q\)&0\\
+Affine plane&\(q\Id_{q^2}\)&0&\(4q\)&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In both, distinct atoms meet exactly once. Every repetition is on
+the diagonal. Discarding self-pairs would lose the entire term
+\(u^\T Du\).
+
+\pp{A weighted trace inequality}
+Let \(U\) be symmetric and entrywise nonnegative, \(u>0\),
+\(h=Uu>0\). Suppose \(U-A\) is positive semidefinite and the
+symmetric matrix \(A\) has at most \(d\) positive eigenvalues. Then
+\[
+                   \sum_x A_{xx}u_x/h_x\le d .
+\]
+To see this, put \(W=\diag(\sqrt{u_x/h_x})\). The identity
+\[
+ \sum_x\frac{h_x}{u_x}v_x^2-v^\T Uv
+ =\frac12\sum_{x,y}U_{xy}u_xu_y
+             \left(\frac{v_x}{u_x}-\frac{v_y}{u_y}\right)^2
+\]
+implies \(WAW\preceq WUW\preceq\Id\) in the semidefinite order.
+Congruence preserves inertia, so the trace of \(WAW\) is at most \(d\).
+
+\pp{An application}
+Take a nonempty set \(Y\) of atoms with two center roles each,
+restrict \(U=D|_{Y\times Y}\) and \(u\) to \(Y\), and put
+\(A=U-\sum_B Q_BQ_B^\T\), where \(Q_B\) indicates the middle set
+on \(Y\). Then \(A_{xx}=1\). On vectors whose coordinates sum to
+zero on each center set, the center terms vanish and the form equals
+\(-(\sum_xv_x)^2\). If \(d\) blocks have a center in \(Y\), the
+trace inequality and Cauchy--Schwarz give
+\[
+           \sum_{x,y\in Y}D_{xy}u_xu_y
+            \ge \frac{\big(\sum_{x\in Y}u_x\big)^2}{d}.
+\]
+Splitting atoms without changing center labels cannot weaken this
+bound. For example, write \(M_i=\sum_{x:m_x=i}u_x\). If \(M_2>0\), take \(Y\) to be the set of all double centers.
+Equation~\eqref{eq:shortbudget} gives
+\[
+ 2M_0+M_1\ \ge\ N\xi + M_2^2/d+\sum_{i\ge3}(i-2)M_i .
+\]
+An excess \(\xi>0\) therefore requires enough mass with at most
+one center. The next step is to restrict those atoms.
+\full{Sections 3 and 5. Equation (3.4) and Lemma 5.1 give the
+identity and the general trace inequality.}
+
+\section{From dimensions to a short list of cases}\label{short:lists}
+
+To prove \(c_k=q\), it suffices to rule out a model with
+\(\xi>0\), called a \emph{strict model}. Assume one exists. Minimize
+the number of atoms, then the number of center roles, then the
+number of leaves in blocks without centers. On the resulting
+pattern choose an optimal vertex.
+
+\pp{Using all blocks of a color}
+In the application in \sref{short:trace},
+let \(R_B,V_B\) be the indicators of the center set and the whole
+block, restricted to \(Y\). Write \(r_B=R_B^\T v\). Then
+\[
+ v^\T Av=\sum_B(2r_BV_B^\T v-r_B^2)-(\one^\T v)^2 .
+\]
+For illustration, assume that in every color \(i\) each of its
+\(K_i\) blocks has a center in \(Y\). Require the \(r_B\)'s in that
+color to have a common value \(r_i\), and impose \(\sum_i r_i=0\).
+Since \(\sum_{B\text{ in }i}V_B=\one\), all mixed terms cancel.
+The form is nonpositive at a cost of at most
+\(1+\sum_i(K_i-1)\) conditions. This saves \(k-1\) conditions
+compared with setting every \(r_B\) to zero.
+
+The full argument handles missing and small blocks separately.
+The later refinement uses the relation \(\sum_i r_i=0\) a second
+time. Given coefficients \(z_i\) and weights \(K_i>0\),
+\[
+ \sum_i(2r_i z_i-K_i r_i^2)
+      \le\min_{a\in\R}\sum_i\frac{(z_i-a)^2}{K_i}.
+\]
+Indeed we can replace \(z_i\) by \(z_i-a\) before completing
+the squares. This variance estimate improves the trace bound.
+
+\pp{A sample restriction on the lists}
+An anchor has one center role and no middle role. Two anchors
+in the same color would share their center block. Their identical charge columns
+would allow transferring the mass of one to the other and deleting
+the first, contrary to minimal support. Write \(r\) for their number and \(f=k-r\) for the
+number of colors without anchors. Fix one such free color.
+Group the atoms that have their unique center role in it, excluding
+those with a middle role in any anchor's center block. Each group
+corresponds to one center block \(B\).
+
+Suppose \(B\) contains \(v_B\) anchors. A group member with \(j\)
+middle roles has \(1\le j\le f-1+v_B\). Indeed a middle role in
+an anchored color forces the member to meet that anchor through
+its own center. Its contacts have total mass at most
+\(n_B+2j+(q-j)\), strictly exceeding \(N\) because of self-repetition.
+So \(n_B>r+\xi-v_B\). There are at most \(r\) anchors among the
+disjoint blocks. Summing over \(g\ge1\) groups gives
+\[
+              (g-1)(r+\xi)<2q .
+\]
+For \(q=18\) and \(f=8\) we have \(r=11\) and \(11(g-1)<36\).
+Thus even in this nineteen-color case we need at most four
+groups in the chosen color.
+
+Atoms from distinct groups in the same color must meet through
+a shared middle label. It must be a free color, since otherwise
+the corresponding anchor would have to lie in both center blocks.
+Such forced coincidences limit the total possible mass of the
+groups.
+The longer list tests for ten to nineteen colors leave two
+triples \((q,f,d)=(17,7,6),(18,8,7)\), where \(d\) now counts
+the free colors having a group member with \(j=1\). Shared middle
+labels exclude both in Section 24 of the full paper.
+\full{Sections 6--11 and 21--24. The checks cover \(2\,905\)
+lists for ten to thirteen colors and \(77\,797\) for fourteen to
+nineteen. An admissible list need not come from a model.}
+
+\section{Where the five-color constants come from}\label{short:five}
+
+The classification in the full paper gives paired stars or an
+affine plane for every five-color model of mass eight, after
+grouping atoms. Some charge row must be tight. Scaling down a
+strict model would give mass eight with every row slack. Thus
+the classification itself gives \(c_5=4\).
+
+\pp{The return to graphs}
+In a coloring close to the threshold, keeping all dense colors
+of each regular pair recovers one of the two configurations up to
+a vanishing proportion of errors. The treatment of exceptional
+vertices is essential. In the paired-star case the bounds are
+\(8(\lfloor m/2\rfloor-1)\) vertices for paths and \(4L-5\)
+for cycles. In the affine constructions, color every edge between
+distinct clusters by their line direction. Edges within a cluster
+may have any color. Paths lead to an integer
+packing. Cycles can also admit special vertices.
+
+\pp{A packing bound for paths}
+Let \(a_x\) be the cluster size at point \(x\) and \(v=\sum_x a_x\).
+With \(B=m-1\) each line has total size at most \(B\).
+The five lines through any point \(x\) cover every other point once,
+so \(v+4a_x\le5B\). For \(m=4a+3\), a total of \(16a+7\)
+or more would force \(4a_x\le4a+3\) everywhere and hence \(v\le16a\).
+The first grid attains \(16a+6\), since no line contains more
+than two enlarged clusters. Thus \(R_5(P_{4a+3})=16a+7\)
+for large \(a\).
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{figures/packings.pdf}
+\end{center}
+\noindent{\small\color{quiet}A cell gives the change in cluster
+size from the indicated starting value. The rows and columns
+use \(0,1,\omega,\omega+1\) in \(\F_4\).}
+
+\pp{Comparing targets of order \(4a+4\)}
+In the second grid remove one vertex at every point on either axis.
+Every line loses at least one, so the \(16a+9\) remaining vertices
+avoid the path. For the cycle remove one more vertex at the origin.
+Every line of nonzero finite slope then loses exactly two. Add
+a special vertex for each of these three slopes. Color its edges
+to all ordinary vertices by that slope, and edges between special
+vertices by the color of either endpoint.
+
+A cycle using only ordinary vertices lies on a line of size at most
+\(4a+3\). A special vertex can occur only in a cycle of its own
+color, since its degree in any other color is at most one.
+Deleting it leaves a path in a single line of size \(4a+2\).
+The construction therefore avoids \(C_{4a+4}\)
+on \(16a+11\) vertices. Adding one to each avoiding order and using the upper bounds in
+the full proof gives the two numbers in the last column of the table in Section~1.
+\full{Theorem 12.1, Proposition 15.1 and Sections 16--17. The full proof derives the line bounds, verifies optimality
+in each residue class and gives the constructions.}
+
+\section{What the general estimates give}\label{short:general}
+Let \(\Delta_q=c_{q+1}-q\). We first take the limit in the target
+order for each fixed \(q\). Only then do we study the sequence
+\(\Delta_q\). The paired stars show that \(\Delta_q\ge0\).
+The full paper gives the following strict upper bounds.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+\(k\)& Bound & \(k\)& Bound & \(k\)& Bound\\
+\midrule
+20--38 & .060 & 56--61 & .075 &107--131 & .110\\
+39--44 & .0625& 62--68 & .0775&132--161 & .120\\
+45--48 & .065 & 69--86 & .090 &\(\ge65\)&\(1/8-1/(4q)\)\\
+49--55 & .070 & 87--106& .100 &&\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All applicable bounds hold simultaneously. The finite ranges come
+from inequalities in integer parameters describing center blocks
+and their intersections. For \(q\ge64\) a separate estimate combines
+the trace inequality with the restrictions that double centers
+impose on single centers of either of their colors.
+
+\pp{A saving for large \(q\)}
+For some absolute \(a>0\) we obtain
+\[
+              \Delta_q<\frac18-aq^{-1/11}
+              \qquad(q\text{ sufficiently large}).
+\]
+The following outline explains the exponent. Halve the masses,
+writing \(w_x=u_x/2\), so capacity is one. If the assertion fails,
+there is a sequence of optimal models with
+\(\sum_x w_x=q+1/8-\delta_q\), where \(0\le\delta_q=o(q^{-1/11})\).
+Then
+\[
+ K=q^{1/11},\qquad E=1+q\delta_q=o(K^{10}),\qquad KE=o(q).
+\]
+
+\pp{The lower estimate}
+After removing mass \(O(E)\), contacts involving a center occur
+exactly once between distinct surviving groups. Represent a group
+of double centers by an edge joining its two center blocks.
+The resulting incidence argument gives \(q+O(E)\) steps on
+\(O(E)\) alternating paths. A telescoping identity forces at
+least \(t\) middle positions among the double-center representatives
+of a \(t\)-step segment, counting only the two endpoint colors. In a run of \(h=\lfloor K\rfloor\) steps, summing
+over subsegments gives
+\[
+             \sum_{t=1}^h t(h+1-t)=h(h+1)(h+2)/6 .
+\]
+Each position is counted at most \(2h\) times. Cutting the paths into disjoint runs of $h$ steps loses only $O(hE)=o(q)$ steps. Hence the runs force $\Omega(qh)$ distinct positions. Let $G$ retain all but $o(q)$ mass. Only $o(q)$ groups have remaining mass less than $.025$ in $G$, and each costs at most $h+1$ positions. In each remaining group choose a representative in $G$ with the fewest middle roles. Each member of the group in $G$ has at least this many middle roles. Weighting by the group masses gives $M=\sum_{x\in G}w_x\ell_x=\Omega(qK)$, where $\ell_x$ counts the middle roles of $x$.
+
+\pp{The upper estimate}
+Choose \(G\) as in the full proof and subtract the weighted group means.
+The variation in visits to large blocks has rank \(O(E)\). Two
+projections, one of rank \(O(q)\) and the other of rank \(O(E)\),
+bound the contributions of rows with small and large repetition
+sums. Here the cutoff for the weighted sums on \(G\) is
+\(\alpha=K^{-1}\sqrt{E/K^{10}}=o(K^{-1})\). The two parts of the squared Frobenius norm of the
+centered matrix in Section 29.3 are \(O(\alpha qK^2)\) and \(o(\alpha K^{13})\), respectively.
+Both are \(o(K^{12})\). After bounding the discarded terms, this
+gives \(M=o(K^{12})\), contradicting the lower bound since
+\(qK=K^{12}\).
+
+The proof gives no numerical starting point for this saving.
+The saving itself tends to zero, leaving open whether
+\(\Delta_q=0\).
+\full{Sections 18--20 give the finite table. Sections 27--29
+prove the uniform and asymptotic bounds. Theorem 28.1 is the
+power saving.}
+
+\section{A necessary condition for a positive excess}\label{short:open}
+
+Suppose \(\Delta_q>0\). Return to capacity two and make the
+minimal-support choice in \sref{short:lists}.
+Call an all-middle block pure. In each color merge pairs of pure
+blocks of mass below \(t_*\) until at most one such block remains.
+Count middle roles in pure blocks of mass at least \(t_*\) and in
+center blocks other than the blocks centered at anchors. The full
+paper proves the following requirements on a single nonanchor.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rccr@{}}
+\toprule
+Range & \(t_*\)& Roles required & Full paper\\
+\midrule
+\(q\ge19\)&.430592&9&Theorem 26.1\\
+\(q\ge128\)&.32&13&Theorem 30.1\\
+\(q\ge1024\)&.2738&15&Theorem 31.1, I\\
+\(q\ge1000\)&.25&16&Theorem 31.1, II\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row stands alone. The merging and the witnessing atom can vary.
+
+\pp{A weighted condition}
+Take \(q\ge1500\) in the last row. The full paper assigns to each
+counted role a price \(p_B\in[0,1/4]\) depending on its block.
+For instance, in a pure block of mass \(t\) the price is
+\((1/2-t(2-t))_+/t\), where \(z_+=\max(z,0)\).
+Let \(a_i(x)\) be four times the price in color \(i\) at \(x\),
+zero for an uncounted role. Write \(R\) for the nonanchors and
+\(f\) for the number of free colors. Theorem 31.1(ii) gives
+\[
+        \sum_{x\in R}u_x\Big(\sum_i a_i(x)-15\Big)_+>.02(f+1).
+\]
+Some atom therefore has at least sixteen positive prices.
+
+\pp{A two-color consequence}
+For fixed $x$, write $b_i=a_i(x)\in[0,1]$. We claim that
+\[
+   \sum_{i<j}b_ib_j\geq29\left(\sum_i b_i-15\right)_+ .
+\]
+Indeed, the left side is nonnegative. After dropping the positive part, the difference between the two sides is affine in each variable separately, so we can move the variables one at a time to endpoints without increasing the difference. For a vector with $n$ ones, the difference is $\binom n2-29(n-15)=\frac{(n-29)(n-30)}{2}\geq0$.
+Summing with weights \(u_x\) and dividing by sixteen gives
+\[
+       \boxed{\ \sum_{\{B,C\}}p_Bp_C\,u(Q_B\cap Q_C)>.03625(f+1)\ } .
+\]
+Here \(Q_B\) is the middle set of \(B\). The sum runs over unordered
+pairs of counted blocks of different colors. Deleting the fourteen largest prices at each atom lowers
+\(\sum_i a_i(x)\) by at most fourteen. For the remaining entries the same argument uses \(\binom n2\ge(n-1)_+\). It gives a
+strict lower bound of \(.02(f+1)/16=.00125(f+1)\) for the
+corresponding sum with the surviving prices.
+
+An upper bound of \(.03625(f+1)\) for the boxed sum would exclude
+these strict models. This upper bound is open, and this argument
+would still leave \(19\le q<1500\).
+\full{Sections 25--26 and 30--33. Appendix A lists the sixteen
+arithmetic checks. }
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+\end{document}

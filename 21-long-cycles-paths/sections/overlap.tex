@@ -1,0 +1,162 @@
+\section{Intersections across colors}\label{sec:overlap}
+
+The existence of an atom with many \(Q\) positions gives no
+lower bound on the mass of such atoms. We use the weighted
+inequality in \textbf{Theorem~\ref{thm:weighted}}(ii) to bound the total mass
+of intersections of middle sets in distinct colors. We allow
+each atom to discard a prescribed number of its most expensive
+positions before taking the intersections.
+
+\subsection{A sharp scalar inequality}
+
+Write \(t_+=\max(t,0)\) and let \(e_r\) be the elementary symmetric
+polynomial of degree \(r\). The index \(r\) in this section denotes
+the order of an intersection. For integers \(h\ge1\) and
+\(2\le r\le h+1\), set
+\begin{equation}\label{eq:interconstant}
+ n_*=\max\left\{h+1,\ h-1+\left\lceil\frac{h}{r-1}\right\rceil\right\},
+ \qquad C_{h,r}=\frac{\binom{n_*}{r}}{n_*-h}.
+\end{equation}
+
+\begin{lemma}\label{lem:interconstant}
+For \(b=(b_1,\ldots,b_k)\in[0,1]^k\),
+\[
+ e_r(b)=\sum_{\substack{I\subseteq[k]\\ |I|=r}}\prod_{i\in I}b_i
+    \ \ge\ C_{h,r}\left(\sum_{i=1}^k b_i-h\right)_+ .
+\]
+If \(k\ge n_*\), the constant is best possible on the cube.
+\end{lemma}
+\begin{proof}
+For integers \(n\ge h+1\), consider \(F(n)=\binom{n}{r}/(n-h)\).
+The ratio of consecutive terms is
+\(\frac{n+1}{n+1-r}\frac{n-h}{n+1-h}\), so
+\[
+ F(n+1)\ge F(n)\quad\Longleftrightarrow\quad
+ (r-1)n\ge r(h-1)+1 .
+\]
+Since \(\frac{r(h-1)+1}{r-1}=h-1+\frac{h}{r-1}\), it follows
+that \(n_*\) minimizes \(F\). With the convention
+\(\binom nr=0\) for \(n<r\), this gives
+\(\binom nr\ge C_{h,r}(n-h)_+\) for every nonnegative integer \(n\).
+
+It remains to pass from integers to the cube. Since all terms
+of \(e_r\) are nonnegative, it suffices to prove
+\[
+       e_r(b)-C_{h,r}\Big(\sum_i b_i-h\Big)\ge0 .
+\]
+The expression on the left is affine in each coordinate separately.
+Fixing all but one coordinate, we may replace the remaining one
+by \(0\) or \(1\) without increasing the expression. Repeating for
+all coordinates reduces the inequality to a vertex of the cube.
+If this vertex has \(n\) ones, then \(e_r(b)=\binom nr\), so the
+integer bound applies. When \(k\ge n_*\), a vector with \(n_*\)
+ones and all other entries zero attains equality with a positive
+right-hand side in the lemma.
+\end{proof}
+
+\subsection{Deletion at each atom}
+
+Fix either parameter choice in \sref{sec:weighted}, including its
+own merging of pure blocks. Use \(q\ge q_2\) and put
+\(\theta=z/2\), the upper bound for a position price. On the
+nonanchors \(R\) define
+\[
+ a_i(x)=
+ \begin{cases}
+ p_B/\theta & \text{if \(x\in Q_B\) at a selected nonanchor
+                       position in color \(i\)},\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+Thus \(a(x)\in[0,1]^k\) and \(\theta\sum_i a_i(x)=P_x\).
+We retain the mass \(u_x\) in units of capacity two.
+
+\begin{theorem}[Intersections after deletion]\label{thm:intersections}
+Suppose a strict model is chosen as in \textbf{Theorem~\ref{thm:weighted}}
+and \(q\ge q_2\).
+Fix an integer \(0\le d<s_0\) and at each \(x\in R\) set at most \(d\) entries
+of \(a(x)\) to zero, obtaining \(b(x)\). The deleted colors may
+depend on \(x\). For \(h=s_0-d\) and every \(2\le r\le h+1\),
+\begin{equation}\label{eq:intersection}
+ \sum_{\substack{I\subseteq[k]\\|I|=r}}\ \sum_{x\in R} u_x
+                \prod_{i\in I}b_i(x)
+       >\frac{\epsilon}{\theta}\, C_{h,r}(f+1).
+\end{equation}
+For fixed \(d\), deleting the \(d\) largest entries at each atom
+simultaneously minimizes all these left-hand sides.
+\end{theorem}
+\begin{proof}
+At most \(d\) units are lost from a row sum. Therefore
+\[
+ \left(\sum_i b_i(x)-h\right)_+
+ \ge\left(\sum_i a_i(x)-s_0\right)_+
+ =\frac{(P_x-s_0\theta)_+}{\theta}.
+\]
+Multiply the inequality of \textbf{Lemma~\ref{lem:interconstant}} by \(u_x\),
+sum over \(R\), and apply \textbf{Theorem~\ref{thm:weighted}}(ii).
+For the last assertion, deleting an additional entry cannot
+increase \(e_r\), so we may delete exactly \(d\) entries.
+After placing the remaining \(k-d\) entries in increasing order,
+each is at least the corresponding entry among the \(k-d\)
+smallest original entries. The assertion now follows from the
+symmetry and coordinatewise monotonicity of \(e_r\). The same
+choice of deleted entries works for all \(r\).
+\end{proof}
+
+\subsection{A test using pairs of colors}
+
+Consider Case II with \(q\ge1500\). Here \(s_0=15\),
+\(\theta=1/4\) and \(\epsilon/\theta=.02\). For \(d=0\) we have
+\(C_{15,2}=29\), \(C_{15,3}=220\) and \(C_{15,4}=969\). In particular, for
+the matrix \(B_{xi}=\sqrt{u_x}\,a_i(x)\), the case \(r=2\) gives
+\begin{equation}\label{eq:gramoverlap}
+ \sum_{i<j}(B^\T B)_{ij}
+    =\frac12\big(\|B\one\|_2^2-\|B\|_F^2\big)>.58(f+1).
+\end{equation}
+Each color has exactly one block at a given atom. A nonzero
+product \(a_i(x)a_j(x)\) comes from a unique pair \(U,V\) of
+blocks through \(x\) and equals \(16p_U p_V\). Since
+\(.58/16=.03625\), expanding \eqref{eq:gramoverlap} gives
+\begin{equation}\label{eq:blockoverlap}
+ \sum_{\{U,V\}}p_U p_V\,u(Q_U\cap Q_V)>.03625(f+1),
+\end{equation}
+where the sum runs over unordered pairs of selected nonanchor
+blocks in distinct colors with nonempty middle sets. All such
+middle sets lie in \(R\) since an anchor has no middle role.
+More generally \(C_{h,2}=2h-1\). Even after the fourteen largest
+entries of every row have been removed, the sum on the left of
+\eqref{eq:gramoverlap}, formed with the remaining entries, must
+still exceed \(.02(f+1)\).
+
+More generally, let \(p_i(x)=\theta b_i(x)\) denote the price
+remaining in color \(i\) after the deletions. Since a product
+of two prices acquires a factor \(\theta^2\), the case \(r=2\)
+of \eqref{eq:intersection} yields the following bound.
+\[
+ \sum_{x\in R}u_x\sum_{i<j}p_i(x)p_j(x)
+      >\epsilon\theta\big(2(s_0-d)-1\big)(f+1).
+\]
+This gives the following lower bounds in Case II. The entries
+are the coefficients of \(f+1\), and all inequalities are strict.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rccrr@{}}
+\toprule
+Deleted \(d\) & \(h\) & \(C_{h,2}\) & Normalized & Original prices\\
+\midrule
+ 0 & 15 & 29 & .58 & .03625\\
+ 5 & 10 & 19 & .38 & .02375\\
+10 &  5 &  9 & .18 & .01125\\
+14 &  1 &  1 & .02 & .00125\\
+\bottomrule
+\end{tabular}
+\end{center}
+In Case I, with \(q\ge1400\) and no deletions, the corresponding
+coefficient for the original prices is \(.01\cdot.2738\cdot27=.073926\).
+It refers to the prices and blocks of that case alone.
+
+Consequently, to exclude strict models for \(q\ge1500\) it
+would suffice to bound the left-hand side of
+\eqref{eq:blockoverlap} from above by \(.03625(f+1)\) for
+the blocks and prices of Case II.

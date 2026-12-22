@@ -1,0 +1,371 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\xto}{\longrightarrow}
+\newcommand{\nto}{\nrightarrow}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf P}
+
+\begin{document}
+
+\paperheading{Recognizing Multiplicative Graphs Is NP-Hard}{Recognizing Multiplicative Graphs Is NP-Hard}
+
+\paperabstract{Jensen and Toft asked whether multiplicative graphs can be recognized in polynomial time. We prove that this problem is NP-hard even for connected $9$-regular graphs of any prescribed odd girth $g\geq5$ supplied with a proper $3$-coloring. For $g=3$, we obtain the same result for connected $16$-regular graphs supplied with a proper $4$-coloring. In both cases, the input is the direct product of two regular graphs, one of which depends only on $g$. The same results hold for strong multiplicativity. On a subfamily of these products both recognition problems are NP-complete.}{graph homomorphism, direct product, multiplicative graph, odd girth, NP-hardness}
+
+\section{Introduction}
+All graphs considered in this paper are finite and simple. A \emph{homomorphism} from $A$ to $B$ is a map from $V(A)$ to $V(B)$ preserving adjacency. We write $A\to B$ if such a map exists, and $A\leftrightarrow B$ if $A\to B$ and $B\to A$. The \emph{direct product} $A\times B$ has vertex set $V(A)\times V(B)$, where $(a,b)$ and $(a',b')$ are adjacent if and only if $aa'\in E(A)$ and $bb'\in E(B)$. A graph $M$ is \emph{multiplicative} if for all graphs $A$ and $B$,
+\[
+ A\times B\to M\quad\Longrightarrow\quad A\to M\ \text{ or }\ B\to M.
+\]
+A graph $M$ is \emph{strongly multiplicative} if for all connected graphs $A,B$ containing odd cycles $C,C'$, respectively, a homomorphism $(A\times C')\cup(C\times B)\to M$ implies $A\to M$ or $B\to M$. Both properties are invariant under homomorphic equivalence, since a homomorphism to either of two equivalent graphs can be composed with a homomorphism to the other.
+
+Jensen and Toft~\cite[Section~17.8, pp.~265--266]{JT} asked whether multiplicative graphs can be recognized in polynomial time, following a question of Albertson~\cite{A}. We prove the following result. The \emph{odd girth} $\og(G)$ is the length of a shortest odd cycle of $G$.
+ 
+\begin{theorem}\label{main}
+For any fixed odd $g\ge3$, put $d=3$ for $g\ge5$ and $d=4$ for $g=3$. It is $\NP$-hard to decide whether a connected $d^2$-regular graph of odd girth $g$ is multiplicative. This holds even with a supplied $d$-coloring and an explicit decomposition into two connected $d$-regular factors, one depending only on $g$. The same assertions hold for strong multiplicativity.
+\end{theorem}
+
+It follows that a polynomial-time algorithm for the question of Jensen and Toft would imply $\PP=\NP$. We also give a family of graphs on which the two recognition problems are NP-complete. Membership in $\NP$ for this family follows from the same equivalence that we use in the reduction.
+
+Our proof uses the fact that every odd cycle is both multiplicative and strongly multiplicative~\cite{H,TW}. Put $T=C_g$. We construct a fixed graph $Y$ for which the vertices on $g$-cycles induce a graph admitting a homomorphism to $T$. If every vertex of $X$ belongs to a $g$-cycle, any homomorphism from $X$ to $Y$ must map $X$ into this subgraph. We choose the rest of $Y$ so that $Y\nto X$. The following lemma explains why these two conditions suffice.
+
+\section{A Reduction to Homomorphisms to an Odd Cycle}
+
+Label the vertices of $T$ by $\Z/g\Z$ in cyclic order. Write $S_g(Y)$ for the subgraph induced by the vertices of $Y$ lying on $g$-cycles. When $\og(Y)=g$, every closed walk of length $g$ is a $g$-cycle. Indeed, a repeated vertex other than the prescribed end repetition would split the walk into shorter walks, one of odd length.
+
+\begin{lemma}\label{principle}
+Suppose $X$ and $Y$ are connected, each vertex of $X$ lies on a $g$-cycle, and
+\[
+        \og(Y)=g,\qquad S_g(Y)\to T,\qquad Y\nto X.
+\]
+For $M=X\times Y$ the following four statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $M$ is multiplicative.
+\item $M$ is strongly multiplicative.
+\item $X\to Y$.
+\item $X\to T$.
+\end{enumerate}
+Moreover, $M$ is connected and $\og(M)=g$.
+\end{lemma}
+
+\begin{proof}
+If $M$ is multiplicative, use the identity $X\times Y\to M$. For strong multiplicativity restrict this identity to $(X\times C')\cup(C\times Y)$ for any $g$-cycles in the factors. In either case $Y\nto X$ rules out $Y\to M$ by projection, so $X\to M$ and thus $X\to Y$.
+
+A map $X\to Y$ takes every $g$-cycle to a $g$-cycle. It therefore takes all of $X$ into $S_g(Y)$, giving $X\to T$. Conversely, if $X\to T$ then $M\to T$ by projection. A pair of $g$-cycles gives $T\to M$ along their diagonal. Now $M\leftrightarrow T$ gives both assertions by the odd cycle theorem.
+
+Projection onto $Y$ rules out a shorter odd cycle in $M$. In each factor any two vertices admit walks of every sufficiently large length, by detouring around an odd cycle to change parity and adding backtracks. Choose the same length in both factors to connect any two vertices of $M$.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[group,minimum width=2.7cm,minimum height=1.06cm,align=center] (x) at (0,0) {$X$\\[-1pt]\scriptsize\textsf{covered by $g$-cycles}};
+\draw[draw=muted,rounded corners=5pt,thick] (3,-.88) rectangle (9,.88);
+\node[lab] at (8.67,.59) {$Y_0$};
+\foreach \i in {0,...,4}{\node[cold] (c\i) at ({4.15+.57*cos(72*\i)},{.57*sin(72*\i)}){};}
+\draw[col] (c0)--(c1)--(c2)--(c3)--(c4)--cycle;
+\node[txt] at (4.13,0) {$T$};
+\node[group,fill=peach,draw=ember,minimum height=.93cm,minimum width=1.64cm] (f) at (7.35,0) {$F\nto T$};
+\draw[edge] (c0)--node[above,lab]{bridge}(f);
+\draw[col,->,>=Stealth] (x.east)--node[above,txt]{image}(3.53,0);
+\end{tikzpicture}
+\caption{The fixed factor before regularization. The graph $F$ has odd girth greater than $g$. Every homomorphism from $X$ to $Y_0$ maps $X$ into $T$. Conversely a map from $Y_0$ to $X$ would have to map $F$ into $X$.}
+\end{figure}
+
+\subsection{The reduction without regularity}
+Take a connected $3$-colorability instance $G$ \cite{GJS} and join it completely to $K_2$. Replace every edge of the join by a path of length three. At each vertex of the result attach a fresh pentagon by one vertex, obtaining $X$. A walk of length three in $C_5$ connects exactly the pairs of distinct vertices. Hence $X\to C_5$ if and only if the join is $5$-colorable, or equivalently, if and only if $G$ is $3$-colorable. Yet $X$ always has a known $3$-coloring. Give the original vertices color zero, alternate one and two on each pair of subdivision vertices and extend to the pentagons.
+
+Take $Y$ to be a pentagon joined by a bridge to the \emph{unexpanded} $6$ by $7$ grid quotient $R$ below. Its odd girth is five and $S_5(Y)=C_5$. The four-step cell argument of \textbf{Lemma~\ref{grid}} excludes $R\to C_3$ as well, so $Y\nto X$. Applying \textbf{Lemma~\ref{principle}} gives both hardness results on connected $3$-colored graphs.
+
+\section{A Fixed Graph with No Map to the Cycle}
+
+\begin{lemma}\label{grid}
+There is a connected graph $F$ of minimum degree two and maximum degree at most $d$, with $\og(F)>g$ and $F\nto C_g$.
+\end{lemma}
+\begin{proof}
+Put $m=g+1$ and $n=m+1$. Take the unit grid $[0,m]\times[0,n]$ on integer points and identify boundary points in pairs by $(i,j)\sim(m-i,n-j)$. Merge duplicate edges to form $R$. Horizontal and vertical edges remain distinct types. At each noncorner class there are two edges of each type. At a noncorner boundary class the two inward edges are distinct, while corresponding boundary edges have been identified. Each of the two corner classes has one of each.
+
+An odd closed walk of $R$ must meet the boundary, since the interior is bipartite. Start the walk at a boundary class. Write $\rho(i,j)=(m-i,n-j)$. For each step of the walk, choose a directed grid edge representing that step. The end of one edge and the start of the next are equal or are images of one another under $\rho$. Keep the first edge. For each subsequent edge, take either this edge or its image under $\rho$ so that it starts at the current endpoint. This is possible since the current endpoint is in the same $\rho$-orbit as the start of the chosen edge. We obtain a grid walk of the same odd length whose endpoints are in the same boundary class. By bipartiteness they are distinct, so the walk ends at the antipode of its starting point. Since this point is on the boundary, one coordinate changes by $m$ or $n$. The walk therefore has length at least $m>g$.
+
+For $g=3$ set $F=R$. For $g\ge5$ replace each vertex $u$ of $R$ by a square $Q_u$. Put its horizontal incidences at opposite vertices and its vertical incidences at the other two, using distinct positions. The two vacant positions at a corner have degree two. An odd closed walk in $F$ uses an even number of edges inside squares, as each such step changes type and each external edge preserves type. Contracting the squares therefore gives an odd closed walk in $R$ no longer than the original. This proves the degree and odd girth assertions.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,draw=linecolor] (0,0) grid (4,5);
+\draw[col,line width=1.7pt,->,>=Stealth] (0,0)--(4,0)--(4,5);
+\draw[imp,line width=1.7pt,->,>=Stealth] (4,5)--(0,5)--(0,0);
+\foreach \x in {0,...,4}\foreach \y in {0,...,5}{\fill[navy] (\x,\y) circle(1.1pt);}
+\node[lab,below left] at (0,0) {$a$};
+\node[lab,above right] at (4,5) {$a$};
+\node[lab,above left] at (0,5) {$b$};
+\node[lab,below right] at (4,0) {$b$};
+\node[lab,align=center] at (8,2.5) {Opposite boundary\\points coincide.\\[4pt]Each half has\\odd length.};
+\begin{scope}[shift={(12,.15)}]
+\foreach \x in {0,3.9}\foreach \y in {.4,4.3}{
+ \draw[col] (\x+.77,\y)--(\x,\y+.77)--(\x-.77,\y)--(\x,\y-.77)--cycle;
+ \foreach \i in {0,90,180,270}{\node[cold] at ({\x+.77*cos(\i)},{\y+.77*sin(\i)}){};}
+}
+\foreach \y in {.4,4.3}{\draw[edge] (.77,\y)--(3.13,\y);}
+\foreach \x in {0,3.9}{\draw[edge] (\x,1.17)--(\x,3.53);}
+\draw[imp,line width=1.8pt] (.77,.4)--(3.13,.4)--(3.9,1.17)--(3.9,3.53)--(3.13,4.3)--(.77,4.3)--(0,3.53)--(0,1.17)--cycle;
+\node[lab] at (1.95,2.35) {length $8$};
+\end{scope}
+\end{tikzpicture}
+\caption{The $4$ by $5$ grid for $g=3$ and the replacement at a unit cell for $g\ge5$. Each old turn joins different types, hence takes one edge in a new square.}
+\end{figure}
+
+Suppose $F\to C_g$. Give every directed edge its signed increment $+1$ or $-1$ modulo $g$, viewed as an integer. Around an even closed walk shorter than $2g$ these increments sum to zero, since the sum is an even multiple of $g$. On each $Q_u$ the increments thus come from integer potentials $p_u$, normalized to be even on horizontal positions and odd on vertical ones. For $g=3$ take a single position with potential zero at each vertex.
+
+Assign to each directed edge $uv$ of $R$ the odd integer $p_u(s)+\delta(st)-p_v(t)$, where $st$ is its edge in $F$ and $\delta$ is the increment. Reversing $uv$ negates this integer. Around each unit cell its sum is zero. For $g=3$ all potentials vanish, and we sum the increments along the four edges of the cell. For $g\geq5$, the two positions used at each corner of the cell are of different types and hence adjacent in the corresponding square. Their potential difference is exactly the increment on this edge. In this case the sum around the cell is therefore the sum along the closed walk of length eight in Figure~2. In either case the length is even and less than $2g$. Sum over all cells in the same orientation. Interior edges cancel, leaving twice the sum on one half of the boundary, as the other half is its directed antipodal image. That half has odd length $m+n$, so its sum is odd. This contradiction proves the lemma.
+\end{proof}
+
+\section{Encoding a Coloring by Cycles}
+Take a graph $G$ for $3$-colorability. We may assume $G$ is connected and has an edge. One can join successive components by bridges, permuting colors in each new component to extend a coloring, and append a pendant edge if needed. Join $G$ completely to a clique of order $g-3$, obtaining $Z$. Then
+\[
+                         G\to K_3 \quad\Longleftrightarrow\quad Z\to K_g.
+\]
+Fix $D=\diam(F)$. We construct a connected graph $X_0$ with degrees in $[2,d]$, a given $d$-coloring and a $g$-cycle through each vertex. The following two properties will be crucial.
+\begin{align}
+  X_0\to T &\quad\Longleftrightarrow\quad Z\to K_g, \label{encode}\\
+  W\subseteq X_0,\ W\text{ connected},\ \diam(W)\le D
+         &\quad\Longrightarrow\quad W\to T. \label{local}
+\end{align}
+The diameter in \eqref{local} is measured inside $W$.
+
+\subsection{The subgraphs corresponding to vertices of \texorpdfstring{$Z$}{Z}}
+
+We need one terminal for each incidence of a vertex of $Z$ with an edge. All terminals corresponding to the same vertex must have the same image under every homomorphism to $T$. We also require any two of them to be at distance greater than $D$ within the corresponding subgraph.
+
+Suppose first that $g\geq5$.
+For each vertex $v$ of degree $r$ in $Z$, make a chain of $1+(r-1)(D+2)$ copies of $C_g$, beginning with copy zero. Label each copy cyclically by $0,\ldots,g-1$. Glue consecutive copies along the identically labeled edge $12$ or $34$, alternating the two choices. These edges are disjoint, so each vertex occurs in at most two copies and has degree at most three. Use position $0$ in copies $0,D+2,\ldots,(r-1)(D+2)$ as the $r$ terminals, one per incidence of $v$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.98cm,y=.98cm]
+\foreach \j in {0,1,2,3}{
+  \pgfmathsetmacro{\xx}{3.56*\j}
+  \foreach \i in {0,1,2,3,4}{\coordinate (p\j\i) at ({\xx+1.02*cos(90+72*\i)},{1.02*sin(90+72*\i)});}
+  \draw[edge] (p\j0)--(p\j1)--(p\j2)--(p\j3)--(p\j4)--cycle;
+  \draw[col,line width=2pt] (p\j1)--(p\j2);
+  \draw[imp,line width=2pt] (p\j3)--(p\j4);
+  \foreach \i in {0,...,4}{\node[vtx] at (p\j\i){};\node[lab] at ({\xx+1.33*cos(90+72*\i)},{1.33*sin(90+72*\i)}) {\scriptsize$\i$};}
+}
+\draw[col,decorate,decoration={brace,amplitude=4pt}] (-.81,-1.50)--(2.75,-1.50);
+\draw[imp,decorate,decoration={brace,amplitude=4pt}] (4.34,-1.5)--(7.90,-1.5);
+\draw[col,decorate,decoration={brace,amplitude=4pt}] (6.31,-1.85)--(9.87,-1.85);
+\foreach \j in {0,1,2,3}{\node[hot] at (p\j0){};}
+\end{tikzpicture}
+\caption{Four consecutive copies before identification, for $g=5$. Glue the first pair along $12$, the next along $34$, then along $12$ again. All vertices labeled $0$ have the same image. Only widely spaced copies supply terminals.}
+\end{figure}
+
+A map of a $g$-cycle to $T$ is an automorphism, determined by the images of an ordered edge. The entire chain is therefore forced once the first cycle is mapped. All terminals have a common image, which can be prescribed arbitrarily by rotation. To pass between successive terminals in the chain one must cross the intervening copies between disjoint shared edges. The distance is greater than $D$.
+
+Suppose next that $g=3$. Then $T=K_3$, $Z=G$ and $d=4$. For a set of one, two or three designated vertices, take a fresh edge and join both ends to every designated vertex. In any $3$-coloring the designated vertices must have the same color. Conversely any common color extends over the edge.
+
+For a vertex of degree $r$ in $Z$, begin with $r$ distinct vertices. While more than three remain, remove two from the list, introduce a fresh vertex, impose the preceding equality on all three and return the new vertex to the list. Impose one final equality on the remaining list. This forces all these $r$ vertices to have one freely chosen color. Each returned vertex belongs to two equalities and each original vertex belongs to one.
+
+From each original vertex run a chain of $D+1$ two-vertex equalities, each to a new vertex. Use its far end as the terminal. Thus two terminals corresponding to the same vertex of $Z$ are at distance greater than $D$. All vertices lie on triangles. Each fresh edge has ends of degree at most four and no designated vertex belongs to more than two equalities.
+
+\subsection{The edges of \texorpdfstring{$Z$}{Z} and the local condition}
+
+For each edge of $Z$, join its two terminals by a path of length $g-2$. Pair its $g-3$ internal vertices consecutively and attach a new $g$-cycle along each paired edge. Call the resulting subgraph a \emph{link}. For $g=3$ the link is simply an edge. In both constructions each terminal now has degree three, every vertex lies on a $g$-cycle, and all degrees are between two and $d$.
+
+Two residues are joined by a walk of length $g-2$ in $T$ if and only if they are distinct. Indeed, the possible displacements $-(g-2),-(g-4),\ldots,g-4,g-2$ represent all nonzero residues modulo $g$. A homomorphism of a path to $T$ extends to every cycle attached along an edge, since an ordered edge determines an automorphism of $T$. Thus a homomorphism from $X_0$ to $T$ gives a proper $g$-coloring of $Z$ by taking the common image of the terminals at each vertex. Conversely, every such coloring prescribes terminal images that extend over both the vertex subgraphs and the links. This proves~\eqref{encode}.
+
+We can supply the required $d$-coloring without knowing whether $G$ is $3$-colorable. For $g\geq5$, give label $0$ in each cycle of a chain color zero and alternate colors one and two on the remaining labels. Give the internal vertices of each link colors one and two alternately and extend over its attached cycles. For $g=3$, use colors two and three on the fresh edges, give all designated vertices color zero and change one end of each link to color one. This is proper since the links have distinct terminals.
+
+Any connected subgraph using edges of two different links must contain a path inside the subgraph corresponding to a vertex of $Z$ joining distinct terminals. Indeed, among pairs of vertices incident in the subgraph with edges of different links, choose a pair at minimum distance. A shortest path between them uses no link edge, by minimality. Hence its ends are distinct terminals of a single vertex subgraph and its length exceeds $D$. Consequently a connected subgraph of diameter at most $D$ uses at most one link. A single vertex subgraph maps to $T$, and two such subgraphs joined by one link also map to $T$ by assigning their terminals distinct residues. A subgraph contained in a link is covered by the latter argument. This proves \eqref{local}.
+
+For fixed $g$, both $F$ and $D$ are constants. The number of vertices and edges created is $O_g(\ord{G}+\size{G}+1)$, including the join with $K_{g-3}$.
+
+\section{Making the Factors Regular}
+
+For a connected graph $A$ of maximum degree at most $d$ perform the following operation whenever some vertex has degree below $d$. Make two copies and join corresponding vertices of degree below $d$ by a matching. Repeat until all degrees are $d$. Denote the result by $A^*$. Connectedness is preserved, and at most $d-\delta(A)$ rounds are needed. View each vertex as $(a,\sigma)$ where $\sigma$ is a bit string recording the choices of copy. Write $|\sigma|$ for its number of ones. Every edge either projects to an original edge with constant string or keeps $a$ fixed and changes one bit.
+
+\begin{lemma}\label{regular}
+For any $U\subseteq V(A)$ and any homomorphism $h:A[U]\to T$, the formula
+\[
+                     (a,\sigma)\longmapsto h(a)+|\sigma|\pmod g
+\]
+maps the full inverse image of $U$ to $T$. A supplied proper $d$-coloring lifts by the same formula modulo $d$. If $\og(A)=g$, then $\og(A^*)=g$ and $S_g(A^*)$ is the full inverse image of $S_g(A)$.
+\end{lemma}
+\begin{proof}
+On each edge of the inverse image, one summand stays constant and the other changes by a nonzero residue. For the map to $T$, the change is $\pm1$. Any odd closed walk projects to an odd closed walk after deleting the steps that change a bit, as their number is even. A $g$-cycle therefore cannot change a bit when $\og(A)=g$. Conversely every copy contains every original $g$-cycle.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Let $Y_0$ consist of $T$ and $F$ joined by a bridge to a degree-two vertex of $F$. It has maximum degree at most $d$. Its only $g$-cycle is $T$ by \textbf{Lemma~\ref{grid}}. Put
+\[
+                   Y=Y_0^*,\qquad X=X_0^*,\qquad M=X\times Y.
+\]
+By \textbf{Lemma~\ref{regular}}, $\og(Y)=g$ and $S_g(Y)\to T$. Every vertex of $X$ is still on a $g$-cycle. We claim $F\nto X$. Otherwise project the image of $F$ onto $X_0$, suppressing steps that change a bit. Its vertex set induces a connected graph of diameter at most $D$, since every two preimages are joined in $F$ by a path of length at most $D$. By \eqref{local} this induced graph maps to $T$. Lifting this map by \textbf{Lemma~\ref{regular}} gives $F\to T$, a contradiction. Since $F\subseteq Y$ this gives $Y\nto X$.
+
+The original $X_0$ is a subgraph of $X$, and maps to $T$ lift. Thus \textbf{Lemma~\ref{principle}} and \eqref{encode} give the desired chain
+\[
+        M\text{ multiplicative}\ \Longleftrightarrow\ X\to T
+        \ \Longleftrightarrow\ X_0\to T\ \Longleftrightarrow\ G\to K_3,
+\]
+also with strong multiplicativity. The product is connected of odd girth $g$ by \textbf{Lemma~\ref{principle}}. Its degree is $d^2$, and it inherits the supplied $d$-coloring from $X$. Its order is linear in the input size since $Y$ is fixed and there are at most two doubling rounds. This is a polynomial reduction from $3$-colorability \cite{GJS}.
+\end{proof}
+
+\clearpage
+\section{An NP-Complete Restricted Language}
+
+Fix $g$, $F$, $T$, $Y$ and $d$ as above. Let $\mathcal D_g$ consist of the graphs isomorphic to some $X\times Y$ where $X$ is connected and $d$-regular, every vertex of $X$ is on a $g$-cycle, and $F\nto X$. The input in the next statement is an ordinary graph without a specified decomposition.
+
+\begin{corollary}\label{restricted}
+The language $\{M\in\mathcal D_g:M\text{ is multiplicative}\}$ is $\NP$-complete. Replacing multiplicativity by strong multiplicativity gives the same language.
+\end{corollary}
+\begin{proof}
+The reduction in \textbf{Theorem~\ref{main}} always lands in $\mathcal D_g$. For membership guess $X$, an isomorphism $X\times Y\cong M$ and a homomorphism $X\to T$. Check the regularity and connectedness of $X$. Check coverage by $g$-cycles by enumerating $g$-tuples. Test $F\nto X$ by enumerating all maps from the fixed $F$ to $X$. All checks take polynomial time for fixed $g$. The equivalence in \textbf{Lemma~\ref{principle}} proves soundness and completeness.
+\end{proof}
+
+\subsection{Examples}
+The accompanying program \texttt{check\_product.py} is independent of the proofs. It forms the quotient grid, verifies the incidence types, checks the absence of short odd walks and sums the unit cells as integer edge chains. It constructs the two regular factors and checks the supplied colorings for $G=K_3$ and $G=K_4$. The product order is computed from the factor orders.
+
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rrrrrrr}
+\toprule
+$g$ & $\ord{F}$ & $D$ & $\ord{Y}$ & $\ord{X}$ for $K_3$ & $\ord{X}$ for $K_4$ & $\deg M$\\
+\midrule
+3 & 21 & 4  & 96  & 204 & 400 & 16\\
+5 & 172 & 20 & 354 & 2\,130 & 3\,378 & 9\\
+7 & 292 & 26 & 598 & 10\,486 & 14\,336 & 9\\
+\bottomrule
+\end{tabular}
+\caption{The two inputs give respectively a multiplicative and a nonmultiplicative graph. For each $g$ the program also compares ordinary $3$-colorability with the terminal constraints on all 1,099 labeled graphs of orders one through five. The two tests agree in 1,032 positive and 67 negative cases.}
+\end{table}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{A} M.~O. Albertson, Generalized colorings, in D.~S. Johnson, T.~Nishizeki, A.~Nozaki and H.~S. Wilf (eds.), \emph{Discrete Algorithms and Complexity}, Academic Press, 1987, 35--49. Attribution via \cite{JT}.
+\bibitem{GJS} M.~R. Garey, D.~S. Johnson and L. Stockmeyer, \Doi{10.1016/0304-3975(76)90059-1}{Some simplified NP-complete graph problems}, \emph{Theoret. Comput. Sci.} \textbf{1} (1976), 237--267.
+\bibitem{H} R.~H\"aggkvist, P. Hell, D.~J. Miller and V. Neumann-Lara, \Doi{10.1007/BF02122553}{On multiplicative graphs and the product conjecture}, \emph{Combinatorica} \textbf{8} (1988), 63--74.
+\JT{17}{Section~17.8, pp.~265--266}
+\bibitem{TW} C. Tardif and M. Wrochna, \Doi{10.1137/19M1245013}{Hedetniemi's conjecture and strongly multiplicative graphs}, \emph{SIAM J. Discrete Math.} \textbf{33} (2019), no.~4. See \href{https://arxiv.org/pdf/1808.04778\#page=3}{Theorem 1 in the preprint}.
+\end{thebibliography}
+\end{document}

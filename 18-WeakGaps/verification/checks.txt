@@ -1,0 +1,10 @@
+t = 1 R = 100931731456/171529806825 < 59/100
+t = 2 R = 5432566129707462950912/36418036298054889125193 < 15/100
+t = 3 R = 6728768614173955927482094158086144/180049883968318382179248716098516125 < 4/100
+t = 4 R = 183965324757815817279118628830103405202505728/19708029398467740770549128275193860368540582215 < 1/100
+Checked 100 integer estimates, 10000 rounding and arc-length tests.
+Component counts for every choice of the two omitted points: {(46,): 1128}
+Explicit example: 81 vertices, 144 edges, 80 vertices of degree three.
+Checked both inequalities on 768 layouts.
+Checked cycles of every length from 3 to 1000.
+PASS

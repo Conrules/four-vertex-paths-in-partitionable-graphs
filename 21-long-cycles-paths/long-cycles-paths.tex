@@ -1,0 +1,174 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{case}[theorem]{Case}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt,leftmargin=*}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\newcommand{\full}[1]{\par\nobreak\smallskip\noindent{\small\emph{Full paper.}\enspace #1}\par}
+\makeatletter
+\providecommand{\captionof}[1]{\def\@captype{#1}\caption}
+\makeatother
+\definecolor{pale}{gray}{.55}
+\definecolor{quiet}{gray}{.2}
+\definecolor{accent}{gray}{.05}
+\setcounter{tocdepth}{1}
+\newcommand{\tocdivision}[1]{\par\addvspace{4pt}\noindent{\small\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\division}[1]{\addtocontents{toc}{\protect\tocdivision{#1}}}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0pt}{2em}}
+\makeatother
+\AddToHook{cmd/section/before}{\Needspace{5\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{4\baselineskip}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bq}{\mathbf Q}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\pp}[1]{\par\needspace{2.5\baselineskip}\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\st}[1]{\text{\normalfont #1}}
+\newcommand{\br}[2]{[#1,#2]}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.12em#1}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+
+\begin{document}
+\division{The finite model and the matrix bounds}
+\input{sections/front}
+\input{sections/model}
+\input{sections/identities}
+\input{sections/cores}
+\input{sections/inertia}
+\input{sections/colour}
+\division{The leading term for six to nine colors}
+\input{sections/prices}
+\input{sections/groups}
+\input{sections/anchored}
+\input{sections/coupled}
+\input{sections/sparse}
+\division{The exact values for five colors}
+\input{sections/five_model}
+\input{sections/five_weak}
+\input{sections/five_anchor}
+\input{sections/stability}
+\input{sections/local}
+\input{sections/integer}
+\division{Bounds for $k\geq 20$ and the proof for $10\leq k\leq 19$}
+\input{sections/height}
+\input{sections/cross}
+\input{sections/finite}
+\input{sections/pooled}
+\input{sections/refined}
+\input{sections/extra}
+\input{sections/lists}
+\division{Necessary conditions and asymptotic bounds}
+\input{sections/rounding}
+\input{sections/nine}
+\input{sections/large}
+\input{sections/near}
+\input{sections/projection}
+\input{sections/pairedrows}
+\input{sections/weighted}
+\input{sections/overlap}
+\input{sections/conclusion}
+\division{Appendices and references}
+\appendix
+\input{sections/checks}
+\Needspace{27\baselineskip}
+\input{sections/notation}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\input{sections/references}
+\end{document}

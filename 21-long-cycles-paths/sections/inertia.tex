@@ -1,0 +1,180 @@
+\section{Positive inertia of the contact matrix}\label{sec:inertia}
+
+We now bound $u^\T Du$ in~\eqref{eq:budget} from below. We know the diagonal entries $D_{xx}=j_x$. To use them we first find a matrix $A\preceq D$ whose quadratic form is nonpositive on a subspace of small codimension. The next lemma explains how the codimension and the diagonal of $A$ give the desired lower bound.
+
+The positive inertia of a real symmetric matrix is the number of
+its positive eigenvalues, with multiplicity. We use \(A\preceq U\)
+for the positive semidefinite order. For columns \(a,b\) let
+\(\br{a}{b}=ab^\T+ba^\T\). In matrix expressions let \(V_B,R_B,Q_B,I_B\)
+denote the indicator columns of the block, its centers, its middle
+vertices and its leaves, respectively. The contact rule reads
+\begin{equation}\label{eq:matrixD}
+ D=\sum_B\left(\br{R_B}{V_B}-R_BR_B^\T+Q_BQ_B^\T\right)
+         -\one\one^\T .
+\end{equation}
+
+\begin{lemma}[Weighted trace]\label{lem:trace}
+Let \(U\) be symmetric and entrywise nonnegative. Suppose
+\(A\preceq U\) is nonpositive as a quadratic form on a subspace
+of codimension at most \(d\). For a positive column \(u\) write
+\(h=Uu\) and suppose that \(h_x>0\) for all \(x\). Then
+\[
+                    \sum_x A_{xx}u_x/h_x\le d .
+\]
+In particular, if \(0\le b_x\le A_{xx}\), then, for any \(\tau\ge0\),
+\begin{equation}\label{eq:amgm}
+          u^\T Uu\ge 2\tau\sum_xu_x\sqrt{b_x}-\tau^2d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The difference between the quadratic forms of
+\(\diag(h_x/u_x)\) and \(U\), evaluated at \(v\), is
+\[
+ \frac12\sum_{x,y}U_{xy}u_xu_y
+       \left(\frac{v_x}{u_x}-\frac{v_y}{u_y}\right)^2 .
+\]
+Thus with \(W=\diag\sqrt{u_x/h_x}\) we have
+\(WAW\preceq WUW\preceq\Id\). Congruence preserves inertia,
+so at most \(d\) eigenvalues of \(WAW\) are positive, each at
+most one. Taking the trace proves the first assertion. Multiplying $h_x+\tau^2 b_x/h_x\geq2\tau\sqrt{b_x}$ by $u_x$ and summing gives the second assertion, since $\sum_x u_x h_x=u^\T Uu$ and $\sum_x b_xu_x/h_x\leq d$.
+\end{proof}
+
+\begin{corollary}[Center labels]\label{cor:basictrace}
+Let \(Y\) be a nonempty set of atoms with \(m_x\ge2\). Let \(B_0\)
+be the number of blocks having a center in \(Y\). With
+\(h_x=\sum_{y\in Y}D_{xy}u_y\) we have
+\begin{equation}\label{eq:basictrace}
+ \sum_{x\in Y}\frac{(m_x-1)u_x}{h_x}\le B_0,\qquad
+ \sum_{x\in Y}u_x h_x\ge
+    \frac{1}{B_0}\left(\sum_{x\in Y}u_x\sqrt{m_x-1}\right)^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Restrict \eqref{eq:matrixD} to \(Y\) and remove the Gram matrix
+\(\sum_B Q_BQ_B^\T\). On the common kernel of the center forms
+\(R_B^\T\) the result is nonpositive. Its diagonal is \(m_x-1\).
+Since $D_{xx}\geq m_x-1>0$, we have $h_x>0$. Apply \textbf{Lemma~\ref{lem:trace}} with $b_x=m_x-1$, and take $\tau=B_0^{-1}\sum_{x\in Y}u_x\sqrt{m_x-1}$ in~\eqref{eq:amgm}.
+\end{proof}
+
+For example, if every atom of \(Y\) has exactly two centers, the
+last bound in \eqref{eq:basictrace} becomes \(u(Y)^2/B_0\).
+Splitting the same total mass among more atoms with the same
+center labels leaves this bound unchanged. The
+following refinement also uses the partition within each color.
+For example, if there are \(K_i\) center blocks in color \(i\)
+and no other blocks, then the sum of their \(V_B\)'s is \(\one\).
+Making the \(K_i\) center forms equal costs at most \(K_i-1\)
+conditions. One further condition suffices for all colors
+together.
+
+\subsection{A joint estimate for the unselected labels}
+Select all center blocks and any number of pure blocks. The rest
+are called residual. For each selected block choose a column
+\(0\le a_B\le Q_B\) entrywise, temporarily using lower-case
+\(a_B\) for this choice in place of the charge row. Put
+\[
+ c_B=R_B+a_B,\qquad g_B=Q_B-a_B,\qquad
+ D^+=D+\sum_{B\ {\rm selected}}\br{a_B}{I_B}.
+\]
+For a residual block take \(g_B=Q_B\). Expansion gives
+\begin{equation}\label{eq:retained}
+ D^+-\sum_B g_Bg_B^\T
+   =\sum_{B\ {\rm selected}}\left(\br{c_B}{V_B}-c_Bc_B^\T\right)
+           -\one\one^\T .
+\end{equation}
+
+Allow an entrywise nonnegative matrix \(T\) with rows indexed by
+the original atoms and columns indexed by a finite set \(Y\).
+For positive weights \(v\) on \(Y\) put
+\[
+ U=T^\T D^+T,\quad h=Uv,\quad W=\diag\sqrt{v_x/h_x},
+ \quad \widehat b=WT^\T b .
+\]
+Assume \(h_x>0\), and let \(X\) have columns \(\widehat g_B\)
+over all blocks. In color \(i\) there are \(K_i\) selected and
+\(n_i\) residual blocks. Let \(e_i\) be the indicator of the
+residual labels of that color in the column index set of \(X\).
+Let \(P\) project orthogonally onto the subspace where, for
+each \(i\) with \(K_i>0\), the forms \(\widehat c_B^\T y\)
+on the selected blocks have a common value \(r_i(y)\), and
+\(\sum_i r_i(y)=0\), summing over these colors only. Define
+\begin{align*}
+ d&=\rank(\Id-P)\le1+\sum_{i:K_i>0}(K_i-1),&
+ M&=\Id+\sum_{i:K_i>0}\frac{e_i e_i^\T}{K_i},\\
+ Z&=M^{1/2}X^\T PX M^{1/2},&
+ b_x&=U_{xx}-\sum_B (T^\T g_B)_x^2 .
+\end{align*}
+For a positive semidefinite matrix \(Z\) write
+\(s(Z)=\sum_\lambda\min\{1,\lambda\}\), with multiplicity.
+
+\begin{theorem}[Truncated trace]\label{thm:clipping}
+With these choices,
+\begin{equation}\label{eq:clipping}
+ \sum_{x\in Y}\frac{b_xv_x}{h_x}
+ \le d+s(Z)-\|X\|_F^2
+ \le d+\sum_{i:K_i>0}\frac{n_i}{K_i+n_i}.
+\end{equation}
+The last sum can be restricted to its \(\rank(PX)\) largest
+terms if there are more than \(\rank(PX)\) terms.
+\end{theorem}
+\begin{proof}
+For \(y\in\im P\) write \(l_i=e_i^\T X^\T y\).
+In color \(i\) the selected block indicators sum to \(\one\)
+minus the indicator of the residual blocks. By \eqref{eq:retained},
+\[
+ y^\T(WUW-XX^\T)y
+  =-(\widehat{\one}^\T y)^2-\sum_{i:K_i>0}
+                      (K_i r_i(y)^2+2r_i(y)l_i)
+  \le\sum_{i:K_i>0}l_i^2/K_i .
+\]
+Hence \(PWUWP\preceq P X M X^\T P\). Also \(WUW\preceq\Id\)
+by the square identity in \textbf{Lemma~\ref{lem:trace}}. In an orthonormal
+eigenbasis of \(P X M X^\T P\), each diagonal entry of \(PWUWP\)
+is at most both one and the corresponding eigenvalue. The
+nonzero eigenvalues on the right are those of \(Z\), so the
+trace on \(\im P\) is at most \(s(Z)\). The complementary
+trace is at most \(d\). Subtracting \(\|X\|_F^2\) gives the first
+bound.
+
+Let \(Z_1\) be \(Z\) with each eigenvalue capped at one. Since
+\(\tr(M^{-1}Z)=\|PX\|_F^2\),
+\begin{align}
+ s(Z)-\|X\|_F^2
+ &=\tr((\Id-M^{-1})Z_1)-\tr(M^{-1}(Z-Z_1))
+                   -\|(\Id-P)X\|_F^2 .\label{eq:clipremainders}
+\end{align}
+The two subtracted terms are nonnegative. The nonzero
+eigenvalues of \(\Id-M^{-1}\) are \(n_i/(K_i+n_i)\) for the
+colors with \(K_i n_i>0\). In its eigenbasis the diagonal of
+\(Z_1\) lies in \([0,1]\) and sums to at most \(\rank(PX)\).
+This proves both remaining assertions.
+\end{proof}
+
+\begin{corollary}[Weights on the label space]\label{cor:weight}
+Put \(G=M-\Id\), and let \(p_x\) have coordinates \((T^\T g_B)_x\).
+For any symmetric \(H\) with \(-G\preceq H\preceq\Id\),
+\begin{multline}\label{eq:weight}
+ \sum_{x\in Y}\frac{(b_x+p_x^\T H p_x)v_x}{h_x}
+  +\|(\Id-P)X(\Id-H)^{1/2}\|_F^2\\
+ \le d+\tr\big(M^{-1}(G+H)\big).
+\end{multline}
+\end{corollary}
+\begin{proof}
+For \(0\preceq C\preceq\Id\) one has
+\(s(Z)\le\tr C+\tr((\Id-C)Z)\) by taking diagonal entries in an
+eigenbasis of \(Z\). Substitute \(C=M^{-1/2}(G+H)M^{-1/2}\) in
+the first bound in \eqref{eq:clipping} and expand the traces.
+\end{proof}
+
+For instance, with \(K>0\) selected blocks and \(n>0\) residual
+blocks in one color, take \(H=0\) on the latter labels. Their
+additional cost in \eqref{eq:weight} is only \(n/(K+n)\). Taking
+\(H=ee^\T/n\), where \(e\) is the all-ones column on these labels,
+costs one and restores \(1/n\) of diagonal at each residual
+member when \(T\) restricts to a subset of the atoms. If many
+colors have exactly the same residual set and a single residual
+block, and there are no other nonzero \(g_B\)'s, the rank refinement
+charges only the largest of their costs. These bounds apply
+for every number of colors. Dropping the entire common \(Q\)
+matrix can leave a single center with zero diagonal. For the
+small fixed values of \(k\) we next retain more of this diagonal.

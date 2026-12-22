@@ -1,0 +1,333 @@
+\section{Structure near the uniform bound}\label{sec:near}
+
+The improvement of order \(1/q\) in \sref{sec:large} can
+be strengthened for sufficiently large \(q\). We prove the
+following result with an absolute constant \(c\).
+
+\begin{theorem}\label{thm:power}
+For some \(c>0\) and all sufficiently large integers \(q\),
+\[
+                  c_{q+1}<q+\frac18-cq^{-1/11}.
+\]
+\end{theorem}
+
+Here and in the next section we use the units of
+\sref{sec:large}, with block capacity one and \(n=\sum_x w_x=N/2\).
+We first show that, up to a total error of order \(E\), the
+single centers form one group of mass \(1/2\) per color
+and the double centers form groups of mass close to \(1/4\).
+We then bound the repetitions between these groups. In the
+next section we use these bounds to rule out
+\(E=o(q^{10/11})\). We again write \(D\) for the repetition
+matrix.
+
+\subsection{The error parameter}
+Suppose \(q\to\infty\), choose the maximum-first model, and assume
+\[
+ n\ge k-b,\qquad b=7/8+\delta_q,\qquad
+ 0\le\delta_q=o(1),\qquad E=1+q\delta_q .
+\]
+All implicit constants below are absolute. Write \(U\) for the
+single centers with \(j\le q/3\), including the anchors, and \(V\)
+for the double centers.
+
+\begin{lemma}\label{lem:fewothers}
+We have \(\sum_{x\notin U\cup V}(1+m_x)w_x=O(E)\).
+\end{lemma}
+\begin{proof}
+Use the estimates up to the first line of \eqref{eq:sumlarge},
+with \(\tau=b-1/2\) and the other parameters as in
+\sref{sec:large}. The dependence on \(b\) in the rank bound is
+through \(\tau,c_Q,c_T\). Write \(P=\lambda-\tau\). We have
+\(P-c_Q\to3/8-1.6/7<.16\), and \(c_T-P\) is bounded below by a
+positive constant. Also
+\(\lambda k/2-P(k-b)=O(E)\).
+The calculation therefore gives
+\[
+       \sum_i R_i+\mc E+(c_T-P)T\le O(E)+.16Q ,
+\]
+where \(\mc E\) denotes the sum of the following two
+nonnegative contributions omitted from \eqref{eq:bigremainder}. For fixed \(j\), each extra center after
+the second gives at least \(1/2-\rho-\theta>.3\) per unit mass
+in either estimate for the multi-center atoms. For a single
+center with \(j>q/3\), the excess over \(\lambda+\theta\)
+has lower limit at least \(.927-.875>0\), by the endpoint
+bounds in \sref{sec:large}. We use these two estimates in
+place of the term \(\rho(M+E)\) of that section, so no
+contribution is counted twice.
+
+If there is an anchor, every all-\(Q\) atom meets it in its
+center block, so \(Q\le1\). If \(U\) is empty, all
+\(R_i=\lambda/2\), which is impossible since \(Q\le n\le k\),
+\(E=o(q)\) and \(\lambda/2\to3/8>.16\).
+Otherwise let \(m_0\) be the minimum index in \(U\) in the
+absence of anchors. Then \(Q\le m_0+1\). By \textbf{Lemma~\ref{lem:bigfree}},
+\(70\%\) of \(\sum R_i\) already covers \(.16Q\), since
+\(.7\cdot 1.6\cdot.17>.16\). The remaining \(30\%\) bounds a positive constant times
+\(m_0+1\), hence also a positive constant times \(Q\).
+Thus \(Q+T+\mc E=O(E)\). For \(m_x\ge3\) we have
+\(1+m_x\le4(m_x-2)\), so these estimates also give the
+claimed bound with center multiplicities.
+\end{proof}
+
+\subsection{A second allocation}
+For each block \(B\) write \(s,t,i\) for the masses of its
+centers, \(Q\) members and leaves. Let \(u,p\) be the masses
+of its centers in \(U,V\), respectively. These are local
+variables. For each color let \(u_1\ge u_2\) be its two
+possible group masses in \(U\), adding zeros when necessary.
+There are at most two by the same width bound as in
+\sref{sec:large}. Define
+\begin{align*}
+ F(p)&=\min(p/2,1/16)-p/8,
+ &\phi(u)&=\min(u/8,3(1/2-u)/8),\\
+ \Psi(p,u)&=(p+u)(1/2-p-u)-F(p)+\phi(u),
+ &A(u,v)&=\frac34(1/2-u-v)+2uv-\phi(u)-\phi(v).
+\end{align*}
+Both \(\Psi\) and \(A\) are nonnegative. For \(\Psi\), take the
+limit in \eqref{eq:mixsingle} with no high-index singles.
+For \(A\), the six corner values in the proof of
+\textbf{Lemma~\ref{lem:bigfree}} remain nonnegative as \(\rho\to0\) and
+\(c\to3/8\). Between consecutive breakpoints \(0,3/8,1/2\),
+the function is affine in each variable separately.
+
+Fix \(\eta=10^{-7}\). Select the \(d\) blocks with
+\(p_B\ge1/8-\eta\), and let \(Y\subseteq V\) consist of those
+whose two centers are selected. Put
+\[
+ h_x=\sum_{y\in Y}D_{xy}w_y,\qquad
+ S=d-\sum_{x\in Y}w_x/h_x,\qquad
+ H=\sum_{x\in Y}w_x(h_x-1/4)^2/h_x .
+\]
+We have \(S\ge0\) by \textbf{Corollary~\ref{cor:basictrace}}. Let \(R_*\) be the
+total ordered repetition mass outside \(Y\times Y\) and the
+squares of the individual \(U\) groups, plus the excess of the
+internal repetition masses in each color's two \(U\) groups
+over \(2u_1u_2\). This excess is nonnegative by the common
+label argument of \textbf{Lemma~\ref{lem:bigfree}}. Set
+\begin{equation}\label{eq:Omega}
+ \begin{aligned}
+ \Omega={}&S/16+H+R_*+
+        \sum_{\rm colors} A(u_1,u_2)+\sum_B\Psi(p_B,u_B)\\
+       &+\sum_B\big((1-2s)i-st+t(1-s-t)\big).
+ \end{aligned}
+\end{equation}
+Each term is nonnegative. In particular
+\((1-2s)i-st\ge(1-2s)(i-s)\) in center blocks. Pure blocks
+have \(s=i=0\).
+
+\begin{lemma}\label{lem:nearbudget}
+We have \(\Omega=O(E)\). The number of selected blocks with
+\(p_B\le.18\) is \(O(E)\).
+\end{lemma}
+\begin{proof}
+Let \(N_*\) count selected blocks with \(p_B<1/8\). The exact
+budget in these units is
+\begin{align*}
+ (k-n-1/2)n={}&w^\T D w+\frac12\sum_x(m_x-1)w_x\\
+    &+\sum_B\big(s(1/2-s)+(1-2s)i-st+t(1-s-t)\big).
+\end{align*}
+Replacing \(s(1/2-s)\) by \((p+u)(1/2-p-u)\) and discarding
+the individual terms outside \(U\cup V\) costs \(O(E)\)
+by \textbf{Lemma~\ref{lem:fewothers}}. For the internal repetitions in \(Y\), expanding the square
+in \(H\) gives
+\[
+ \sum_{x\in Y}w_xh_x+w(Y)/2=w(Y)-d/16+S/16+H .
+\]
+Every member of \(V\setminus Y\) has an unselected center.
+Consequently the contribution from \(V\), counting only the
+internal repetitions of \(Y\), is at least
+\[
+                 \frac34w(V)-\sum_B F(p_B)+S/16+H-\eta N_*/2 .
+\]
+Indeed, the left side being estimated is
+\(w(V)-w(V\setminus Y)/2-d/16+S/16+H\). Each atom of
+\(V\setminus Y\) is counted at least once in the sum of the
+\(p_B\) over unselected blocks. Thus we lose at most \(p_B/2\)
+per unselected block and \(1/16\) per selected block. The latter
+exceeds \(\min\{p_B/2,1/16\}\) only in the \(N_*\) cases, by
+at most \(\eta/2\) per block. Using \(\sum_B p_B=2w(V)\)
+gives the asserted bound.
+
+By the definitions of \(\Psi\) and \(A\), the terms
+\(\sum_B F(p_B)\) and \(\sum_B\phi(u_B)\) cancel when we add
+the block and color contributions. Since
+\(w(U)+w(V)=n-O(E)\), we obtain the lower bound
+\(3n/4-3k/8+\Omega-O(E)-\eta N_*/2\).
+On the other hand \(k-n-1/2\le3/8+\delta_q\),
+\(k-n=O(1)\) and \(n\delta_q=O(E)\).
+Thus
+\begin{equation}\label{eq:Omega2}
+                   \Omega\le O(E)+\eta N_*/2 .
+\end{equation}
+
+\pp{The blocks near the threshold}
+Restrict to \(Y_1=\{x\in Y:.24\le h_x\le.26\}\), keeping
+the original denominators. Write \(t_x=w_x/h_x\),
+\(W=\diag\sqrt t\), and let \(R,Q_0\) be the center and
+middle incidence matrices on \(Y_1\). Put
+\[
+   V_1=WD_{Y_1,Y_1}W,\qquad M=V_1-WQ_0Q_0^\T W.
+\]
+The weighted square difference in \textbf{Lemma~\ref{lem:trace}} gives
+\(V_1\preceq\Id\), since restricting to \(Y_1\) can only
+decrease the row sums used to define \(h_x\). Thus
+\(M\preceq V_1\preceq\Id\). By \eqref{eq:matrixD}, \(M\) is
+nonpositive on \(\ker(R^\T W)\), and its diagonal entries
+are \(t_x(m_x-1)=t_x\). For \(x\in Y\setminus Y_1\),
+\((h_x-1/4)^2\ge10^{-4}\), so
+\[
+ S'=d-\tr M\le S+10^4H\le10016\Omega .
+\]
+Let \(\Pi\) project onto \(\im(WR)\). Each of
+\(d-\rank\Pi,\ \tr(\Pi(\Id-M)),\ \tr M_-\) is bounded by \(S'\).
+Indeed, \(\tr M\le\tr(\Pi M)\le\rank\Pi\le d\), since
+\(M\) is nonpositive on the orthogonal complement of
+\(\im(WR)\). Also, there are at most \(d\) positive eigenvalues,
+each at most one. Subtracting \(\tr M\) from their sum gives
+\(\tr M_-\le S'\), where the negative part \(M_-\) is taken
+to be positive semidefinite.
+
+For each selected block, write \(B'\) for its centers in
+\(Y_1\). An empty \(B'\) accounts for one unit of rank loss.
+For a nonempty \(B'\) set \(T_B=\sum_{x\in B'}t_x\) and
+\(g_B=W\one_{B'}/\sqrt{T_B}\). Then
+\[
+   1-T_B\le g_B^\T(\Id-M)g_B+\tr (M_{B',B'})_- .
+\]
+This follows by bounding the Rayleigh quotient by the trace
+of the positive part of the principal matrix, whose full
+trace is \(T_B\). Each unit vector \(g_B\) lies in \(\im(WR)\) and is supported
+on \(B'\). Each member of \(Y_1\) occurs in exactly two sets
+\(B'\), so for any vector \(v\),
+\[
+ \sum_B(g_B^\T v)^2\le \sum_B\|(\Pi v)|_{B'}\|^2=2\|\Pi v\|^2 .
+\]
+Thus \(\sum_Bg_Bg_B^\T\preceq2\Pi\). Similarly the negative
+spectral projections of the principal matrices, extended by
+zero, sum to at most \(2\Id\). Taking traces against \(\Id-M\)
+and \(M_-\), respectively, bounds the two sums by
+\(2\tr(\Pi(\Id-M))+2\tr M_-\le4S'\).
+For \(p_B\le.18\), \(T_B\le.18/.24=.75\). Including empty
+columns, there are at most \(17S'\le170272\Omega\) selected
+blocks in this range. This includes the \(N_*\) blocks.
+As \(170272\eta/2<1/2\), \eqref{eq:Omega2} proves both claims.
+\end{proof}
+
+\subsection{Consequences for the groups}
+
+\begin{lemma}\label{lem:nearmasses}
+With \(u_1,u_2\) ordered as above,
+\begin{align}
+ \sum_{\rm colors}(1/2-u_1+u_2)&=O(E),&
+ w(U),\ w(V)&=q/2+O(E),\label{eq:nearU}\\
+ \sum_{p_B<1/8-\eta}p_B+
+          \sum_{p_B\ge1/8-\eta}(1/2-p_B)&=O(E).
+ \label{eq:nearV}
+\end{align}
+The total center and leaf masses, counted with multiplicity,
+in center blocks with \(s_B<.2\) are \(O(E)\).
+\end{lemma}
+\begin{proof}
+The zeros of \(A\) in the ordered triangle are
+\((1/2,0)\) and \((3/8,3/8)\). Distance to these two points
+is bounded by a constant times \(A\). Indeed, on each of
+the rectangles used above, bilinear interpolation assigns
+a positive value to every nonzero corner. Each zero corner
+has two positive adjacent corners, which gives a linear
+lower bound locally. Compactness handles the rest.
+
+Only \(O(E)\) colors can be close to \((3/8,3/8)\), using
+a sufficiently small fixed neighborhood. In fact,
+\(\Psi(p,3/8)\) vanishes on \([0,1/8]\) only at \(1/8\).
+For \(u\) close enough to \(3/8\), either \(p<1/8-\eta\)
+and \(\Psi\) is bounded below by a positive constant, or
+the block is selected with \(p<.18\). Apply
+\textbf{Lemma~\ref{lem:nearbudget}}. This proves \eqref{eq:nearU} by
+\textbf{Lemma~\ref{lem:fewothers}}.
+
+The blocks containing the larger \(U\) groups have total
+\(p_B=O(E)\), since \(p_B\le1/2-u_1\). In all remaining
+blocks we may replace \(u_B\) by zero in \(\Psi\) at total
+cost \(O(E)\) by its uniform Lipschitz bound. Now
+\[
+  \Psi(p,0)=
+   \begin{cases}
+     p(1/8-p),&p\le1/8,\\
+     (p-1/8)(1/2-p),&p\ge1/8 .
+   \end{cases}
+\]
+For \(p<1/8-\eta\) we have \(\Psi(p,0)\ge\eta p\),
+and for \(p>.18\) we have \(\Psi(p,0)\ge(.18-1/8)(1/2-p)\).
+The intermediate range contains only \(O(E)\) blocks by
+\textbf{Lemma~\ref{lem:nearbudget}}. This proves \eqref{eq:nearV}. In particular \(w(V\setminus Y)=O(E)\).
+To bound the center mass in blocks with \(s_B<.2\), note
+that in these blocks \(p_B<.2\), so even for a selected block
+\(p_B\le1/2-p_B\). Similarly \(u_1<.2\) implies
+\(u_1\le1/2-u_1\). The two estimates just proved and
+\textbf{Lemma~\ref{lem:fewothers}} therefore bound the center mass by \(O(E)\). For the leaves use
+\((1-2s)i-st\ge(1-2s)(i-s)\) in \eqref{eq:Omega}.
+\end{proof}
+
+Group \(Y_1\) by identical pairs of center blocks. Keep the
+groups of mass at least \(.23\) and the \(U\) groups of mass
+at least \(.4\). We call these the \emph{retained groups}.
+Write
+\[
+                D^0=D-\sum_g\one_g\one_g^\T ,
+\]
+summing only over the retained double-center groups.
+
+\begin{lemma}\label{lem:retgroups}
+Each retained double-center group has mass at most \(.26\).
+The matrix \(D^0\) is entrywise nonnegative and
+\[
+  w^\T D^0w=O(E),\qquad
+            \sum_{x\text{ outside the retained groups}}(1+m_x)w_x=O(E).
+\]
+\end{lemma}
+\begin{proof}
+Use the matrices of \textbf{Lemma~\ref{lem:nearbudget}} and put \(G=WR\).
+The full trace loss gives
+\[
+ \tr(\Pi(\Id-V_1))+\|\Pi WQ_0\|_{\rm F}^2\le S'=O(E),
+\]
+where \(\|\cdot\|_{\rm F}\) is Frobenius norm. The nonnegative
+matrix \(G^\T G\) has row sums at most \(2\cdot .5/.24<5\),
+since each row of \(R\) has exactly two ones. Hence
+\(\|G\|^2<5\) and \(GG^\T\preceq5\Pi\). Taking traces against
+\(\Id-V_1\) and \(WQ_0Q_0^\T W\) gives
+\begin{equation}\label{eq:nearloss}
+ \tr(G^\T(\Id-V_1)G)+\|G^\T WQ_0\|_{\rm F}^2=O(E).
+\end{equation}
+By the weighted square difference in \textbf{Lemma~\ref{lem:trace}},
+the first term bounds from above
+\[
+ \frac12\sum_{x,y\in Y_1}D_{xy}w_xw_y
+          \|R_{x,*}/h_x-R_{y,*}/h_y\|^2.
+\]
+If the center pairs differ, the squared norm is at least
+\(1/.26^2\). For identical pairs we have
+\(D_{xy}=1+(Q_0Q_0^\T)_{xy}\), and the second term of
+\eqref{eq:nearloss} bounds the total excess over one,
+up to an absolute factor. Indeed it sums over center blocks
+and labels the squared sums of \(w_x/h_x\) for atoms using
+both. The deleted members of \(Y\setminus Y_1\) have total
+\(\sum w_x(1+h_x+1/h_x)=O(E)\) by the definition of \(H\).
+It follows that
+\[
+               \sum_{x\in Y_1}w_x(h_x-w(g(x)))=O(E),
+\]
+where \(g(x)\) denotes the group before the cutoff. Each summand is nonnegative since all pairs within \(g(x)\)
+contribute at least one repetition. Thus \(w(g(x))\le h_x\le.26\).
+If the group has mass less than \(.23\), then
+\(h_x-w(g(x))\ge.24-.23=.01\), so all such groups together
+have mass \(O(E)\).
+The removed groups contribute only \(O(E)\) repetitions
+within \(Y\) by the upper bound on their \(h_x\).
+
+For the single centers, \eqref{eq:nearU} bounds the discarded
+mass and gives \(\sum 2u_1u_2=O(E)\). All remaining repetitions
+were charged to \(R_*\) in \eqref{eq:Omega}. Together with
+\textbf{Lemma~\ref{lem:fewothers}} and \textbf{Lemma~\ref{lem:nearmasses}} this proves the claims.
+\end{proof}

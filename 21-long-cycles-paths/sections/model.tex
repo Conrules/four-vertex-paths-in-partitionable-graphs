@@ -1,0 +1,188 @@
+\section{A finite formula for the leading coefficient}\label{sec:model}
+
+\subsection{Contact models}
+Let \(X\) be a finite nonempty set of atoms with masses \(u_x>0\).
+For each of \(k\) colors take a partition of \(X\) into blocks.
+The color is part of the label of a block, even when two blocks
+have the same underlying set. In each block \(B\) split the atoms
+into centers \(S_B\), middle vertices \(Q_B\) and leaves \(I_B\).
+Their charges per unit mass are \(2,1,0\), respectively. We write
+\(u(Y)=\sum_{x\in Y}u_x\) and use the notation
+\[
+ N=u(X),\qquad n_B=u(B),\qquad
+ s_B=u(S_B),\quad t_B=u(Q_B),\quad i_B=u(I_B).
+\]
+Let \(a_B\) be the charge row, extended by zeros off \(B\).
+A block has capacity two, so \(a_Bu=2s_B+t_B\le2\).
+Two atoms, possibly equal, \emph{meet} in color \(i\) if they
+belong to the same block of that color and their charges there
+sum to at least two. We require every pair, including every self-pair,
+to meet in at least one color. A model consists of these data.
+We call the unweighted data its \emph{template}. A positive role
+means a center or a \(Q\) role.
+
+For a template \(\mathcal A\), put its rows \(a_B\) into the matrix
+\(A_{\mathcal A}\). We shall prove that the number in
+\textbf{Theorem~\ref{thm:coefficient}} is
+\begin{equation}\label{eq:lp}
+ c_k=\frac12\max_{\substack{\mathcal A\ \text{a template}\\
+                          1\le |X|\le k(k-1)}}
+        \max\{\one^\T u: u\ge0,\ A_{\mathcal A}u\le2\one\}.
+\end{equation}
+Until the end of the proof of \textbf{Theorem~\ref{thm:coefficient}} we use
+the right-hand side as the definition of \(c_k\). The inner
+optimization chooses the masses for a fixed pattern of roles.
+The outer maximum chooses the partitions and roles subject to
+the contact condition. There are finitely many such patterns
+up to relabeling. Zero coordinates can always be deleted.
+The factor \(1/2\) compensates for our choice of capacity.
+
+\begin{lemma}[Support bound]\label{lem:support}
+Every model has mass at most \(2c_k<2k\). The maximum in
+\eqref{eq:lp} is attained. The denominator of \(c_k\) in lowest
+terms is at most \((2\sqrt{k})^{k(k-1)}\).
+\end{lemma}
+\begin{proof}
+We first bound the mass of an arbitrary model, without any restriction on the number of atoms. For a block $B$, write $s=s_B$, $t=t_B$ and $i=i_B$. The mass of the ordered pairs meeting in $B$ is $(s+t)^2+2si$. Since $2s+t\leq2$, we have $s\leq1$ and
+\[
+ 2n_B-(s+t)^2-2si=s(2-s)+2(1-s)i+(2-2s-t)t\geq s.
+\]
+Every ordered pair meets at least once, and the blocks in each color partition $X$. Summing over the blocks gives $N^2\leq2kN$. Equality would force $s=i=0$ in every block. Each atom would then meet itself in all $k$ colors, contradicting equality for $k\geq2$. Thus $N<2k$.
+
+Among all models with at most as many atoms as the given model, choose one with maximum mass. Subject to this, minimize first the number of center and leaf roles together and then the number of atoms. These choices are possible since there are only finitely many templates up to relabeling, and for each template the feasible region is compact by self-contact, which gives $0\leq u_x\leq2$. Zero coordinates may be deleted.
+
+On the chosen template take an optimal vertex of the feasible polytope. All its coordinates are positive, since deleting a zero coordinate would either decrease the number of center and leaf roles or preserve this number and decrease the number of atoms. The tight charge rows restricted to the remaining columns have full column rank. Indeed, a nonzero vector in their common kernel, extended by zeros on the deleted coordinates, would allow a sufficiently small perturbation in both directions, contrary to the choice of a vertex.
+
+If $n_B\leq2$, we can give every atom in $B$ the middle role. Indeed, the new charge sum is $n_B\leq2$ and every pair in $B$ now meets. By our choice of the model, every atom in such a block already has the middle role. Hence a tight block of mass at most two has mass exactly two, and every tight block has mass at least two. By the first paragraph, the total mass at this optimum is less than $2k$. Thus each color has at most $k-1$ tight blocks. The rank bound leaves at most $k(k-1)$ atoms and the mass has not decreased. This proves that~\eqref{eq:lp} bounds all models. The maximum is attained because it ranges over finitely many compact linear programs.
+
+At an optimum choose a square nonsingular matrix of tight rows on the positive support. Its product with $u/2$ is $\one$. Each column has at most one nonzero entry per color and every entry is at most two. By Cramer's rule the denominator of $\one^\T u/2$ divides the absolute determinant, which is at most $(2\sqrt k)^{k(k-1)}$ by Hadamard's inequality.
+\end{proof}
+
+\subsection{From complete graphs to models and back}
+A \emph{basic \(2\)-matching} is a vertex-disjoint union of edges
+and odd cycles. Its order is the number of covered vertices.
+It is connected in a graph if all its vertices lie in a single
+component of that graph.
+
+\begin{lemma}\label{lem:doublecover}
+In a graph \(G\) the maximum order of a basic \(2\)-matching
+equals the minimum of \(\sum_{v\in V(G)}a(v)\) over all functions
+\(a:V(G)\to\{0,1,2\}\) satisfying \(a(v)+a(w)\ge2\) on every edge.
+\end{lemma}
+\begin{proof}
+For each isolated edge of a basic $2$-matching the sum of the charges is at least two. Summing the edge inequalities around an odd cycle counts each vertex twice, so its total charge is at least its order. For the reverse inequality take two
+copies of \(V(G)\), left and right. Join the left copy of \(v\)
+to the right copy of \(w\) whenever \(vw\in E(G)\). By K\H{o}nig's
+theorem a maximum matching and a minimum vertex cover in this
+bipartite graph have the same size \(b\). Let $a(v)$ be the number of copies of $v$ in this cover. Each edge $vw$ gives two disjoint edges in the bipartite graph, so $a(v)+a(w)\geq2$. Thus $a$ is feasible and has sum $b$.
+Project the matching as arcs directed from left to right.
+The indegrees and outdegrees are at most one. Alternating edges
+of each path cover at least as many vertices as there are arcs
+on it. Use a perfect matching on each even cycle, a single edge
+on a directed two-cycle and the whole of each odd cycle.
+This covers at least \(b\) vertices.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:coefficient}}]
+Suppose there is no monochromatic connected basic \(2\)-matching
+of order at least \(b+1\) in a \(k\)-coloring of \(K_v\), where
+\(b\) is a positive integer. Use the monochromatic components
+as blocks and apply \textbf{Lemma~\ref{lem:doublecover}} in each of them.
+The edge of any two distinct vertices certifies contact in its
+color. Two vertices with only leaf roles could not meet in the color of their edge. Hence there is at most one such vertex.
+Delete it if present and give every other vertex mass \(2/b\).
+We obtain a model, or the empty set, whence
+\begin{equation}\label{eq:matchupper}
+                         v\le c_k b+1 .
+\end{equation}
+For every fixed \(\eps>0\) and all sufficiently large integers
+\(a\), the order \(\lceil(1+\eps)c_k a\rceil\) is larger than
+\(c_k(a-1)+1\). Thus \eqref{eq:matchupper} with
+\(b=a-1\) forces a monochromatic connected \(2\)-matching covering
+at least \(a\) vertices. This is exactly the hypothesis of
+Letzter's corollary \cite[Corollary~1.3]{letzter} with parameter
+\(c_k\). We obtain \(R_k(C_L)\le(c_k+o(1))L\) for even \(L\). For the path upper bound, take the
+smallest even \(L\ge m\) and use \(P_m\subseteq C_L\).
+
+Conversely take an optimal positive support in \eqref{eq:lp}.
+Replace each \(x\) by \(\lfloor bu_x/2\rfloor\) vertices and give
+each edge any color in which its two atoms meet. Self-contact
+allows all edges within a cluster to be colored. Each monochromatic
+component stays in one block, whose total charge in the blow-up is
+at most \(b\). A cycle of length \(L\) needs total charge at least
+\(L\), by summing over its edges. For a path on $m$ vertices the sum over the $m-1$ edges is at least $2(m-1)$ and counts each charge at most twice. The path therefore needs total charge at least $m-1$. Use \(b=L-1\) or \(b=m-2\), respectively. The blow-up has at least \(bc_k-k(k-1)\) vertices. Dividing by
+\(L\) or \(m\) and taking the lower limit proves the two reverse
+inequalities.
+\end{proof}
+
+\begin{example}[Paired stars]\label{ex:stars}
+Write \(q=k-1\). Use \(2q\) atoms \((i,b)\), \(1\le i\le q\),
+\(b\in\{0,1\}\), all of mass one. Color \(i\) has two blocks
+centered at \((i,0)\) and \((i,1)\). For \(j>i\) put \((j,b)\) at
+the center \((i,b)\) as a leaf. For \(j<i\) put it at \((i,1-b)\)
+as a leaf. The last color pairs \((i,0)\) with \((i,1)\), using
+two \(Q\)'s in each pair. Two atoms of different indices meet
+in exactly one of their two index colors. Thus \(c_k\ge q\).
+One may independently interchange the two matchings between each
+pair of indices. We allow all these choices in the term
+\emph{paired stars}.
+\end{example}
+
+\begin{example}[Affine planes]\label{ex:affine}
+In an affine plane of order \(q\), take a color for each of the
+\(q+1\) parallel classes, with the lines as blocks. The \(q^2\)
+points have mass \(2/q\) each and every role is \(Q\).
+The total mass is \(2q\) and the unique contact of any distinct
+pair is in the direction of its line.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/cores.pdf}
+\caption{Two ways of attaining mass eight. On the left the
+numbers denote pairs. Only colors one and five are shown.
+On the right \(O\) is the origin. Each number identifies the
+line through \(O\) containing that point, with both coordinates
+ordered as \(0,1,\omega,\omega+1\) over \(\F_4\).}\label{fig:cores}
+\end{figure}
+
+\subsection{An integer consequence for connected matchings}
+\begin{prop}\label{prop:periodic}
+Let \(F_k(b)\) be the largest order of a complete graph admitting
+a \(k\)-coloring in which each monochromatic connected basic
+\(2\)-matching covers at most \(b\) vertices. There exists an
+integer \(D>0\) such that, for all sufficiently large integers \(b\),
+\[
+ F_k(b)=c_k b+O_k(1),\qquad F_k(b+D)=F_k(b)+Dc_k .
+\]
+\end{prop}
+\begin{proof}
+The first assertion follows from \eqref{eq:matchupper} and the
+same blow-up, by \textbf{Lemma~\ref{lem:doublecover}}. For the second retain
+the possible all-leaf vertex separately. In each color merge
+any two blocks whose charges sum to at most \(b\), preserving
+roles. The sum of charges in a color is at most
+\(2(c_k b+1)\). Pairing off the remaining blocks shows that
+there are at most \(4k+4\) of them for \(b\ge1\). Hence there
+are only finitely many joint types of vertices for fixed \(k\).
+The exceptional vertex, if present, has multiplicity one.
+
+For each resulting template with charge matrix \(A\) on the
+ordinary types and \(e\in\{0,1\}\) exceptional vertices, the
+maximum order is
+\[
+  e+\max\{\one^\T z:Az\le b\one,\ z\in\mathbb Z_{\ge0}^{\,p}\}.
+\]
+Indeed, the chosen contacts give a coloring in the reverse
+direction, including the exceptional edges. Zero multiplicities
+are harmless. For a fixed template let $\gamma$ be the optimum of the linear relaxation for $b=1$, omitting $e$. Scaling gives the relaxed objective $e+b\gamma$. Since the ordinary types form a model after rescaling by two, $\gamma\leq c_k$. The first assertion and finiteness imply that equality holds for some template. Rounding
+down an optimal fractional solution shows that smaller slopes
+eventually cannot attain the maximum. Choose \(D\) clearing the
+denominators of one optimal fractional solution for \(b=1\) in
+each of the remaining templates. Adding \(D\) times that solution
+proves \(F_k(b+D)\ge F_k(b)+Dc_k\) for large \(b\).
+In each residue class the bounded correction \(F_k(b)-bc_k\)
+then increases by nonnegative integers, so eventually stabilizes.
+\end{proof}
+This periodicity concerns the matching threshold. The passage to
+cycles in \textbf{Theorem~\ref{thm:coefficient}} only controls the leading term.

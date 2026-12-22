@@ -1,0 +1,378 @@
+\section{Crossings in a free color}\label{sec:cross}
+
+Throughout this section and the next, let \(q\ge9\) and \(0<\ell<1\).
+Suppose that \(c_{q+1}\ge q+\ell/2\), so that the maximum-first model
+has \(\xi\ge\ell\). We derive two necessary conditions on \(r,f,D\),
+one from \textbf{Proposition~\ref{prop:height}} and the other from \eqref{eq:secondrank}.
+Both depend on the following restriction on double centers. In these
+two sections \(D\) without subscripts denotes a number of colors.
+
+\subsection{A configuration of double centers}
+For a free color \(i\), let \(X_i\) consist of the atoms with
+exactly two centers, one in \(i\) and one in an anchor color,
+and no \(Q\). Call \(i\) \emph{crossing} if members of \(X_i\)
+use at least two distinct blocks in \(i\). Let \(D\) count these
+colors. In particular \(D=0\) if \(r\le1\). We record what is
+forced at a crossing.
+
+\begin{lemma}\label{lem:crossing}
+If \(x\in X_i\) uses anchor color \(\beta\) and free block \(F\),
+then \(U_\beta\in F\) and every single center of color \(i\)
+is centered in \(F\). In particular a crossing color has no
+single centers.
+
+Suppose \(i\) is crossing. For each anchor color \(\beta\)
+all double centers with center colors \(i,\beta\), including
+those with \(Q\) roles, use the same two center blocks if
+there are any such atoms. If this set contains a member of
+\(X_i\), it consists of that atom alone.
+\end{lemma}
+\begin{proof}
+A double center with colors \(i,\beta\) can meet \(U_\beta\)
+only in \(i\). A single center in a different block in \(i\)
+would have to belong to \(P_\beta\) to meet \(U_\beta\) and
+would miss \(x\).
+
+Now suppose that \(i\) is crossing and fix \(\beta\) for which
+there is a double center with center colors \(i,\beta\).
+All such double centers use the block \(F\) of \(i\) containing
+\(U_\beta\). Since \(i\) is crossing, some \(x'\in X_i\) is centered
+in a block \(F'\ne F\) of \(i\) and in a block \(A'\) of an anchor
+color \(\alpha\). We have \(U_\alpha\in F'\), so \(\alpha\ne\beta\).
+
+If \(U_\beta\in P_\alpha\), then \(x'\) can meet \(U_\beta\) only
+in \(P_\beta\). Each double center under consideration must therefore
+belong to \(A'\) to meet \(x'\). It can now meet \(U_\alpha\) only
+in the block of \(\beta\) containing \(U_\alpha\). If
+\(U_\beta\notin P_\alpha\), then \(U_\alpha\in P_\beta\) since the
+two anchors meet. Hence each such double center must belong to
+\(P_\alpha\) to meet \(U_\alpha\), and must use the block of \(\beta\)
+containing \(x'\) to meet \(x'\). In either case the center block in
+\(\beta\) is fixed. If one of these atoms has no \(Q\) position,
+column incomparability excludes every other atom with the same two
+center blocks.
+\end{proof}
+
+\subsection{The test from the row bound}
+Assume \(r\ge3,\ f\ge1\). Use the parameters and \(G\)
+of \sref{sec:height}. Define
+\[
+ U=\max_{\substack{k',l\ge0\\k'+l\le q-1}}(-G(2,k',l))_+,
+ \qquad p_j=\max_{k'+l=j}(-G(1,k',l))_+
+                           \quad (0\le j\le q).
+\]
+All indices in the maxima are integers. Use this test only
+when \(U\le1,\ \max_j p_j\le2\).
+Let \(\mathsf P\) be the maximum of
+\(\sum_{a=1}^n(p_{j_a}-U)_+\) over lists (including the empty
+list) in \(\{1,\ldots,q\}\) with at most one entry equal to one,
+and with
+\begin{equation}\label{eq:list}
+ \begin{aligned}
+ \sum_a(q-j_a+\ell)&\le2q+\ell,&
+ \sum_a(j_a-f+1)_+&\le r,\\
+ (n-1)(r+\ell)&<2q,&
+ n&\le1\quad\text{if }f=1 .
+ \end{aligned}
+\end{equation}
+
+\begin{prop}\label{prop:heighttest}
+A necessary condition under these assumptions is
+\begin{equation}\label{eq:heighttest}
+ B(q,f)+(2q+2l_0+\ell)\ell\le
+              U(q+f-1+\ell)+(f-D)\mathsf P .
+\end{equation}
+\end{prop}
+\begin{proof}
+The function \(G\) increases with \(m\) at fixed \(k',l\).
+Consequently all atoms with \(m\ge2\) are covered by the
+allowance \(U\) per unit mass. Nonordinary single centers have
+mass at most \(2\delta\) since they use an anchor label. Their
+cost above the allowance is at most \(4\delta\). This and
+\(U\delta\) are covered by the term \((2q-4)\delta\)
+in \textbf{Proposition~\ref{prop:height}}.
+
+For ordinary atoms \(j=k'+l\). In each group with positive
+excess over the allowance choose one atom maximizing
+\((p_j-U)_+\). This bounds the group's excess since its
+center mass is at most one. The blocks of the groups of
+one color are disjoint, and the chosen atoms give
+\(n_{B_a}\ge q-j_a+\xi\) by \eqref{eq:point}. For a nonempty list, summing over the disjoint blocks gives
+\(\sum_a(q-j_a)+(n-1)\xi\le2q\). As \(\xi\ge\ell\), this
+implies the first bound in \eqref{eq:list}.
+At least \((j_a-f+1)_+\) anchors must be in block \(B_a\),
+giving the second. The remaining bounds follow from
+\textbf{Lemma~\ref{lem:group}} and \textbf{Lemma~\ref{lem:anchorproperties}}, and all index-one
+atoms are in a single group by \sref{sec:identities}.
+Only \(f-D\) colors need to be considered, by
+\textbf{Lemma~\ref{lem:crossing}}. Apply \textbf{Proposition~\ref{prop:height}}, observing that
+the difference of the two sides of \eqref{eq:heighttest}
+increases with \(\ell\).
+\end{proof}
+
+\subsection{The test from the tight rows}
+For this test \(r\) can be zero. We use a new parameter \(z\)
+independent of the preceding \(\tau\). Put
+\begin{align*}
+ &0<z\le1/2,\quad b=z^2,\quad c=2b,\quad a=4z-b,\quad
+ g=1-b,\quad A=1+3b-a,\\
+ &\theta=a-2\sqrt c,\qquad P_j(u)=ju^2-(a+(j-1)b)u+c .
+\end{align*}
+Require \(a+(q-1)b\le2\sqrt{cq}\).
+Since \(a+b=2\sqrt{2c}\), concavity gives
+\(a+(j-1)b\le2\sqrt{cj}\) throughout \(2\le j\le q\).
+Thus \(P_j(u)\ge(\sqrt j\,u-\sqrt c)^2\) for \(u\ge0\).
+For \(j=1\) we have \(P_1(u)=(u-\sqrt c)^2-\theta u\).
+Use parameters \(t,\mu\) with
+\begin{equation}\label{eq:mu}
+ \begin{gathered}
+ \theta\le t\le g,\qquad \omega=g-t,\qquad
+                    2t\le g\quad\text{if }r\ge2,\\
+ 0\le\mu\le1/2,\qquad
+ \mu=0\quad(D=0),\qquad
+ \mu\max(1,2-4/D)\le t\quad(D\ge1).
+ \end{gathered}
+\end{equation}
+For \(r\ge1\) require
+\begin{equation}\label{eq:deltareserve}
+ q-1+2b-A+\omega\ge (r-1)t+\mu D+
+                          2(g+\omega)\one_{\{r\le2\}} .
+\end{equation}
+
+\pp{Centerless atoms}
+If \(r\le1\) set
+\[
+ W(j,y)=g+\omega+a+(j-1)b-\min_{0<x\le y/j}(jx+c/x)
+\]
+and require \(W(q-1,1-\ell)\le0\). If \(r=0\), use in addition
+\[
+ \nu=(W(q,2-\ell))_+,\qquad
+ J=\begin{cases}1&\text{if an atom with \(j=1\) exists},\\
+ \lfloor9q/16\rfloor&\text{otherwise},\end{cases}
+ \qquad q-2-J+\ell\ge2\nu .
+\]
+Set \(E=2\nu J\) for \(r=0\) and \(E=0\) otherwise.
+
+\pp{Crossing colors}
+For \(\mu=0\) or \(D\le1\) put \(\alpha=0\). Otherwise take
+\(\alpha\ge0\) such that for \(2\le j\le q\),
+\begin{equation}\label{eq:alphacross}
+ a+(j-1)b+2\mu-t-2\sqrt{(j+2\mu)c}\le
+                              \alpha(q-2-j+\ell)_+ .
+\end{equation}
+Put
+\begin{equation}\label{eq:Xcross}
+ H_\mu=\left(\frac{(a-\mu)_+^2}{4(1-\mu)}-c\right)_+,
+ \quad X=\begin{cases}
+ r\min(DH_0,\theta)&\mu=0,\\
+ rD H_\mu+(2q-2)D\alpha&\mu>0 .
+ \end{cases}
+\end{equation}
+For a noncrossing free color \(i\) take a common upper bound
+\(B_*\) on
+\begin{equation}\label{eq:noncost}
+ \sum_{\substack{x\text{ single}\\\text{centered in }i}}
+       \big(\omega u_x-P_{j_x}(u_x)-u_xe_x\big)_+
+             +\sum_{x\in X_i}(-P_1(u_x))_+ .
+\end{equation}
+We will give the formula used for \(B_*\) in \sref{sec:finite}.
+
+\begin{prop}\label{prop:ranktest}
+With the above assumptions and \(f\ge1\), a necessary condition is
+\begin{equation}\label{eq:ranktest}
+ \begin{aligned}
+ (2q+\ell)\ell\le {}&r+(A-\omega)(2q-r+\ell)
+          -(r-1)_+t\\
+           &\quad+E+(f-D)B_*+X .
+ \end{aligned}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+In \eqref{eq:secondrank} with \(\lambda=0\) the summand for an
+atom is
+\[
+       [A-(m-1)g]u-P_j(u)-ue .
+\]
+The anchors, after subtraction of \(d_{P_i}h_{P_i}\), give
+at most \(r-(q-1+2b)\delta-\sum_i u_{U_i} e_{U_i}\).
+Retain the other \(d_Bh_B\) terms. Start with a contribution
+\((A-\omega)u\) for each nonanchor and consider the difference.
+
+\pp{Centerless terms}
+Their excess per atom is at most \((g+\omega)u-P_j(u)\).
+Those using an anchor label have total mass at most \(2\delta\),
+and can occur only for \(r\le2\). Of the others, the one-leaf
+atoms are covered by the condition on \(W\), using \eqref{eq:weakcap}.
+The all-\(Q\) atoms require at most \(\nu\) per unit mass and
+occur only if \(r=0\).
+
+We claim that if \(r=0\), some atom with a center has \(j\le J\).
+By \eqref{eq:weakcap}, every centerless atom has \(j\ge q-1\).
+This proves the claim when an atom with \(j=1\) exists.
+To see this when \(J=\lfloor9q/16\rfloor\), suppose that all
+\(j>9q/16\). Scale to total mass \(2q\) and apply strong
+compression as in \sref{sec:cores}. All surviving \(j\)'s still
+exceed \(9q/16\). In \eqref{eq:sectionrank} a term with a center
+is strictly negative since \(4/q+ju^2\ge4\sqrt{j/q}\,u>3u\).
+Centerless terms are nonpositive by \eqref{eq:weakcap}.
+Thus \(p=q^2\) by \eqref{eq:rankdrop}, and
+\textbf{Lemma~\ref{lem:q2}} and \textbf{Lemma~\ref{lem:extension}} give a contradiction.
+
+Returning to the strict model, choose an atom with \(j\le J\) and let \(d_*\) be the smallest
+\(d_B\) at one of its center positions. All-\(Q\) atoms can meet
+it only in its \(j+1\) positive positions, one of which admits
+at most \(2d_*\) of their mass. Their total is thus at most
+\(2J+2d_*\). By \eqref{eq:point} the corresponding center
+blocks have \(\sum d_B h_B\ge d_*(q-2-J+\ell)\ge2\nu d_*\).
+This leaves the stated \(E\).
+
+\pp{Centers and the anchor colors}
+For a single center the difference is the summand in
+\eqref{eq:noncost} before taking the positive part. For a
+double center we have a saving \(tu+P_j(u)+ue\).
+When both centers are in free colors \(tu+P_j(u)\ge0\).
+When one is in an anchor color reserve \(tu\) for this
+position. The only remaining positive cost is then
+\((-P_1(u))_+\) for members of \(X_i\). An atom with
+\(m\ge3\) gives at least \(((m-2)g+t)u+ue\). If \(r\ge2\)
+we can take \(tu\) for every center position, since
+\((m-2)g\ge(m-1)t\). For \(r\le1\) we only need \(tu\)
+at a possible center position in the anchor color.
+This proves the noncrossing contribution claimed in
+\eqref{eq:ranktest} and reserves \(ts_C\) for every secondary
+center block \(C\) in an anchor color, meaning \(C\ne P_i\).
+
+In each anchor color \(\beta\) take a secondary block \(M\)
+of largest center mass, interpreted as zero if none exists.
+If an anchor \(U_\gamma\) lies outside \(P_\beta\), it lies
+in a secondary block \(C\) as a leaf. Use
+\[
+        ts_M+t u_{U_\gamma}(1-s_C)\ge t(1-\delta) .
+\]
+If some anchor color has no such visitor, choose one of
+these colors \(\beta_0\). For each other unvisited \(\beta\)
+the two anchors \(U_\beta,U_{\beta_0}\) meet in both anchor
+blocks. Use their ordered repetition starting at \(U_\beta\)
+to obtain at least \(t(1-\delta)\). We have accounted for
+at least \((r-1)_+t(1-\delta)\) in all, leaving \(ts_C\)
+in every secondary block other than \(M\).
+
+\pp{Crossings with \(\mu=0\)}
+There are at most \(rD\) atoms to consider by \textbf{Lemma~\ref{lem:crossing}},
+each costing at most \(H_0\). For a second bound, in each anchor
+color all those centered in \(M\) cost at most \(\theta\)
+together. Elsewhere \(ts_C\) covers the cost since \(t\ge\theta\).
+Take the smaller of the two bounds.
+
+\pp{Crossings with \(\mu>0\)}
+Write \(x,y,v\) also for masses. For each \(x\in X_i\) with
+\(i\) crossing, denote its center blocks by \(F\) in \(i\)
+and \(A_\beta\) in anchor color \(\beta\). We will account for
+\begin{equation}\label{eq:request}
+ \mu x(1-x)=\mu x d_F+
+              \sum_{y\in S_F\setminus\{x\}}\mu xy .
+\end{equation}
+Its first term uses the leaf shortfall of \(U_\beta\) in \(F\),
+up to an error \(\mu x d_F\delta_\beta\). For the sum, there
+are no single centers in \(F\). An atom \(y\) with at least
+three centers uses its reserved \(ty\) for that position, since
+the requesting \(x\)'s in the block have total mass at most one.
+
+A double center \(y\) with both centers free and at least one
+\(Q\) has \(j\ge2\). One crossing center position costs at most
+\(ty\). If both are crossing, the requesting atoms have total mass at most
+\(1-y\) in each block. The excess of their combined cost over
+\(ty+P_j(y)\) is at most
+\[
+  2\mu y(1-y)-ty-P_j(y)
+  \le y\big(a+(j-1)b+2\mu-t-2\sqrt{(j+2\mu)c}\big)
+  \le\alpha y(q-2-j+\ell)_+ .
+\]
+Here we used \((j+2\mu)y^2+c\ge2y\sqrt{(j+2\mu)c}\) and
+\eqref{eq:alphacross}. By \eqref{eq:point}
+this is at most \(\alpha y\) times the sum of \(h_B\) over
+its two center blocks. Summing gives at most \((2q-2)D\alpha\),
+since \(s_B\le1\) and a crossing color has at least two center
+blocks, with \(\sum h_B\le N-4\le2q-2\) by \eqref{eq:budget}.
+This numerical bound uses no part of the \(d_Bh_B\) terms.
+
+There are two remaining types of terms \(\mu xy\).
+If \(y\) has an anchored center, assign the term to its anchor
+color. If both centers of \(y\) are free and \(y\) has no \(Q\),
+assign the term to the anchor color of \(x\). The direction of
+this assignment allows the same estimate in the two cases.
+
+\pp{Accounting within one anchor color \(\beta\)}
+For each crossing \(i\), collect the double centers with center
+colors \(i,\beta\) into a set of total mass \(z_i\). Omit empty
+sets. By \textbf{Lemma~\ref{lem:crossing}} their center blocks \(F_i,A_i\)
+are fixed, in \(i,\beta\) respectively. Each term assigned to
+\(\beta\), summed over this set, has the form \(\mu z_i v\).
+Here \(v\) is a center in \(F_i\) and a leaf in \(\beta\).
+In the first type \(v\) belongs to \(X_i\) outside the set.
+In the second type the set consists of the single requester
+\(x\), and \(v\) has both centers free and no \(Q\). Thus for
+each \(i\) the relevant \(v\)'s have total mass at most \(1-z_i\).
+
+If \(v\in P_\beta\), use an ordered repetition from \(U_\beta\)
+to \(v\), since they meet also in \(F_i\). Occurrences for
+different \(i\) give distinct extra contacts. The error from
+\(u_{U_\beta}<1\) in this step and in the first term of
+\eqref{eq:request} together is at most \(\mu\delta_\beta\)
+per \(i\), since the \(v\)'s and the possible requester of
+that first term are distinct centers in \(F_i\).
+If \(v\in A_i\), use an ordered repetition from each member
+of the set to \(v\) at \(A_i,F_i\). Each starting atom has
+only one free center. Mutual requests between two members
+of \(X_i\) use opposite directions. No such ordered repetition
+has been used before.
+
+For the rest, \(v\) is a leaf in another secondary block \(C\).
+Let \(u\) be the total center mass of secondary blocks other
+than \(M\). Split the indices into \(I=\{i:A_i=M\}\) and its
+complement \(J'\). Then \(\sum_I z_i\le1,\ \sum_{J'}z_i\le u\),
+as the sets of double centers are disjoint. Put \(b_D=\max(1,2-4/D)\).
+
+If \(u\ge1\), then
+\[
+                  \sum_i z_i(1-z_i)\le b_D u .
+\]
+For \(D\le4\) use \(D/4\le1\). For \(D>4\), writing
+\(W=\sum z_i\le1+u\), the sum is at most \(W-W^2/D\).
+For \(W\le2\) this is at most \(2-4/D\), since \(W-W^2/D\)
+is increasing on \([0,2]\). For \(W>2\) we use \(u\ge W-1\).
+The ratio
+\((W-W^2/D)/(W-1)=1-1/D-W/D+(1-1/D)/(W-1)\)
+is decreasing for \(W>1\), and at \(W=2\) it equals \(2-4/D\).
+Thus \(\mu\sum_i z_i(1-z_i)\le\mu b_Du\le tu\) by \eqref{eq:mu}.
+
+For \(0\le u\le1\), use for \(i\in I\) the fraction \(z_i\)
+of the leaf shortfall \(d_C v\). The fractions sum to at
+most one even if the same \(v\) occurs several times.
+We have \(d_C\ge1-u\), and
+\((\mu-d_C)_+\le\mu u^2\) since \(\mu(1+u)\le1\).
+For \(u=0\) this finishes the estimate. Otherwise set
+\(w_i=z_i/u\) for \(i\in J'\). What remains costs at most
+\[
+          \mu u\left(u\sum_I z_i(1-z_i)
+                       +\sum_{J'}w_i(1-u w_i)\right).
+\]
+The bracket is affine in \(u\) for fixed \(z_i\) in \(I\)
+and \(w_i\) in \(J'\). At zero it is at most one. At one
+apply the preceding estimate for total mass at most two.
+Thus again \(tu\) suffices.
+
+\pp{Summation}
+After accounting for \eqref{eq:request}, the remaining cost of each
+\(x\in X_i\) in a crossing color is at most
+\(-P_1(x)-\mu x(1-x)=(a-\mu)x-(1-\mu)x^2-c\).
+Maximizing this quadratic over \(x\ge0\) gives the bound \(H_\mu\).
+By \textbf{Lemma~\ref{lem:crossing}} there are at most \(rD\) such atoms.
+The errors involving anchor masses total at most \(\mu D\delta\).
+Together with the earlier errors they are covered by
+\eqref{eq:deltareserve}, since \(u(R)=2q-r+\xi+\delta\).
+Substitute these bounds in \eqref{eq:secondrank}, discard
+\(2b(C-p)\ge0\), and decrease \(\xi\) to \(\ell\) after moving
+\((A-\omega)\xi\) to the left. This gives \eqref{eq:ranktest}.
+\end{proof}

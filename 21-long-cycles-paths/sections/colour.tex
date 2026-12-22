@@ -1,0 +1,290 @@
+\section{Equating forms of the same color}\label{sec:color}
+
+In \textbf{Corollary~\ref{cor:basictrace}} we subtracted the entire Gram matrix of the middle sets. This removes all their contributions to the diagonal, which can be a substantial loss when an atom has few center roles. We now retain part of this diagonal by modifying the matrix on each block. The term $J_B$ in~\eqref{eq:budget} bounds the cost of this modification. To control the codimension in \textbf{Lemma~\ref{lem:trace}}, we use the fact that the blocks of each color partition the atoms and extend the nonanchor coordinates to the anchors.
+
+Fix \(0<\tau\le1\), \(z=\tau^2\), \(l_0=\tau-z\), and a threshold
+\(z/2\le t_*\le1/2\). Select the center blocks and the pure blocks
+of mass at least \(t_*\). All other blocks are residual. There is
+at most one residual block per color. Let \(B_0\) be the number
+of selected blocks other than anchor blocks. Write \(\mathcal G\)
+for the set of colors containing such a block. If anchors exist,
+each free color has a center block containing an anchor as a leaf.
+Without anchors, a color consisting of pure blocks contains a
+selected one by total mass. Thus each color outside \(\mathcal G\)
+has an anchor. We call these anchors omitted and write \(a\) for
+their number.
+
+\subsection{Local matrices}
+In each color \(i\in\mathcal G\) choose a reference block among
+the selected nonanchor blocks, preferring a center block. To every
+selected block assign columns \(c_B,H_B\) with \(0\le H_B\le c_B\).
+The form to be retained on it is
+\begin{equation}\label{eq:localmatrix}
+                \br{c_B}{V_B}-H_BH_B^\T .
+\end{equation}
+In an anchor block use \(c_B=H_B=R_B\). In a selected pure block
+use \(c_B=H_B=Q_B\), except that for a pure reference block we
+use \(c_B=Q_B/2,\ H_B=0\). Both choices retain the original pure
+block matrix. In a nonanchor center block put
+\[
+ c_B=R_B+\alpha Q_B,\qquad H_B=R_B+\beta Q_B,
+ \qquad 0\le\beta\le\alpha\le1/2 .
+\]
+To obtain \eqref{eq:localmatrix} from the contact contribution of
+this block, first add the entrywise nonnegative matrix
+\begin{equation}\label{eq:increments}
+           \alpha\br{Q_B}{I_B}+(\alpha-\beta)\br{R_B}{Q_B},
+\end{equation}
+then subtract \((1-2\alpha+\beta^2)Q_BQ_B^\T\), a positive
+semidefinite matrix. In anchor blocks simply subtract \(Q_BQ_B^\T\).
+Subtract the whole contact contribution of every residual block.
+The diagonal retained at a \(Q\) position in a selected nonanchor
+block will be denoted by \(\gamma_B\). It is one in a pure block
+and \(2\alpha-\beta^2\) in a center block.
+
+For each such block fix numbers \(w_B,H_B^*\) for which
+\begin{equation}\label{eq:blockpayment}
+ J_B-2\alpha t_B(i_B-i_B^0)-2(\alpha-\beta)s_Bt_B
+ \ \ge\ z(1-s_B)-w_Bt_B+(1-s_B)i_B^0+H_B^* ,
+\end{equation}
+where \(i_B^0\) denotes the mass of omitted anchors in the block.
+For a pure block the two subtractions vanish. The following choices
+will be used, with \(0\le s_*\le z\) and \(h_*\ge z\).
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Block and condition & \(\alpha\) & \(\beta\) & \(\gamma_B\) & \(w_B\) & \(H_B^*\)\\
+\midrule
+Selected pure & \multicolumn{2}{c}{as above} & \(1\)& \(z/2\)& \(0\)\\
+Ordinary center & \(1/2\)&\(1/4\)&\(15/16\)&\(z/2\)&\(0\)\\
+Designated, \(s_B\ge s_*\) & \(1/2\)&\(1/2\)&\(3/4\)&\((z-s_*)/2\)&\(0\)\\
+High, \(h_B+2s_B\ge h_*\) & \(1/4\)&\(1/4\)&\(7/16\)&\((z-h_*)/2\)&
+\((h_B+2s_B-h_*)d_B\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:blockpayment}
+All four rows satisfy \eqref{eq:blockpayment}.
+\end{lemma}
+\begin{proof}
+For a pure block use \(t(2-t)\ge z(1-t/2)\), since \(t\ge z/2\).
+In a center block write \(d=1-s,\ i=i_B,\ h=h_B\).
+For the middle two rows suppose first that \(t\ge d\). It is
+enough to take \(i_B^0=0\), as its coefficient on the left of
+\eqref{eq:blockpayment} is at least that on the right. Use
+\[
+ J_B-ti-zd+zt/2=sd+(2d-t)(1/2+d+h+(1-z)/2)\ge st/2 .
+\]
+This pays for the center--\(Q\) increment in the ordinary case
+or the saving \(s_*t/2\) in the designated case. If \(t<d\)
+it suffices to take \(i_B^0=i\). Then
+\[
+ J_B-d-di=d(1+h-t)+t(2d-t)\ge0 .
+\]
+In the ordinary case \((1-z)d+zt/2\ge st/2\), and in the
+designated case \(w_B\ge0\).
+
+For the last row \(2\alpha t\le d\), so again take \(i_B^0=i\).
+By the same identity,
+\[
+ J_B-zd-di\ge d(h+2s-z)
+ \ge (h+2s-h_*)d+(h_*-z)t/2 .
+\]
+\end{proof}
+
+\subsection{Anchor coordinates and residual blocks}
+For \(Y\subseteq R\) extend columns \(v\) on \(Y\) to all atoms
+by an entrywise nonnegative matrix \(T\). Use the original
+coordinates on \(Y\), zero on \(R\setminus Y\) and zero on
+omitted anchors. In color \(i\in\mathcal G\), let \(C_i\) be the
+restriction of the reference column \(c_B\) to \(Y\). If the
+color has an anchor, put \((Tv)_{U_i}=C_i^\T v\).
+The reference columns vanish at all anchors, and
+\(C_i^\T u|_Y\le1\) by capacity. Thus the reference and anchor
+forms in this color agree on \(Tv\).
+
+For each \(x\in Y\) in a residual block of \(i\in\mathcal G\)
+choose numbers \(\lambda_{Bx}\ge0\) on the selected blocks of this
+color with \(\sum_B\lambda_{Bx}\le1\). In this paragraph the
+color is implicit in the sums. Put
+\[
+ b_{ix}=\left(1-\sum_B\lambda_{Bx}\right)C_i+
+       \sum_B\lambda_{Bx}T^\T(c_B-H_B),\qquad
+ L_B=\sum_x\lambda_{Bx}\mathbf e_x ,
+\]
+where \(\mathbf e_x\) is a coordinate vector. Form \(U\) by
+pulling back \(D\) and all increments \eqref{eq:increments}
+by \(T\), then adding \(\br{b_{ix}}{\mathbf e_x}\) for all these
+positions. Form \(A_0\) from \(U\) by subtracting the pullbacks of
+the positive semidefinite terms specified after \eqref{eq:increments}
+and subtracting all \(L_BL_B^\T\). Thus \(U\) is entrywise
+nonnegative and \(A_0\preceq U\).
+
+\begin{lemma}\label{lem:codim}
+The positive inertia of \(A_0\) is at most \(B_0-|\mathcal G|+1\).
+At an atom \(x\in Y\) its diagonal is at least
+\begin{equation}\label{eq:retaineddiag}
+ m_x-1+\sum_{B:\,x\in Q_B}^{\prime}\gamma_B
+       -\sum_{i:\,x\ {\rm residual}}\sum_B\lambda_{Bx}^2 ,
+\end{equation}
+where the prime restricts to selected nonanchor blocks and the
+last sum vanishes in colors outside \(\mathcal G\).
+\end{lemma}
+\begin{proof}
+Impose \(c_B^\T Tv=r_i=C_i^\T v\) on each selected block of
+color \(i\in\mathcal G\), and \(\sum_i r_i=0\). Each reference
+and anchor equality is automatic, giving the stated codimension
+bound. Put \(s_0=\one^\T Tv\). The linear products in
+\eqref{eq:localmatrix} sum in color \(i\) to
+\[
+        2r_i s_0-2r_i\sum_{x\ {\rm residual\ in}\ i} v_x .
+\]
+After adding the residual increments, the latter term becomes
+\(-2\sum_B(H_B^\T Tv)(L_B^\T v)\). Completing squares now gives
+\[
+       v^\T A_0 v=-s_0^2-\sum_{i\in\mathcal G}
+               \sum_{B\ {\rm selected\ in}\ i}
+                     (H_B^\T Tv+L_B^\T v)^2\le0 .
+\]
+For omitted colors the only selected form is zero on the
+extension. The diagonal bound follows from the original diagonal
+\(j_x\), the explicit subtractions and the fact that no added
+anchor has a \(Q\) role. All terms of \(D\) and of the increments
+coming from additional coordinates are nonnegative.
+\end{proof}
+
+For each residual position allow numbers \(\theta,\omega\)
+satisfying
+\begin{equation}\label{eq:theta}
+ b_{ix}^\T u|_Y\le1-\theta,\qquad
+          \sum_B\lambda_{Bx}^2\le\omega .
+\end{equation}
+Such choices will always be uniform over \(Y\) containing \(x\).
+In an omitted color take \(\theta=1,\omega=0\). If some selected
+block has \(c_B=H_B\), placing the single coefficient \(\theta\)
+there gives \(\omega=\theta^2\) for every \(0\le\theta\le1\).
+This applies to a color with a selected anchor, a high or designated
+block, or a selected pure block other than the reference. If a free
+color has a pure reference, it has no center block and has at least
+two selected pure blocks.
+
+The remaining case has \(K\) ordinary center blocks and one
+residual block. Put \(\beta'_B=1-t_B/4\ge(1+s_B)/2\). Then
+\((c_B-H_B)^\T T(u|_Y)\le1-\beta'_B\). Two useful choices are
+\begin{align}
+ \lambda_{Bx}=1/K &\quad\Longrightarrow\quad
+ \theta=\frac1K\sum_B\beta'_B,\quad \omega=1/K ,
+       \label{eq:uniformtheta}\\
+ \lambda_{Bx}=\frac{\theta\beta'_B}{\sum_A(\beta'_A)^2}
+   &\quad\Longrightarrow\quad
+ \omega=\frac{\theta^2}{\sum_A(\beta'_A)^2},
+ \quad 0\le\theta\le\frac{\sum_A(\beta'_A)^2}{\sum_A\beta'_A}.
+       \label{eq:proptheta}
+\end{align}
+Bounds in \eqref{eq:theta} allow us to decrease \(\theta\) or
+increase \(\omega\) whenever convenient.
+
+\subsection{The resulting inequality}
+For \(x\in R\) let \(k_x'\) count selected nonanchor \(Q\) positions
+and \(l_x\) residual positions. Write \(\sum'\) as in
+\eqref{eq:retaineddiag} and \(\sum''\) for the residual positions
+of \(x\). Define
+\begin{align}
+ b_x&=m_x-1+\sum'\gamma_B,&
+ C_x&=(1-z)m_x-2-2l_0-\sum' w_B ,\label{eq:localdata}\\
+ B(q,f)&=(1+2l_0)(f-1)-q(1-\tau)^2,&
+ H_*&=\sum_{B\ {\rm selected,\ nonanchor}}H_B^* .\notag
+\end{align}
+Choose \(G_x\) to be either of the following expressions, using
+the second only when the radicand is strictly positive.
+\begin{equation}\label{eq:G}
+  C_x+(2-t_*)l_x,\qquad
+  C_x+2\tau\sqrt{b_x-\sum''\omega}
+                      +\sum''(2\theta-t_*) .
+\end{equation}
+These choices can be made independently at all atoms.
+Let
+\begin{equation}\label{eq:Delta}
+ \begin{split}
+ \Delta&=(2q-a)\delta-2\sum_i\delta_i^2-\delta^2,\\
+ E_0&=(q-1-t_*)a+(q+1-t_*)\sum_{i\ {\rm omitted}}\delta_i.
+ \end{split}
+\end{equation}
+
+\begin{prop}[Partition estimate]\label{prop:partition}
+For \(N=2q+\xi\), \(\xi\ge0\), with the assumptions of this section,
+\begin{equation}\label{eq:partition}
+ \boxed{B(q,f)+(2q+2l_0+\xi)\xi+\Delta+2l_0\delta+
+             E_0+H_*+\sum_{x\in R}G_x u_x\le0 .}
+\end{equation}
+This estimate does not require a rank assumption on the charge
+matrix.
+\end{prop}
+\begin{proof}
+Take \(Y\) to consist of the atoms choosing the second expression
+in \eqref{eq:G}, and put \(v=u|_Y,\ \widehat u=Tv\).
+By \textbf{Lemma~\ref{lem:trace}} and \textbf{Lemma~\ref{lem:codim}},
+\begin{equation}\label{eq:traceY}
+ v^\T Uv\ge 2\tau\sum_{x\in Y}u_x
+       \sqrt{b_x-\sum''\omega}-z(B_0-|\mathcal G|+1).
+\end{equation}
+The positive lower bounds on the retained diagonal ensure that
+\(Uv\) is positive. The inequality is also valid for \(Y=\varnothing\).
+
+We compare the quadratic form with the terms of
+\eqref{eq:budget}. Deleting the omitted anchors first and then
+increasing the others by at most \(\delta_i\) gives
+\begin{equation}\label{eq:anchorchange}
+ \widehat u^\T D\widehat u\le
+ u^\T Du-\sum_{i\ {\rm omitted}}(1-\delta_i)\rho_{U_i}
+       +2\sum_{i\ {\rm not\ omitted}}\delta_i\rho_{U_i}
+                       +\delta^2-\sum_i\delta_i^2 .
+\end{equation}
+The deletion counts just the ordered pairs starting at an omitted
+anchor. Two different anchors meet at most twice and each has
+zero diagonal. An anchor only appears as a leaf in nonanchor
+blocks, so the corresponding increase in \eqref{eq:increments}
+is at most \(2\sum_{i\ {\rm not\ omitted}}\delta_i\eta_{U_i}\),
+since \(2\alpha t_B\le2d_B\). Both linear increases are paid for
+by \eqref{eq:anchorloss}. For omitted anchors we still have
+\(2\delta_i e_{U_i}\) available.
+The remaining increments, before increasing any anchor, cost at
+most the two subtractions on the left of \eqref{eq:blockpayment}.
+Hence for each selected nonanchor block one can use
+\(z(1-s_B)-w_Bt_B+d_B i_B^0+H_B^*\), taking \(d_B=1\)
+for a pure block. Together with \(z s_B\) from the center term
+of \eqref{eq:budget} this cancels the dimension cost \(zB_0\).
+
+For an omitted anchor \(U_i\) there is at most one block outside
+\(P_i\), of mass \(T_i\le t_*\), possibly zero. Comparing
+\(n_{P_i}=N-T_i\) with \eqref{eq:anchorloss} gives
+\(e_{U_i}=q-T_i\). Therefore
+\[
+ (1-\delta_i)(\rho_{U_i}+\eta_{U_i})+\delta_i
+     \ge z+(q-1-t_*)(1-\delta_i).
+\]
+Here the repetition term is available in \eqref{eq:anchorchange}, and
+the leaf shortfalls in nonanchor blocks are available as \(d_Bi_B^0\).
+The shortfalls of omitted anchors in other anchor blocks plus
+the displayed extra \(\delta_i\)'s cost at most \(a\delta\).
+Indeed an omitted anchor block contributes at most \(a-1\)
+such leaf terms and its own extra term. Adding the unused \(2\delta_i e_{U_i}\ge2(q-t_*)\delta_i\)
+at each omitted anchor changes \(z(|\mathcal G|-1)\) into \(zq\)
+and leaves \(E_0\). No part
+of \(J_B\) on the residual blocks has been used.
+
+Each residual position supplies \(2-t_B\ge2-t_*\) per unit
+mass. For \(x\in Y\) we spend at most \(2(1-\theta)\) of this
+on the correction in \eqref{eq:theta}. Applying the preceding
+bounds to \eqref{eq:traceY} and \eqref{eq:budget} gives
+\begin{align*}
+ 2N-N\xi \ \ge\ &r-\delta+zq+(2+2l_0)u(R)
+        +\sum_{x\in R}G_xu_x+E_0+H_*\\
+      &+(2q-1-a)\delta-2\sum_i\delta_i^2-\delta^2 .
+\end{align*}
+We dropped \(2\xi\delta\ge0\) from the anchor contribution.
+Substitution of \(u(R)=q+f-1+\delta+\xi\) and
+\(zq-r+2l_0(2q-r)=B(q,f)\) proves \eqref{eq:partition}.
+\end{proof}

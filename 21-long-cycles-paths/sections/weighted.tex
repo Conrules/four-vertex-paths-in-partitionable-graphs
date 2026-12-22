@@ -1,0 +1,420 @@
+\section{A quadratic saving and weighted position counts}\label{sec:weighted}
+
+In \sref{sec:pairedrows} we dropped the term
+\(z(1-h)^2/h\) from the estimate following
+\eqref{eq:pairrows}. We now retain it and use the loss
+\(J_B\) of each block to reduce the cost of its \(Q\)
+positions. This gives a stronger restriction on the number
+of \(Q\) positions and a bound involving their individual
+costs.
+
+\subsection{Statements and parameters}
+
+Choose a strict model in the support-first order with
+charge bound two. We give a common proof for the two
+choices of parameters in the table. Put
+\(z=\tau^2,\ c=1-z,\ b=(1-\tau)^2,\ L=1+2\tau-2z\)
+and \(A=L+b=1+c\).
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Case & \(\tau\) & \(z/2\) & \(s_0\) & \(q_1\) & \(q_2\) &
+ \(h_2\) & \(\epsilon\) & \(p_1\) & \(v\)\\
+\midrule
+I & \(.74\) & \(.2738\) & 14 & 1024 & 1400 & 21 & \(.01\) & \(.75\) & \(.42\)\\
+II & \(1/\sqrt2\) & \(.25\) & 15 & 1000 & 1500 & 22 & \(.005\) & \(.773\) & \(.446\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each choice merge pairs of pure blocks of mass less than
+\(z/2\) within each color until at most one such block remains.
+Select all center blocks and all pure blocks of mass at least
+\(z/2\). The other blocks are residual.
+Use \(k'\) for the number of selected nonanchor \(Q\) positions
+of an atom and \(l\) for its residual positions. Here a high
+block is a nonanchor center block with \(h_B+2s_B\ge3\).
+Write \(e\) for the number of the \(k'\) positions in high blocks.
+
+At each of the \(k'\) positions use the following price,
+writing \(s,t,i,d_B=1-s,\zeta=2d_B-t\) as in
+\sref{sec:identities}. In the last line the block is a
+nonanchor center block that is not high.
+\begin{equation}\label{eq:weightedprice}
+ p_B=
+ \begin{cases}
+ (z-t(2-t))_+/t & \text{pure},\\
+ 0 & \text{high},\\
+ (zd_B+ti+st/2+\zeta i/2-J_B)_+/t & \text{ordinary}.
+ \end{cases}
+\end{equation}
+All these positions have \(t>0\). Each price is at most \(z/2\).
+Let \(P_x\) be the sum of the prices of the \(k'\) positions.
+
+\begin{theorem}\label{thm:weighted}
+In either case, a strict model chosen as above satisfies the
+following two necessary conditions.
+\begin{enumerate}
+\item If \(q\ge q_1\), some nonanchor has \(k'\ge s_0+1\).
+\item If \(q\ge q_2\), then
+\[
+                 \sum_{x\in R} u_x(P_x-s_0z/2)_+>\epsilon(f+1).
+\]
+In particular some nonanchor has at least \(s_0+1\)
+positions of positive price.
+\end{enumerate}
+\end{theorem}
+
+In Case II a nonanchor must therefore have at least sixteen
+selected nonanchor \(Q\) positions when \(q\ge1000\).
+When \(q\ge1500\), we can also exclude high blocks and pure
+blocks with \(1-1/\sqrt2\le t\le1+1/\sqrt2\) from the count.
+Indeed, \(t(2-t)\ge1/2=z\) on this interval, so all these
+positions have price zero. For each color \(i\), let \(p_i^*\)
+be the largest price of a position in that color, taking
+\(p_i^*=0\) if there is none. Since \(P_x\le\sum_i p_i^*\)
+for every \(x\), the second assertion also gives
+\(\sum_i p_i^*>15/4\).
+
+\subsection{Local estimates}
+
+We follow the two applications of \eqref{eq:pairbudget} in
+\sref{sec:pairedrows}, specifying the changes. Use only the
+center column in a high block, so \(c_B=H_B=R_B\) in
+\eqref{eq:localmatrix}. Subtract \(Q_B Q_B^\T\) and give
+each leaf the increment \(\nu=d_B\) in the denominators
+of \eqref{eq:pairgain}. Indeed
+\[
+       J_B-d_B i=d_B(h_B+2s)+\zeta(d_B+t)
+                           \ge zd_B+(3-z)t/2 .
+\]
+The inequality follows from \(h_B+2s\ge3\) and
+\(d_B\ge t/2\), since \(3d_B\ge zd_B+(3-z)t/2\).
+The subtracted term \(d_B i\) covers the leaf contributions,
+including the reserve for omitted anchors. Increasing an anchor costs only \(d_B\) here
+per unit of increase. We retain \((3-z)/2\) per unit of \(Q\)
+mass as a gain. In ordinary blocks use
+\(\alpha=1/2,\ \beta=1/4,\ \nu=\zeta/2\) as in
+\sref{sec:pairedrows}. The displayed identity following
+\eqref{eq:pairgain} gives exactly the price bound
+\(p_B\le z/2\) in \eqref{eq:weightedprice}. For a selected pure block we have
+\(J_B=t(2-t)\ge z(1-t/2)\), since \(t\ge z/2\) and
+\(2-t\ge0\). Hence \(z-J_B\le zt/2\), giving the same
+price bound.
+Thus every nonanchor center block supplies at least \(1-s\)
+in each of its leaf rows.
+
+With \(\sigma=.34\) take shift zero in \eqref{eq:variance}.
+An ordinary center block has mass \(2+h_B<5\).
+Together with the possible residual block it cannot contain
+all the mass, so a color containing it has at least two
+effective squares. The high blocks each contribute a negative square
+of the common value with no \(Q\) term. The resulting
+\eqref{eq:pairbudget} holds with
+\begin{align*}
+ B_x&=m-1+31(k'-e)/32-.66^2l,\\
+ W_x&=\max\{(2-z/2)l,\ (1.32-z/2)l+2\tau\sqrt{(B_x)_+}\},\\
+ G_x&=cm-1-L-P_x+(3-z)e/2+W_x .
+\end{align*}
+We prove each assertion by contradiction. For the first,
+suppose \(k'\le s_0\) at every nonanchor and put
+\(h_0=s_0,\ T_x=0\). For the second put \(h_0=h_2\),
+\(T_x=(P_x-s_0z/2)_+\) and suppose the stated lower bound
+fails. In either case
+\[
+ \mc T=\sum_{x\in R}u_xT_x\le\epsilon(f+1),\qquad
+ P_x-T_x\le\min(s_0,k'-e)z/2 .
+\]
+Indeed, the \(e\) positions in high blocks have price zero,
+and each of the other \(k'-e\) positions costs at most \(z/2\).
+Call atoms with \(k'\le h_0\) low. On these atoms the
+following lower bounds hold.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Condition & \(G_x+T_x\) & Condition & \(G_x+T_x\)\\
+\midrule
+\(m=1,\ k'+l=0\) & \(-2\) & \(m=2,\ k'+l\ge1\) & \(.32\)\\
+\(m=1,\ k'+l=1\) & \(-p_1\) & \(3\le m\le5\) & \((m-1)c+b\)\\
+\(m=1,\ k'+l\ge2\) & \(-v\) & \(m\ge6\) & \(mc+b\)\\
+\(m=2,\ k'+l=0\) & \(0\) & \(m=0\) & \(.32\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(m=0\), \eqref{eq:weakcap} and
+\textbf{Lemma~\ref{lem:anchorproperties}} give \(l\ge q-1-h_0\).
+For \(l\ge4\), the first term of \(W_x\) gives
+\(G_x+T_x-cm\ge-1-L-s_0z/2+4(2-z/2)\), which suffices
+in both cases. For the other entries substitute the bound on
+\(P_x-T_x\). The resulting lower bound on \(G_x+T_x-cm\)
+is nondecreasing in \(m\), since \(B_x\) is increasing.
+It suffices to test
+\(1\le m\le6,\ 0\le k'\le h_2,\ 0\le e\le k',\ 0\le l\le3\).
+This gives \(24\sum_{k'=0}^{h_2}(k'+1)\) choices, namely
+\(6\,072\) in Case I and \(6\,624\) in Case II. When the
+first term of \(W_x\) does not suffice we isolate the radical
+and square if the other side is positive. In Case II
+the four equalities occur at \((m,k',l,e)=(2,0,0,0)\),
+\((3,0,0,0)\), \((3,15,0,0)\) and \((6,15,0,0)\).
+For the last two the radical terms are \(23/4\) and \(25/4\).
+For \(k'>h_2\) we have \(G_x+T_x\ge cm+.32\).
+For \(e\ge6\) use \((3-z)e/2\ge3(3-z)\), and for
+\(l\ge4\) use the preceding bound. Otherwise \(e\le5\)
+and \(l\le3\). On replacing \(P_x-T_x\) by \(s_0z/2\)
+the bound on \(G_x+T_x-cm\) is nondecreasing in both \(m\)
+and \(k'\). Thus \(m=0,\ k'=h_2+1\) suffice, giving
+\(6\cdot4=24\) more tests per choice. These calculations and the subsequent
+scalar bounds are checked in \texttt{verify/weighted.py}.
+
+\subsection{Marked colors and a concave bound}
+
+As in \sref{sec:pairedrows}, let \(X\) be the mass of low
+ordinary atoms and \(D_0\) the mass of double centers without
+\(Q\). Again call one of the latter paired if it has an
+anchored center color. Write \(a,p\) for the numbers of
+nonempty and empty free colors relative to these low
+ordinary atoms. Each residual position contributes at least \(2-z/2\)
+to \(e_x\), so \eqref{eq:pairwidth} holds with
+\(1-z/2\) in place of \(.68\). Hence a low ordinary group
+block has mass at least \(q-h_0+\xi\). As in
+\eqref{eq:pairfirst}, the first application gives
+\begin{equation}\label{eq:weightedfirst}
+ \begin{aligned}
+ 0>{}& L(f-1)-bq-(p_1+v)a+.32(q+f-1-X-D_0)_+\\
+     &+(2q-9)\delta+2q\xi-\mc T .
+ \end{aligned}
+\end{equation}
+In particular \(r\ge3\), as
+\((L-p_1-v-\epsilon)(q-1)>L+\epsilon+bq\).
+Thus all atoms have centers and \(\xi\le1\).
+
+Set \(D_j=(q-h_0)/j,\ M_j=D_j-h_0\). In empty colors
+mark all blocks of mass less than \(M_5\) containing a paired
+center. Let \(d\) be the number of colors with marked blocks.
+If \(d=0\), \(X+D_0\le3a+10p\) by \(11M_5>2q+1\) and the
+same assignment as after \eqref{eq:pairfirst}. Using
+\(f=a+p\) and \(\mc T\le\epsilon(f+1)\), the right side
+of \eqref{eq:weightedfirst} is at least
+\begin{align*}
+ &(L-p_1-v-\epsilon)a+(L-\epsilon)p
+    +.32(q-1-2a-9p)_+-L-\epsilon-bq\\
+ &\qquad\ge .09(q-1)-L-\epsilon-bq>0,
+\end{align*}
+since \(L-p_1-v-\epsilon\ge2\cdot.09\) and
+\(L-\epsilon\ge9\cdot.09\).
+Hence \(d\ge1\). Only when \(d=2\), raise the marking
+threshold to \(M_4\) in those two colors, marking all blocks
+below it containing a paired center. This leaves \(d\) unchanged.
+
+Define \(V_F,v_F,d_{\alpha F},A_\alpha\) and the third
+blocks \(C\) as before, with the new low atoms. Use
+\(A_\alpha\) as reference. With marking threshold \(M_j\),
+the block \(A_\alpha\) has mass greater than \(q/2\) and
+\(n_C<n_F+h_0-\xi<D_j\) by the width bound. The proof of
+\eqref{eq:pairrows} applies, as both kinds of nonanchor
+center block now give their leaves \(1-s\).
+
+For \(t\ge0\) put
+\[
+ g(t)=
+ \begin{cases}
+  (ct-t^2)/(1-t)&t\le1-\tau,\\
+  b &t\ge1-\tau,
+ \end{cases}
+ \qquad
+ F_0(t)=
+ \begin{cases}
+  t/2-t^2 & t\le1/4,\\
+  1/16 & t\ge1/4.
+ \end{cases}
+\]
+For \(H>0\) with \(H\ge1-t\), the expression \(H+z/H-2\tau\)
+is minimized at \(H=\max\{\tau,1-t\}\). Substitution gives
+\(H+z/H-2\tau\ge b-g(t)\). On \([0,1-\tau]\) we have
+\(g'(t)=1-z/(1-t)^2\), which decreases from \(c\) to zero.
+Thus \(g\) is nondecreasing and concave on \([0,\infty)\)
+and \(g(t)\le ct\). The derivative of \(F_0\) similarly
+decreases from \(1/2\) to zero on \([0,1/4]\) and stays
+zero thereafter. Both functions are subadditive. Indeed,
+if \(a_1,a_2\ge0\) and \(a_1+a_2>0\), concavity and
+\(g(0)=0\) give
+\(g(a_i)\ge a_i g(a_1+a_2)/(a_1+a_2)\) for \(i=1,2\).
+Summing proves the assertion for \(g\), and the same
+argument applies to \(F_0\). We also have
+\begin{equation}\label{eq:quadraticshort}
+                   (1-t)g(t)\le F_0(t)\qquad(0\le t\le1).
+\end{equation}
+For \(0\le t\le1-\tau\), the left side equals
+\(ct-t^2\le t/2-t^2\), which is at most \(F_0(t)\) by
+the definition of \(F_0\). For \(t\ge1-\tau\) the left
+side decreases and the right side is nondecreasing.
+We can thus provide \(b\) at all paired centers in marked
+blocks using \eqref{eq:pairgain}, and compensate separately
+for the deductions in \eqref{eq:pairrows} as follows.
+
+\pp{Marked blocks}
+Split the mass \(s_F-v_F\) into any parts. For a part of
+mass \(r'\), the mass of paired atoms receiving the gain
+is at most \(1-r'\). Thus the compensation is at most
+\(F_0(r')\), and the linear bound \(cr'\) is still valid.
+
+\pp{Third blocks}
+Fix \(C,F\) and set \(v'=d_{\alpha F}\), \(s=s_C\),
+\(t=(v'+s-1)_+\). The affected paired atoms have mass
+at most \(1-v'\). For \(t>0\), \((1-v')/s=1-t/s\le1-t\).
+Hence the cost is at most
+\(sF_0(t)\le sF_0(v')\). Now \(\sum_F d_{\alpha F}\le1\)
+and at most one \(F\) occurs per color for this anchor.
+If at most \(n>0\) colors contribute, append zeros to
+the list of positive \(d_{\alpha F}\) to make \(n\) entries.
+Their average is at most \(1/n\), so by concavity and
+monotonicity \(\sum_F F_0(d_{\alpha F})\le nF_0(1/n)\).
+The cost per unit center mass in \(C\) is therefore at most
+\begin{equation}\label{eq:costJ}
+ J(n)=\begin{cases}
+  0&n=0,\\
+  n/16&1\le n\le4,\\
+  1/2-1/n&n\ge4.
+ \end{cases}
+\end{equation}
+We may also use the bound \(c\) per unit from
+\sref{sec:pairedrows}.
+
+\subsection{Allocating the compensation}
+
+Apply \eqref{eq:pairbudget} again, setting aside \(b\) per unit
+of \(G_x+T_x\) and subtracting \(\mc T\) at the end. This
+changes the initial term to \(A(f-1)\), as in
+\sref{sec:pairedrows}. Atoms with \(k'>h_0\) cover \(c\)
+per center and leave a further \(.1\) after setting aside
+\(b\). Low single or double centers using anchor labels cost
+at most \(2+b+2c\) per unit. Even with another \(.1\) set
+aside, \(7\delta\) covers these atoms.
+
+For \(d\ne2\) all blocks incurring compensation have mass
+below \(D_5\). Among three to five centers at least one incurs
+no cost, by the width bound. For \(d=2\) the corresponding
+bound \(D_4\) suffices for three or four centers, and five
+centers cost at most \(2c+3J(2)\le4c\). Six or more centers
+can always pay \(c\) at each. When \(d=1\), three or more
+centers pay at most \(c+(m-1)/16\), leaving another \(.1\)
+by the table.
+
+Low ordinary atoms cost \(p_1+b\) for representatives and
+\(v+b\) otherwise. Use rules (i)--(iii) from the allocation
+in \sref{sec:pairedrows} for the remaining low double centers.
+Thus in (i) a center of a third block pays through the other
+free center block. In (ii) a center in \(F\) outside \(V_F\)
+also pays through the other free center block. Atoms with
+a \(Q\) have \(.32-b\) to offset these charges. Rule (iii)
+allocates the remaining basic costs \(b\). In (i) and (ii)
+a block receiving an additional charge has mass at least
+\(4D_5\), or \(3D_4\) when \(d=2\), since the two blocks
+have combined mass at least \(q-h_0+\xi\).
+
+\pp{Nonempty colors}
+Each costs at most \(O_*=p_1+c+2b\). With two groups the cost is at most
+\((p_1+b)+(v+b)\le O_*\), since \(v\le c\). With one group and an extra block receiving
+additional charges, there is no second extra block since
+\(q-h_0+3D_4+q/2>2q+1\). Without such charges use
+\(p_1+b+2b\). In both parameter choices \(A-O_*>.055\).
+
+\pp{Empty colors}
+Let \(j\) blocks in this color receive additional charges.
+Then \(j\le2\). For \(d\ne2\), at most \(10-3j\) blocks are
+charged since \((11-4j)M_5+4jD_5>2q+1\).
+For \(d=2\) this still holds in colors with no marked
+block, since \((11-4j)M_5+3jD_4>2q+1\).
+In each of the two marked colors at most \(8-2j\)
+blocks are charged since \((9-3j)M_4+3jD_4>2q+1\).
+A common bound for empty colors is
+\[
+         U_*=\max_{0\le j\le2}\{(10-3j)b+jc\}=4b+2c .
+\]
+We have \(A-U_*>.156\).
+
+\pp{The marked colors when \(2\le d\le9\)}
+Set \(n=d-1,\ t_n=J(n)\). For an atom in (i) without \(Q\)
+that pays through a block of a marked color, the associated
+anchor lies in that receiving block, of mass greater than
+\(q/2\). For its third block the anchor cannot be in a
+marked block of this color. Thus (i) costs at most \(t_n\)
+per unit besides the basic \(b\). For an atom with \(Q\)
+use \((\min(c,J(d))-.32+b)_+\le t_n\).
+
+In the receiving color fix a marked block and a paired atom
+there with its associated anchor. As in the two-empty-color
+argument of \sref{sec:pairedrows}, a center paying through
+this color under (ii) must use a source marked block containing
+one of this pair. There are at most two such blocks in each
+other marked color. If the mass assigned under (ii) to the
+\(j\) receiving blocks is \(r'\), concavity bounds the
+additional charges by \(2nF_0(r'/(2n))\). The mass assigned
+under (i) is then at most \(j-r'\). We obtain the bound
+\[
+ B_d=\max_{\substack{j=0,1,2\\0\le r'\le j}}
+       \{N_{dj}b+2nF_0(r'/(2n))+t_n(j-r')\},\qquad
+ N_{dj}=\begin{cases}8-2j&d=2,\\10-3j&d>2.\end{cases}
+\]
+For fixed \(j\) the derivative with respect to \(r'\) is
+\(1/2-r'/n-t_n\) up to \(n/2\) and \(-t_n\) thereafter.
+Hence the maximum occurs at \(r'=\min(j,n(1/2-t_n),n/2)\).
+Substituting for \(j=0,1,2\) gives the following upper
+bounds for both parameter choices.
+\[
+\begin{array}{c|rrrrrrrr}
+ d&2&3&4&5&6&7&8&9\\ \hline
+ B_d\ \text{at most}&.687&.867&.935&.976&1.044&1.094&1.129&1.156
+\end{array}
+\]
+Thus \(A(d-1)-dB_d>\epsilon(d+1)\) in this range. For
+\(d\ge10\) take \(B_d=U_*\) and the same inequality holds.
+In fact the second application gives
+\[
+ \mc T>(A-O_*)a+(A-U_*)(p-d)+A(d-1)-dB_d .
+\]
+Since \(A-O_*>\epsilon\), \(A-U_*>\epsilon\) and
+\(f=a+p\), this contradicts \(\mc T\le\epsilon(f+1)\)
+whenever \(d\ge2\).
+
+\subsection{One marked color}
+
+Suppose \(d=1\), put \(g=p-1\), and write
+\(Y=u(R)-X-D_0\). We can set aside another \(.1\) per unit
+of \(Y\). For the remaining low double centers with \(Q\),
+\(.32-b-.1>1/16\) covers rule (i), and (ii) can still charge
+\(c\) per unit through a different color. In particular
+the marked color only pays basic costs. Writing \(B_1\le10b\)
+for these, the second application gives
+\begin{equation}\label{eq:onemark}
+             \mc T>.055a+.156g-B_1+.1Y .
+\end{equation}
+If this color has no block of mass at least \(M_5\), it pays
+nothing. All its blocks with paired centers are marked, and
+(iii) for two free centers can use the other color. Then
+\eqref{eq:onemark} suffices if \(f\ge2\). If \(f=1\),
+every nonanchor with one or two centers is centered in the
+unique free color. As before this color has at most \(q-1\)
+center blocks, giving \(Y\ge1\), again enough.
+
+Otherwise the marked color has at most
+\(1+(2q+\xi-M_5)/2\le q+2-M_5/2\) center blocks.
+As in the case \(d=0\), at most three blocks per nonempty
+color and ten per unmarked empty color are needed to
+account for \(X+D_0\) outside the marked color. Hence
+\(X+D_0\le3a+10g+q+2-M_5/2\). Subtracting from
+\(u(R)=q+a+g+\delta+\xi\) gives
+\(Y\ge(M_5/2-2-2a-9g)_+\). Since \(f=a+g+1\),
+\(.055-\epsilon\ge2\cdot.016\) and
+\(.156-\epsilon\ge9\cdot.016\), \eqref{eq:onemark} gives
+\[
+     \mc T-\epsilon(f+1)>.016(M_5/2-2)-10b-2\epsilon>0 .
+\]
+All width comparisons hold at \(q=q_1\) with \(h_0=s_0\)
+and at \(q=q_2\) with \(h_0=h_2\), with nonnegative slopes
+thereafter. This completes the proof of \textbf{Theorem~\ref{thm:weighted}}.
+\proofend
+
+We next use the weighted excess in \textbf{Theorem~\ref{thm:weighted}}(ii)
+to estimate intersections of middle sets in different colors.

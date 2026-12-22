@@ -1,0 +1,262 @@
+\section{The two neighborhoods in the original graph}\label{sec:local}
+
+Consider a subsequence given by \textbf{Proposition~\ref{prop:stable}}. We call
+the vertices left in the clusters \emph{core vertices} and
+denote the set of \emph{exceptional vertices} by \(E\).
+The stability result specifies the colors of almost all
+edges between clusters. We now determine how the vertices
+of \(E\) can be joined to the clusters. We make no assumptions
+about the edges inside a cluster or those incident with \(E\). The following arguments use the fixed constant
+\(\gamma=10^{-3}\). All estimates involving \(o(\cdot)\)
+are uniform over the finitely many clusters and all their
+vertices.
+
+\subsection{Paired stars}
+Let \(n=L/2\) in the cycle problem and \(n=\lfloor m/2\rfloor\)
+in the path problem. Denote the matching color by \(0\)
+and the clusters by \(V_{i,a}\), \(1\le i\le4,\ a=0,1\).
+They have sizes \(n+o(n)\). For the star of color \(i\)
+centered at \(V_{i,a}\), write \(B_{i,a}\) for the union of
+the three leaf clusters. We have two disjoint bipartite
+graphs of color \(i\), on the pairs \((V_{i,a},B_{i,a})\).
+In color \(0\) there are four disjoint bipartite graphs on
+\((V_{i,0},V_{i,1})\). In each of these graphs a vertex
+misses only \(o(n)\) neighbors on the other side.
+
+Enlarge \(V_{i,a}\) to \(A_{i,a}\) by including every
+exceptional vertex having at least \(\gamma n\) neighbors
+of color \(i\) in \(B_{i,a}\), allowing multiple inclusions.
+Then
+\begin{equation}\label{eq:starcap}
+                         |A_{i,a}|\le n-1 .
+\end{equation}
+Indeed, otherwise arrange \(n\) of its vertices cyclically
+for the cycle problem, or in a row with core endpoints
+for the path problem, with no two exceptional vertices
+consecutive. Such an ordering exists since \(|E|=o(n)\), so
+we can separate the chosen exceptional vertices by core vertices.
+Between consecutive vertices insert a distinct
+common neighbor in the leaf set, also adding a leaf at
+each end in the path problem. Fill the \(o(n)\) gaps incident
+with exceptional vertices first, each with at least
+\(\gamma n-o(n)\) choices before avoiding repetitions.
+Every other gap or end has \(3n-o(n)>n+1\) choices.
+We obtain \(C_{2n}\) or a path on \(2n+1\ge m\) vertices.
+
+Let \(U\) consist of the exceptional vertices in none of
+these enlarged sets and put \(w=|U|\). If \(x\in U\) has
+fewer than \(\gamma n\) neighbors of color \(0\) in each
+of \(V_{i,0},V_{i,1}\), it has at least \(\gamma n\)
+neighbors of color \(i\) in each. Indeed, in each cluster some color occurs on at least
+\((n-o(n))/5>\gamma n\) edges from \(x\). For every star
+color \(j\ne i\) this cluster is a leaf cluster of one
+of the two stars of color \(j\). Thus if this color
+occurred that often, \(x\) would belong to an enlarged set.
+
+\pp{Paths}
+An exceptional vertex cannot have neighbors of a given
+color in two of the disjoint bipartite graphs of that color.
+Otherwise start at these neighbors and take alternating paths
+on \(\lfloor(m-1)/2\rfloor,\lceil(m-1)/2\rceil\) vertices,
+respectively. Each step is possible since each side has at
+least \(n-o(n)\) vertices and at most \(n/2+O(1)\) are used
+on either side. Joining at the exceptional vertex gives the
+forbidden path. If \(x\in U\) had no neighbor of color \(0\) in a pair
+\(V_{i,0},V_{i,1}\), then it would have neighbors in both
+stars of color \(i\). Therefore \(x\) would have neighbors
+of color \(0\) in all four matching pairs, again impossible.
+Hence \(U=\varnothing\).
+By \eqref{eq:starcap},
+\begin{equation}\label{eq:starpath}
+                  N\le8(\lfloor m/2\rfloor-1)\le4m-8 .
+\end{equation}
+
+\pp{Cycles}
+In any one of the bipartite graphs, suppose two distinct
+exceptional vertices have at least \(\gamma n\) neighbors
+each in prescribed sides. We can connect them through this
+graph by a path of any length in \([20,n+10]\) edges, even
+for the same side and odd for opposite sides. Prescribe the
+alternating sequence of internal sides, choose distinct first
+and last neighbors on these sides and fill the other positions
+in order. Each internal vertex still to be chosen must be adjacent
+to at most two previously fixed core vertices. These exclude
+only \(o(n)\) candidates on the required side, and at most
+\(n/2+6\) vertices of that side have been used. In particular, for \(2\le j\le4\) such paths
+through disjoint graphs in one color, cyclically linked by
+\(j\) distinct exceptional vertices, even total parity suffices
+to form \(C_{2n}\). Take each length as large as possible
+with the prescribed parity and at most \(2n/j\), then add two to some lengths to reach \(2n\). Indeed, the
+deficit is even and less than \(2j\), so each length needs
+to be increased at most once.
+
+Make a bipartite graph on \(U\) and \(\{1,2,3,4\}\).
+Join \(x\) to \(i\) with label \(a\) if \(x\) has at least
+\(\gamma n\) neighbors of color \(0\) in \(V_{i,a}\),
+choosing one label if both work. Each \(i\) misses at most
+one \(x\). Otherwise two missed vertices can be connected
+by two even paths through the two stars of color \(i\)
+to give the cycle. Thus the edge count is at least \(4(w-1)\).
+
+Consider a simple cycle in this bipartite graph, with \(j\)
+vertices in each part. At every vertex \(i\) of the second
+part, the sum of the two incident labels modulo two gives
+the parity of a path in color \(0\) through the matching
+pair indexed by \(i\). Since \(2\le j\le4\), an even label
+sum on the cycle would give a \(C_{2n}\) by the preceding
+construction. Thus every simple cycle has odd label sum. Three internally disjoint paths between two vertices
+are therefore impossible, as two of their label sums have
+the same parity. In particular cycles are edge-disjoint.
+Indeed a detour of one cycle off another sharing an edge,
+together with the two arcs between its ends on the latter,
+would give three such paths. If there are \(b\) cycles and
+\(e\) edges, then \(4b\le e\) and deleting one edge from
+each cycle leaves a forest on \(w+4\) vertices. Thus
+\(e-b\le w+3\). Combining this with \(4b\le e\) gives
+\[
+                    4(w-1)\le e\le4(w+3)/3 .
+\]
+Hence \(w\le3\), so
+\begin{equation}\label{eq:starcycle}
+                       N\le8(n-1)+3=4L-5 .
+\end{equation}
+
+\subsection{Affine clusters}
+Use \(l=L\) in the cycle problem and \(l=m\) in the path
+problem, and put \(B=l-1\). For a line \(\ell\) write
+\(W_\ell\) for the union of the four clusters on it.
+The cluster sizes are \(l/4+o(l)\). An exceptional vertex
+\emph{reaches} a line if it has at least \(\gamma l\)
+neighbors in \(W_\ell\) in the color of the line. For each cluster, an exceptional vertex sends at least
+\((l/4-o(l))/5>\gamma l\) edges to it in some color.
+Hence it reaches the line of this color through the cluster.
+In particular the lines it reaches cover the plane.
+
+We recall two elementary degree facts. A graph of order \(h\)
+and minimum degree at least \(h/2\) has a Hamilton cycle for
+\(h\ge3\). With minimum degree at least \((h+1)/2\) it has a
+Hamilton path between any two prescribed distinct vertices.
+Indeed adding a missing edge whose endpoints have degree
+sum at least \(h\) preserves Hamiltonicity in both directions.
+If a Hamilton cycle uses the new edge, deleting it gives a
+spanning path \(x_1,\ldots,x_h\). There is an index \(i\)
+with \(x_1x_{i+1}\) and \(x_hx_i\) present by the degree sum.
+Following \(x_1,\ldots,x_i,x_h,\ldots,x_{i+1},x_1\)
+restores a cycle in the original graph. Adding all missing
+edges successively proves the cycle assertion. For the path
+assertion adjoin a vertex adjacent only to the prescribed ends.
+Every missing edge among the original vertices has degree
+sum at least \(h+1\), the new order. Complete the original
+vertex set. The resulting graph has a Hamilton cycle through
+the two edges at the new vertex, so the augmented graph also
+has one. Deleting the new vertex gives the desired path.
+
+\begin{lemma}\label{lem:line}
+Every line satisfies
+\[
+             |W_\ell|+|\{z\in E:z\text{ reaches }\ell\}|\le B .
+\]
+In the cycle problem two exceptional vertices cannot both
+reach the same two distinct parallel lines. In the path
+problem no exceptional vertex reaches two such lines.
+\end{lemma}
+\begin{proof}
+If capacity fails, take \(t=\max(0,l-|W_\ell|)=o(l)\)
+exceptional vertices reaching the line. For each choose
+two neighbors of the line color in a common cluster, with
+all choices disjoint, possible since some cluster supplies
+at least \(\gamma l/4\) neighbors. Take \(l-t\) core
+vertices on the line including them. Regard each path of
+three vertices through an exceptional vertex as a unit and
+each unused singleton as a unit. There are \(h=l-2t\)
+units. The two ends of any unit are in the same cluster.
+Join units of different clusters when every pair of ends
+across them is joined in the line color. A unit misses
+at most \(l/4+o(l)\) others including those of the same
+cluster, so the minimum degree exceeds \(h/2\). We can expand a Hamilton cycle of the units by traversing
+each three-vertex path in either order, since consecutive
+units have all edges between their ends in the line color.
+This gives a monochromatic \(C_l\), which also contains
+a \(P_l\).
+
+For two parallel lines in the cycle problem and two exceptional
+vertices reaching both, choose on each line two distinct
+neighbors, one for each exceptional vertex. Select
+\((L-2)/2\) vertices on each line, including these neighbors
+and distributed as evenly as possible over its four clusters.
+In the line color the minimum degree on the selected set
+of order \(h\) is at least \(h-\lceil h/4\rceil-o(L)>(h+1)/2\).
+Take a spanning path between the two neighbors on each line.
+Joining across the two exceptional vertices gives \(C_L\).
+For paths the line color already has a Hamilton cycle on
+each \(W_\ell\), by the same degree bound. From the chosen
+neighbor on each line take paths along these cycles with
+orders \(\lfloor(m-1)/2\rfloor,\lceil(m-1)/2\rceil\),
+respectively, and join at the exceptional vertex.
+\end{proof}
+
+For each exceptional vertex select an inclusion-minimal
+cover of the plane by lines it reaches. Assign to each core
+vertex the pencil of five lines through its position.
+By \textbf{Lemma~\ref{lem:line}} each line is used at most \(B\) times.
+A four-line cover is a parallel class. A minimal five-line
+cover is a pencil. Indeed if two lines are parallel without
+the full class being present, a missed parallel line needs
+at least four lines of other directions to cover its points.
+With one line per direction the first covers four points,
+and each further one adds at most three. Equality requires
+all intersections to be at one point.
+
+\pp{Cycles}
+Write \(p\) for the number of parallel class covers and
+\(b\) for the number of covers other than pencils and
+parallel classes. By \textbf{Lemma~\ref{lem:line}} at most one parallel
+class cover occurs in each direction. Counting uses of all
+twenty lines gives
+\[
+                 p\le5,\qquad 5N-p+b\le20B .
+\]
+Indeed, a pencil uses five lines, a parallel class uses
+four, and every other minimal cover uses at least six.
+In particular \(N\le4B+1\). When \(B=4a+3\) suppose
+\(N\ge4B\), and retain any \(4B\) covers. Among these at
+most ten are other than pencils, since \(b\le p\) for the
+retained collection. If there are \(a_x\) pencils centered
+at position \(x\), each of these pencils uses all five
+lines through \(x\), while every other cover uses at least
+one of them. Hence \(5a_x+(4B-a_x)=4a_x+4B\le5B\). Thus \(a_x\le a\), which would require at least
+\(4B-16a=12\) covers other than pencils. This proves
+\begin{equation}\label{eq:affinecycle}
+       N\le\begin{cases}
+            4B+1 & B\equiv1\pmod4,\\
+            4B-1 & B\equiv3\pmod4.
+           \end{cases}
+\end{equation}
+
+\pp{Paths}
+Every exceptional vertex reaches at most one line per
+direction, so the lines it reaches form precisely a pencil.
+Assign it to the cluster of that pencil's center. Each
+line is then used once for each vertex assigned to a
+position on it, and each parallel class counts every vertex
+once. Counting also the five lines through \(x\) as above,
+we obtain the following inequalities for the new cluster
+sizes \(a_x\).
+\begin{equation}\label{eq:linepacking}
+        \sum_{x\in\ell}a_x\le B,\qquad
+        N=\sum_xa_x\le4B,\qquad N+4a_x\le5B .
+\end{equation}
+Moreover every edge between different clusters has the
+prescribed color. An edge of a wrong color joins positions
+on different parallel lines of that color. From its ends
+one can take disjoint paths of orders \(\lfloor m/2\rfloor\)
+and \(\lceil m/2\rceil\), including the starting vertices,
+by following the respective line cycles, first stepping into
+the core if exceptional. Such a first step is possible
+because the exceptional vertex reaches all five lines of
+its pencil. The two lines are disjoint, so joining the paths
+by the given edge would give \(P_m\).
+Conversely every integer packing in \eqref{eq:linepacking}
+gives a coloring without \(P_m\) by the prescribed cross
+colors and arbitrary colors inside clusters. Every
+monochromatic component is contained in a line.

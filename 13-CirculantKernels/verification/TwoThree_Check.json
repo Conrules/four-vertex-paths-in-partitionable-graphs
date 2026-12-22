@@ -1,0 +1,38 @@
+[
+  {
+    "query": "\"Duchet\" \"kernel\" \"circulant\"",
+    "kind": "search",
+    "urls": [],
+    "error": "tool call error: tool call failed for `codex_apps/github.search`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+  },
+  {
+    "query": "\"Ren\" \"Duchet\" \"kernel\" language:Lean",
+    "kind": "search",
+    "urls": []
+  },
+  {
+    "query": "\"三步\" \"有向循环图\" language:Lean",
+    "kind": "search",
+    "urls": []
+  },
+  {
+    "query": "\"2305.07627\" language:Lean",
+    "kind": "search",
+    "urls": []
+  },
+  {
+    "query": "\"Duchet kernel\" extension:lean",
+    "kind": "search",
+    "urls": []
+  },
+  {
+    "query": "\"Torsors and Tilings from Toric Toggling\" path:*.lean",
+    "kind": "search",
+    "urls": []
+  },
+  {
+    "query": "\"circular digraph\" \"kernel\" language:Lean",
+    "kind": "search",
+    "urls": []
+  }
+]

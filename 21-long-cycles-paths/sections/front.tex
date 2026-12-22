@@ -1,0 +1,86 @@
+\paperheading{A Finite Model for the Multicolor Ramsey Numbers\\of Long Even Cycles and Paths}{A Finite Model for the Multicolor Ramsey Numbers of Long Even Cycles and Paths}
+
+\paperabstract{For every fixed $k\geq2$, we prove that the diagonal $k$-color Ramsey numbers of even cycles and paths have the same leading coefficient $c_k$. We express $c_k$ as the maximum of the optimal values of finitely many rational linear programs. We prove that $c_k=k-1$ for $5\leq k\leq19$ and determine both Ramsey numbers exactly for five colors and all sufficiently large orders. In particular, $R_5(C_{2n})=8n-4$ for even $n$ and $R_5(C_{2n})=8n-2$ for odd $n$. For $q=k-1\geq19$, we obtain $q\leq c_k<q+\frac18$. For all sufficiently large $q$, we improve the upper bound to $q+\frac18-aq^{-1/11}$ for some absolute constant $a>0$. Our proof uses connected $2$-matchings and bounds on the positive inertia of a matrix that counts repeated contacts. In the five-color case, a stability argument reduces the problem to two configurations, one of which is an affine plane of order four.}{Ramsey number, even cycle, path, connected matching, positive inertia}
+
+\section{Introduction}\label{sec:intro}
+For a graph $H$, let $R_k(H)$ be the least integer $N$ such that every $k$-edge-coloring of $K_N$ contains a monochromatic copy of $H$. In Problem~555, Erd\H{o}s asked for the Ramsey numbers of even cycles~\cite{erdos}. We fix the number $k$ of colors and let the number of vertices of the target graph tend to infinity. Throughout this paper, $C_L$ denotes a cycle of even length $L$, and $P_m$ denotes a path on $m$ vertices.
+
+For $k\geq4$, the constructions of Sun, Yang, Xu and Li~\cite{lower} and Davies, Jenssen and Roberts~\cite{djr} give a lower bound for $R_k(C_L)$ with leading term $(k-1)L$. Davies, Jenssen and Roberts~\cite{djr} proved that $R_k(C_L)\leq(k-\frac14+o(1))L$. Knierim and Su~\cite{ks} improved this bound to $(k-\frac12+o(1))L$. Since $P_m$ is a subgraph of $C_L$ for the smallest even integer $L\geq m$, each upper bound gives the corresponding bound for paths. This leads to the question of whether the two ratios below have a common limit and, if so, how to determine it.
+
+In this paper, we give a common finite formula for the two coefficients. We then use this formula to determine their value for $5\leq k\leq19$.
+
+\begin{theorem}\label{thm:coefficient}
+For every fixed \(k\ge2\), the limits
+\[
+  \lim_{\substack{L\to\infty\\ L\ {\rm even}}}\frac{R_k(C_L)}L
+   =\lim_{m\to\infty}\frac{R_k(P_m)}m=c_k
+\]
+exist. Their common value is a computable rational number given by
+\eqref{eq:lp}, with at most \(k(k-1)\) variables in each linear program.
+\end{theorem}
+
+\begin{theorem}\label{thm:fixed}
+For \(5\le k\le19\) we have
+\[
+ R_k(C_{2n})=2(k-1)n+o(n),\qquad R_k(P_m)=(k-1)m+o(m).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:five}
+For sufficiently large \(L\) and \(m\), with \(L\) even,
+\begin{align*}
+ R_5(C_L)&=\begin{cases}
+  4L-4& L\equiv0\pmod4,\\
+  4L-2& L\equiv2\pmod4,
+ \end{cases}
+&
+ R_5(P_m)&=\begin{cases}
+  4m-3& m\equiv1\pmod4,\\
+  4m-5& m\equiv3\pmod4,\\
+  4m-6& m\equiv0,2\pmod4 .
+ \end{cases}
+\end{align*}
+\end{theorem}
+
+
+\begin{theorem}\label{thm:general}
+Write \(q=k-1\). For \(k\ge20\), we have \(q\le c_k<q+1/8\).
+More precisely \(c_k<q+\eps_k\) for each of the following choices.
+In overlapping ranges both estimates apply.
+\begin{center}
+\small\normalfont
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+\(k\)&\(\eps_k\)&\(k\)&\(\eps_k\)&\(k\)&\(\eps_k\)\\
+\midrule
+20--38 & .060 & 56--61 & .075 &107--131 & .110\\
+39--44 & .0625& 62--68 & .0775&132--161 & .120\\
+45--48 & .065 & 69--86 & .090 &\(\ge65\)&\(1/8-1/(4q)\)\\
+49--55 & .070 & 87--106& .100 &&\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\end{theorem}
+
+For instance, \(c_{19}=18\), while \(19\le c_{20}<19.060\).
+For some absolute \(a>0\), \textbf{Theorem~\ref{thm:power}} gives the further estimate
+\[
+ c_{q+1}<q+1/8-aq^{-1/11}\qquad\text{for all sufficiently large }q .
+\]
+Here we first take the limit in the graph order for each fixed \(k\).
+The last estimate concerns the resulting sequence of coefficients.
+The equality
+\(c_k=k-1\) remains unresolved in this paper for \(k\ge20\), as do
+the exact integer terms for six to nineteen colors.
+
+\subsection{Outline of the proof}
+We use Letzter's reduction~\cite[Corollary~1.3]{letzter} from even cycles to connected $2$-matchings in complete graphs. The following observation explains our choice of variables. In each monochromatic component, the maximum order of a basic $2$-matching is the minimum total charge on the vertices, where the charges belong to $\{0,1,2\}$ and the sum on the ends of each edge is at least two. Record the component and the charge of each vertex in each color. Vertices with identical records can be grouped together, and only the size of each group enters the charge constraints. This gives the linear programs in~\eqref{eq:lp}. The model extends the one used for four colors in~\cite{four}.
+
+Normalize the charge bound of each component to two. Two groups can be joined in a color precisely when they belong to the same component of that color and the sum of their charges is at least two. We call this a contact. Every pair needs a contact, but a pair may have contacts in several colors. Put $q=k-1$. The construction in \textbf{Example~\ref{ex:stars}} has total mass $2q$. To prove $c_k=q$, it therefore suffices to show that the total mass cannot exceed $2q$. We count the repeated contacts and use the fact that the blocks of each color partition the same set of groups. The resulting linear relations bound the positive inertia of the contact matrix. For ten to nineteen colors, we also use the variance of the contributions from the blocks of a given color.
+
+To determine the exact values for five colors, we need more information than the leading coefficient. We show that a model of mass eight has one of the two cores in \textbf{Figure~\ref{fig:cores}}. Keeping every dense color of a regular pair allows us to recover the corresponding structure in the original graph. For the affine plane, the constraints on its twenty lines explain why the answer depends on the order modulo four.
+
+For $k\geq20$, we bound the possible excess over $2q$ and derive necessary conditions for a model of greater mass. For instance, if $q\geq1500$, then in a model chosen as in \sref{sec:identities} the middle sets of different colors must have substantial intersections even after fourteen positions at each atom have been deleted, as shown in \textbf{Theorem~\ref{thm:intersections}}.
+
+\input{sections/guide}

@@ -1,0 +1,170 @@
+\section{Integer terms in five colors}\label{sec:integer}
+
+We now construct colorings attaining the bounds for the
+affine clusters. Take the affine plane on \(\F_4^2\), where
+\(\F_4=\F_2[\omega]/(\omega^2+\omega+1)\), and assign a
+distinct color to each of its five directions. At each point
+\(x\), place a cluster of vertices, which we call ordinary
+vertices at \(x\). Give each edge between distinct clusters
+the color of the line through their points. Edges within a
+cluster may be colored arbitrarily.
+
+\subsection{Even cycles}
+Put \(B=L-1\). We may add one special vertex for each of
+several chosen directions. Give its edges to all ordinary
+vertices the color of its direction. Give an edge between
+special vertices the color of either endpoint. Fix a color \(i\). A special vertex of any other color
+can have at most one edge of color \(i\), namely its edge
+to the special vertex of color \(i\), if present. Hence a
+cycle of color \(i\) contains at most one special vertex.
+After deleting that vertex, if present, the remaining graph
+is connected and lies on a single line of color \(i\).
+It therefore suffices that every line have ordinary size at
+most \(B-1\) if its direction is chosen and at most \(B\)
+otherwise.
+
+If \(B=4a+1\), put \(a\) ordinary vertices at each position
+and choose all five directions. This gives \(16a+5=4B+1\)
+vertices. If \(B=4a+3\), choose three directions and fix
+one line in each of the other two directions. Start with
+\(a+1\) ordinary vertices per position, and for each fixed
+line remove one at every position on it, thus removing two
+at the intersection. Every line of a chosen direction meets both fixed lines,
+so it loses two vertices, even when the intersections coincide.
+Its ordinary size is \(4a+2\). Every other line meets at
+least one fixed line and therefore has size at most \(4a+3\). The order is \(16(a+1)-8+3=4B-1\).
+These constructions attain \eqref{eq:affinecycle}.
+
+\subsection{Paths}
+Write \(B=m-1=4a+r,\ 0\le r\le3\), and set \(s=4B-N\)
+for an integer packing in \eqref{eq:linepacking}.
+Maximizing \(N\) is equivalent to minimizing \(s\).
+The following table gives the minimum for each residue and
+a packing attaining it.
+\begin{center}
+\small
+\begin{tabular}{@{}ccp{.72\linewidth}@{}}
+\toprule
+\(r\)&\(\min s\)&Cluster sizes\\
+\midrule
+0 & 0 & Use \(a\) at all positions.\\
+1 & 3 & Increase one of the sixteen sizes \(a\) by one.\\
+2 & 2 & Increase six of the sizes \(a\) by one, with no three
+chosen positions collinear.\\
+3 & 3 & Start with \(a+1\) everywhere and decrease by one
+at the seven positions in the union of two intersecting lines.\\
+\bottomrule
+\end{tabular}
+\end{center}
+By \eqref{eq:linepacking}, \(s\ge0\) and
+\(4a_x\le5B-N=B+s\) for each point \(x\).
+If \(r>0\) and \(s<4-r\), then \(4a_x<4a+4\), so
+\(a_x\le a\) everywhere. This contradicts
+\(N=16a+4r-s>16a\) and proves the first three lower
+bounds on \(s\).
+
+For \(r=3\), if \(s\le2\) then \(a_x\le a+1\) everywhere.
+The nonnegative integers \(b_x=a+1-a_x\) total \(4+s\le6\)
+and sum to at least one on each line. This would give a
+set of at most six positions meeting every line. Enlarge
+it to six if necessary. In any direction the four line
+counts are \(3,1,1,1\) or \(2,2,1,1\), giving at most three
+pairs per direction. Each pair determines a unique direction, so all five
+directions must account for three pairs each. This forces
+the distribution \(3,1,1,1\) in every direction. At any
+chosen position, each direction then accounts for zero or
+two of the five pairs containing that position, a contradiction.
+This proves the last bound. The two intersecting lines
+in the construction meet every line, as required.
+
+For the six positions in the third construction take
+\[
+      \{(0,0)\}\ \cup\
+       \{(x,y)\in\F_4^2:x^2+xy+\omega y^2=1\}.
+\]
+The quadratic form is nonzero on every nonzero vector,
+since \(t^2+t\) takes just the values \(0,1\) in \(\F_4\).
+Write \(Q(x,y)=x^2+xy+\omega y^2\). For each nonzero
+direction vector \(v\), the equation \(Q(tv)=t^2Q(v)=1\)
+has exactly one solution since squaring is a bijection.
+Thus the five lines through the origin give five distinct
+solutions. On an arbitrary line \(u+tv\), the coefficient
+of \(t^2\) in \(Q(u+tv)\) is \(Q(v)\ne0\), so this line
+contains at most two solutions. Adding the origin still leaves at most two
+chosen positions per line.
+
+\begin{proof}[Completion of the proof of \textbf{Theorem~\ref{thm:five}}]
+For cycles the largest constructed order is \(4L-5\) or
+\(4L-3\) according as \(L\) is zero or two modulo four.
+For paths it is \(4(m-1)-s\) with \(s\) from the table.
+If a larger order were possible infinitely often, restrict
+the counterexamples to one vertex above the constructed
+order and apply \textbf{Proposition~\ref{prop:stable}}. In the paired star case, \eqref{eq:starcycle} and \eqref{eq:starpath}
+bound the order by \(4L-5\) for cycles and \(4m-8\) for
+paths. Neither bound exceeds the corresponding constructed
+order, since \(s\le3\). In the affine case,
+\eqref{eq:affinecycle} and the packing bounds give exactly
+the constructed orders. Both cases contradict our choice
+of counterexamples. Adding one to each constructed order
+proves the formulas.
+\end{proof}
+
+The same argument shows that for all sufficiently large \(m\)
+every five-coloring without a monochromatic \(P_m\) on more
+than \(8(\lfloor m/2\rfloor-1)\) vertices is an affine
+packing with the prescribed colors between clusters.
+Indeed, the assumed lower bound on the order and
+\textbf{Theorem~\ref{thm:fixed}} give \(N=4m+o(m)\) along any contrary
+sequence. Stability then applies, and the bound for paired
+stars leaves only the affine case. The file \texttt{verify/affine.py}
+independently checks the constructions over \(\F_4\). The
+upper bounds used only the incidence axioms of a plane of
+order four.
+
+\begin{example}[Reading the correction terms]
+Let \(m=4a+3\). Then \(B=4a+2\) and the packing with six
+enlarged clusters has \(16a+6=4m-6\) vertices. The next order,
+\(4m-5\), forces a monochromatic path. For a cycle of order
+\(L=4a+2\), the construction with five special vertices gives
+\(16a+5=4L-3\) vertices and the next order is \(4L-2\). In
+both calculations \(a\) is sufficiently large. The constructions
+give the last avoiding order, one below the Ramsey number.
+\end{example}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/packings.pdf}
+\captionof{figure}{Changes to the ordinary cluster sizes in three
+constructions. Columns and rows are indexed by \(x\) and \(y\)
+respectively, both in the order \(0,1,\omega,\omega+1\). Each
+cell shows the change from the stated starting size. The three
+special vertices on the right lie outside the grid.}
+\label{fig:packings}
+\end{center}
+
+\pp{Why the intersection is treated differently}
+Compare the two grids for order \(4a+4\) in \textbf{Figure~\ref{fig:packings}}.
+In both, the two chosen lines are \(x=0\) and \(y=0\).
+For a path, decreasing each cluster in their union by one
+reduces every line by at least one. This leaves \(16a+9\) vertices.
+For a cycle we decrease the cluster at the origin a second time.
+Every line of nonzero finite slope now loses exactly two vertices,
+even if it passes through the origin. We can therefore add one
+special vertex for each of these three slopes. The order increases
+by two, to \(16a+11\).
+
+For each residue the following table gives the largest order of
+a complete graph admitting a five-coloring with no monochromatic
+copy of the indicated graph. The Ramsey numbers in
+\textbf{Theorem~\ref{thm:five}} are obtained by adding one.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Target order & \(4a+1\) & \(4a+2\) & \(4a+3\) & \(4a+4\)\\
+\midrule
+Path & \(16a\) & \(16a+1\) & \(16a+6\) & \(16a+9\)\\
+Even cycle & --- & \(16a+5\) & --- & \(16a+11\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
