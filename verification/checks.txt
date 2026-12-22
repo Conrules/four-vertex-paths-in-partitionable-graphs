@@ -1,0 +1,6 @@
+order 10: 21 edges, path (0, 3, 8, 5) outside {1: '0011', 2: '0011', 4: '1010', 6: '1100', 7: '1100', 9: '0101'}
+All ten pairs of deletion partitions verified.
+General construction: 60 parameter pairs, all deletions, a<=10, b<=13
+Cycle powers: 66 parameter pairs, oriented paths anchored at 0: 19932
+Nonextendible induced paths (all translates, reversal identified): 1305
+PASS

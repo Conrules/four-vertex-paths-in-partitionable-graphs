@@ -1,0 +1,266 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\coP}{\overline{P_5}}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\cyc}{\mathbb{Z}}
+\newcommand{\openpage}{https://users.encs.concordia.ca/~chvatal/perfect/problems.html}
+
+\begin{document}
+
+\paperheading{Four-Vertex Paths in Partitionable Graphs}{Four-Vertex Paths in Partitionable Graphs}
+
+\paperabstract{A problem on Chv\'atal's list asks whether every induced $P_4$ in a partitionable graph other than $C_5$ extends to an induced $P_5$ or $\coP$. We answer this question in the negative. The smallest counterexample has ten vertices. For all $a,b\ge3$, we construct an $(a,b)$-partitionable graph containing an induced $P_4$ that extends to none of $P_5$, $\coP$ and $C_5$. We also characterize and count the induced paths that admit neither of the two prescribed extensions in powers of cycles.}{partitionable graph, induced path, perfect graph}
+
+\section{Introduction}
+
+A finite simple graph is \emph{$(a,b)$-partitionable} if it has $ab+1$ vertices, and deleting any vertex leaves a graph partitionable both into $a$ cliques of size $b$ and into $b$ stable sets of size $a$, where $a,b\ge2$ \cite{BHT}. For a graph $H$ of order five, we say that an induced $P_4$ in $G$ \emph{extends to $H$} if its four vertices together with some other vertex of $G$ induce a copy of $H$. We consider the following question on Chv\'atal's list.
+
+\begin{question}[{\cite[Problem~3.3]{VC}}]\label{problem}
+Does every induced $P_4$ in a partitionable graph other than $C_5$ extend to a $P_5$ or a $\coP$?
+\end{question}
+
+We first give a counterexample on ten vertices. By \textbf{Theorem~\ref{exact}}, this is best possible.
+
+On $\cyc_{10}$ join all pairs at circular distance $3$ or $4$ and add the edge $\{3,8\}$. After deleting vertex $9$, the rows of the following array are stable sets and the columns are cliques.
+\[
+\begin{pmatrix}0&1&2\\3&4&5\\6&7&8\end{pmatrix}.
+\]
+For a deletion of $v$, translate every entry by $v-9$ modulo $10$. Every column still consists of pairs at distances $3$ or $4$, and every pair in a row is at distance at most two. Thus the extra edge at distance five preserves both partitions. In particular, the graph is $(3,3)$-partitionable. Consider the induced path $(0,3,8,5)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\v in {0/0,1/3,2/8,3/5}{
+\node[circle,minimum size=7mm,fill=navy,text=white,font=\sffamily\bfseries,inner sep=0pt] (n\i) at (1.56*\i,0) {\v};}
+\draw[col,very thick] (n0)--(n1) (n2)--(n3);
+\draw[imp,very thick] (n1)--(n2);
+\node[txt,text=ember] at (2.34,.68){extra edge};
+\node[lab] at (2.34,-.72){the prescribed induced path};
+\node[anchor=west] at (5.92,0){\begin{tabular}{lc}
+\toprule
+Other vertices&Neighbors on the path\\ \midrule
+$1,2$ & $8,5$\\
+$4$ & $0,8$\\
+$6,7$ & $0,3$\\
+$9$ & $3,5$\\\bottomrule
+\end{tabular}};
+\end{tikzpicture}
+\end{center}
+As the table shows, every other vertex has exactly two neighbors on the path. The five vertices therefore induce five edges, whereas $P_5$ has four edges and $\coP$ has six. Moreover, none of the pairs in the table is $\{0,5\}$, so the path does not extend to a $C_5$ either.
+
+\section{The Possible Values of \texorpdfstring{$a$ and $b$}{a and b}}
+
+Fix an induced path $(p,q,r,s)$. For each vertex outside this path, record its adjacencies to $p,q,r,s$ in this order, using $1$ for adjacency and $0$ for nonadjacency. The patterns allowing the requested extensions are precisely
+\[
+\begin{array}{c|c}
+  P_5 & \pat{1000},\ \pat{0001}\\
+  \coP& \pat{1011},\ \pat{1101}
+\end{array}
+\]
+because the endpoints of the complementary path are $q,r$. Adding the possibility of a $C_5$ includes the one further word \pat{1001}. These five words are the binary words differing in at most one place from \pat{1001}.
+
+\begin{theorem}\label{exact}
+For all $a,b\ge3$, some $(a,b)$-partitionable graph contains an induced $P_4$ with no extension to a $P_5$, a $\coP$, or a $C_5$. When $\min(a,b)=2$, every induced $P_4$ extends to a $P_5$ or a $\coP$, except in $C_5$. Thus ten is the minimum order of a counterexample to \textbf{Question~\ref{problem}}.
+\end{theorem}
+\begin{proof}
+In a partitionable graph the stability and clique numbers are $a$ and $b$. For instance, any proper stable set survives some deletion and meets each of that deletion's $a$ cliques at most once. Both bounds are attained.
+
+If $b=2$, the graph has $2a+1$ vertices and cannot be bipartite, since it has stability number $a$. Every vertex deletion is bipartite. Hence a shortest odd cycle is spanning, and it is induced by minimality. This proves the claim for $b=2$, since any four-vertex induced path in a cycle of length at least seven extends one step. Complementation settles $a=2$.
+
+Since $P_4$ and $C_5$ are self-complementary, we may also use complementation to assume $3\le a\le b$ in the remaining case. Put $n=ab+1$. We use the cyclic construction of Chv\'atal et al.~\cite{CGPW} with two factors. For $0\le i<j<n$ let $d=j-i$. Require nonadjacency if $\min(d,n-d)<a$. Require adjacency for
+\[
+             a\le d\le n-a,\qquad d\equiv0,1\pmod a.
+\]
+All remaining pairs are free. Indeed, after deleting $v$, write $v+1,v+2,\ldots,v+ab$ modulo $n$ in a rectangle of $b$ rows of length $a$. All pairs in each row are at circular distance less than $a$. The ordinary difference between two entries in a column is either $ja$ or $n-ja$ for some $1\le j\le b-1$. Both lie in $[a,n-a]$, and their residues modulo $a$ are $0$ and $1$, respectively. Thus every choice of the free pairs gives the required partitions.
+
+Let $(p,q,r,s)=(0,a,n-a+2,2)$. Include each free pair incident with $q$ or $r$ and omit every other free pair. The three edges of the path are present. In particular the two circular separations of $q,r$ are $2a-2$ and $n-2a+2$, both at least $a$. The other three distances are $a-2,a-2,2$, all smaller than $a$.
+
+To exclude all five extensions at once, we count the positions in which a vertex $x$ outside the path agrees with \pat{1001}. It agrees at a middle position precisely when its circular distance from that middle vertex is less than $a$. The two arcs of radius $a-1$ about $q$ and $r$ meet only at $1$, since their centers are $2a-2$ apart in one direction and at least $2a-1$ apart in the other. Vertex $1$ is adjacent to neither endpoint.
+
+If $x$ agrees at both end positions, its two adjacencies there must be required. As an ordinary integer in $[0,n-1]$, it satisfies
+\[
+       a+2\le x\le n-a,\qquad
+       x\bmod a\in\{0,1\},\qquad (x-2)\bmod a\in\{0,1\}.
+\]
+These congruences are incompatible for $a\ge4$. For $a=3$ they require a multiple of three with $6\le x\le n-4$. Its distance from each of $3$ and $n-1$ is at least three, so it agrees at neither middle position.
+
+Three agreements would require either both middle positions and an end position, or both end positions and a middle position. We have excluded both possibilities. Thus the word differs in at least two positions from \pat{1001}, as desired. The minimum order now follows from $ab+1\ge10$ for $a,b\ge3$ and the example in the introduction.
+\end{proof}
+
+\section{Powers of Cycles}
+
+We next determine all counterexamples in the family of graphs
+\[
+               G=C_n^k,\qquad n=a(k+1)+1,\quad a\ge3,\ k\ge1,
+\]
+where two distinct vertices are adjacent if their circular distance is at most $k$. This graph is $(a,k+1)$-partitionable. After a deletion list the remaining vertices cyclically, beginning just after the deleted vertex. Split them into $a$ consecutive blocks of size $k+1$. Each block is a clique and equal positions in the blocks form stable sets.
+
+\begin{theorem}\label{powers}
+The graph $G$ has an induced $P_4$ extending to neither a $P_5$ nor a $\coP$ if and only if $a=3$ and $k\ge3$. Up to translation the successive circular gaps, including the closing gap, of all such paths are
+\begin{equation}\label{form}
+           (x,\ k+3-x,\ x,\ 2k+1-x),\qquad 3\le x\le k.
+\end{equation}
+Each has exactly $x$ extensions to a $C_5$. For $a=3$ and $k\ge3$ there are $n(k-2)$ such induced paths as vertex sets.
+\end{theorem}
+
+The first example here is the third power of the $13$-cycle. Its path $(0,3,6,9)$ admits no extension to either requested graph, but each of $10,11,12$ completes it to a five-cycle. This example also works if a five-cycle extension is imposed as an extra hypothesis.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{powers}}]
+Along an induced path, steps of length at most $k$ cannot reverse direction. A reversal would put vertices two steps apart at distance at most $k$. As $n>3k$, choose the endpoint from which the three steps follow the positive circular order. Write the gaps as $x,y,z,t$, with $t$ the closing gap. Then
+\[
+ 1\le x,y,z\le k,\qquad x+y>k,\quad y+z>k,\quad t>k.
+\]
+Conversely these conditions suffice. Call the consecutive path vertices $p,q,r,s$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\x/\v in {0/0/p,1/2.25/q,2/4.35/r,3/6.6/s,4/10.6/p}{
+\node[vtx] (p\k) at (\x,0){};\node[lab,above] at (\x,.07){$\v$};}
+\draw[col] (p0)--node[below]{$x$}(p1)--node[below]{$y$}(p2)--node[below]{$z$}(p3);
+\draw[imp,dashed] (p3)--node[below]{$t$}(p4);
+\draw[imp,-{Latex}] (10.5,.12) to[bend right=25] node[above,lab]{$d$} (8.3,.12);
+\node[hot] at (8.3,0){};
+\end{tikzpicture}
+\end{center}
+
+Each of the five words above, possibly after reversing the path, begins with \pat{10}. We can therefore treat all the extensions at once by considering the vertices adjacent to $p$ but not to $q$.
+
+A vertex at positive distance at most $k$ from $p$ in the forward direction, other than $q$, is adjacent to $q$, since $x\le k$. Thus a candidate lies in the closing gap at backward distance $d\le k$ from $p$, since $t>k$. Its two distances along the circle to $q$ are $d+x$ and $t-d+z+y$. The second exceeds $k$ since $y+z>k$. The possible values of $d$ are therefore exactly
+\[
+             k+1-x\le d\le k.
+\]
+For such a vertex the routes to $s$ and $r$ through $p$ both have length greater than $k$. In the other direction the lengths are $t-d$ and $t+z-d$, respectively. Consequently the three possibilities are
+\[
+\begin{array}{ccl}
+ k<t-d &\Longleftrightarrow& \pat{1000},\\
+ t-d\le k<t+z-d &\Longleftrightarrow& \pat{1001},\\
+ t+z-d\le k &\Longleftrightarrow& \pat{1011}.
+\end{array}
+\]
+For all $x$ choices of $d$ to give \pat{1001}, the first inequality in the middle row must hold at $d=k+1-x$ and the second at $d=k$. Equivalently, $t+x\le2k+1\le t+z$. Reversing the path interchanges $x$ and $z$. Thus neither of the prescribed extensions exists precisely when $t+x=t+z=2k+1$.
+
+It follows that $x=z$ and $x+y=n-2k-1=(a-2)(k+1)+2$. Since $x+y\le2k$, we have $a=3$ and $k\ge3$. Now $y=k+3-x$ gives $3\le x\le k$. Conversely, every choice in~\eqref{form} satisfies the path conditions and both equalities. The middle row then gives exactly $x$ extensions to a $C_5$. Finally, the closing gap is the unique gap exceeding $k$, so the vertex immediately after it and the value of $x$ determine the vertex set uniquely. There are $n(k-2)$ choices.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{BHT} R.~G. Bland, H.-C. Huang and L.~E. Trotter, Jr., \Doi{10.1016/0012-365X(79)90065-7}{Graphical properties related to minimal imperfection}, \emph{Discrete Math.} \textbf{27} (1979), 11--22.
+\bibitem{VC} V. Chv\'atal, \href{\openpage}{Perfect Problems}, Section~3, Problem~3.3, online list created in 2000, updated in 2006. Our counterexample concerns the displayed statement. It also rules out the three alternatives in the remark following the question under the same induced interpretation.
+\bibitem{CGPW} V. Chv\'atal, R.~L. Graham, A.~F. Perold and S.~H. Whitesides, \Doi{10.1016/0012-365X(79)90114-6}{Combinatorial designs related to the strong perfect graph conjecture}, \emph{Discrete Math.} \textbf{26} (1979), 83--92.
+\end{thebibliography}
+\end{document}
